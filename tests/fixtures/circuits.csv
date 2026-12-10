@@ -1,0 +1,30 @@
+circuitId,circuitRef,name,location,country,lat,lng,alt,url
+1,silverstone,Silverstone Circuit,Silverstone,UK,0.0,0.0,\N,\N
+2,monza,Autodromo Nazionale di Monza,Monza,Italy,0.0,0.0,\N,\N
+3,spa,Circuit de Spa-Francorchamps,Spa,Belgium,0.0,0.0,\N,\N
+4,suzuka,Suzuka Circuit,Suzuka,Japan,0.0,0.0,\N,\N
+5,interlagos,Autódromo José Carlos Pace,São Paulo,Brazil,0.0,0.0,\N,\N
+6,albert_park,Albert Park Grand Prix Circuit,Melbourne,Australia,0.0,0.0,\N,\N
+7,americas,Circuit of the Americas,Austin,USA,0.0,0.0,\N,\N
+8,red_bull_ring,Red Bull Ring,Spielberg,Austria,0.0,0.0,\N,\N
+9,catalunya,Circuit de Barcelona-Catalunya,Montmeló,Spain,0.0,0.0,\N,\N
+10,monaco,Circuit de Monaco,Monte-Carlo,Monaco,0.0,0.0,\N,\N
+11,villeneuve,Circuit Gilles Villeneuve,Montreal,Canada,0.0,0.0,\N,\N
+12,hungaroring,Hungaroring,Budapest,Hungary,0.0,0.0,\N,\N
+13,marina_bay,Marina Bay Street Circuit,Marina Bay,Singapore,0.0,0.0,\N,\N
+14,yas_marina,Yas Marina Circuit,Abu Dhabi,UAE,0.0,0.0,\N,\N
+15,baku,Baku City Circuit,Baku,Azerbaijan,0.0,0.0,\N,\N
+16,rodriguez,Autódromo Hermanos Rodríguez,Mexico City,Mexico,0.0,0.0,\N,\N
+17,bahrain,Bahrain International Circuit,Sakhir,Bahrain,0.0,0.0,\N,\N
+18,losail,Losail International Circuit,Al Daayen,Qatar,0.0,0.0,\N,\N
+19,miami,Miami International Autodrome,Miami,USA,0.0,0.0,\N,\N
+20,vegas,Las Vegas Strip Street Circuit,Las Vegas,USA,0.0,0.0,\N,\N
+21,zandvoort,Circuit Park Zandvoort,Zandvoort,Netherlands,0.0,0.0,\N,\N
+22,imola,Autodromo Enzo e Dino Ferrari,Imola,Italy,0.0,0.0,\N,\N
+23,jeddah,Jeddah Corniche Circuit,Jeddah,Saudi Arabia,0.0,0.0,\N,\N
+24,shanghai,Shanghai International Circuit,Shanghai,China,0.0,0.0,\N,\N
+25,hockenheimring,Hockenheimring,Hockenheim,Germany,0.0,0.0,\N,\N
+26,nurburgring,Nürburgring,Nürburg,Germany,0.0,0.0,\N,\N
+27,ricard,Circuit Paul Ricard,Le Castellet,France,0.0,0.0,\N,\N
+28,sochi,Sochi Autodrom,Sochi,Russia,0.0,0.0,\N,\N
+29,istanbul,Istanbul Park,Istanbul,Turkey,0.0,0.0,\N,\N

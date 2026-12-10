@@ -1,0 +1,6665 @@
+[
+ {
+  "id": "1",
+  "kind": "qa",
+  "session": "s01",
+  "question": "How many races did Fernando Alonso win at the Hungaroring?",
+  "previous_question": null,
+  "category": "normal",
+  "expected_intent": "driver_performance",
+  "nlu_status": "ready",
+  "intent": "driver_performance",
+  "system_message": "",
+  "nlu": {
+   "intent": "driver_performance",
+   "intent_source": "classifier",
+   "entities": {
+    "driver": [
+     {
+      "type": "driver",
+      "id": 4,
+      "name": "Fernando Alonso",
+      "surname": "Alonso",
+      "text": "Fernando Alonso",
+      "resolved_by": "full_name"
+     }
+    ],
+    "constructor": [],
+    "circuit": [
+     {
+      "type": "circuit",
+      "id": 11,
+      "name": "Hungaroring",
+      "location": "Budapest",
+      "text": "Hungaroring",
+      "resolved_by": "unique"
+     }
+    ],
+    "race": [],
+    "season": []
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": {
+   "status": "ok",
+   "intent": "driver_performance",
+   "template_id": "driver_summary",
+   "template_description": "Totals for one driver, optionally restricted to seasons, a circuit and/or a constructor: races, wins, podiums, points, average and best finish.",
+   "scope": "Grand Prix results only (sprints are not in the graph). A win is position 1, a podium position 1-3. Average finish uses positionOrder over every race entry, retirements included. Points are the points scored in those races as stored in the data.",
+   "columns": [
+    "Driver",
+    "Races",
+    "Wins",
+    "Podiums",
+    "Starts_From_Pole",
+    "Points",
+    "Avg_Finish",
+    "Best_Finish",
+    "First_Season",
+    "Last_Season"
+   ],
+   "rows": [
+    {
+     "Driver": "Fernando Alonso",
+     "Races": 21,
+     "Wins": 1,
+     "Podiums": 5,
+     "Starts_From_Pole": 2,
+     "Points": 143.0,
+     "Avg_Finish": 7.05,
+     "Best_Finish": 1,
+     "First_Season": 2001,
+     "Last_Season": 2024
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(res:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (ra)-[:AT_CIRCUIT]->(ci:Circuit)\nMATCH (res)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nWHERE ($year_from IS NULL OR s.year >= $year_from) AND ($year_to IS NULL OR s.year <= $year_to)\n  AND ($circuit_id IS NULL OR ci.circuitId = $circuit_id) AND ($grand_prix IS NULL OR ra.name = $grand_prix)\n  AND ($constructor_id IS NULL OR c.constructorId = $constructor_id)\nRETURN d.forename + ' ' + d.surname AS Driver,\n       count(DISTINCT ra) AS Races,\n       count(DISTINCT CASE WHEN res.position = 1 THEN ra END) AS Wins,\n       count(DISTINCT CASE WHEN res.position <= 3 THEN ra END) AS Podiums,\n       count(DISTINCT CASE WHEN res.grid = 1 THEN ra END) AS Starts_From_Pole,\n       round(sum(res.points) * 100) / 100.0 AS Points,\n       round(avg(res.positionOrder) * 100) / 100.0 AS Avg_Finish,\n       min(res.positionOrder) AS Best_Finish,\n       min(s.year) AS First_Season, max(s.year) AS Last_Season",
+   "params": {
+    "driver_id": 4,
+    "driver2_id": null,
+    "constructor_id": null,
+    "circuit_id": 11,
+    "race_id": null,
+    "grand_prix": null,
+    "race_year": null,
+    "year_from": null,
+    "year_to": null,
+    "year": null,
+    "y1": null,
+    "y2": null,
+    "limit": null,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": null,
+    "cutoff_date": null,
+    "driver_name": "Fernando Alonso",
+    "circuit_name": "Hungaroring"
+   }
+  }
+ },
+ {
+  "id": "2",
+  "kind": "qa",
+  "session": "s02",
+  "question": "What was Vettel's points total in the 2013 season?",
+  "previous_question": null,
+  "category": "normal",
+  "expected_intent": "driver_performance",
+  "nlu_status": "ready",
+  "intent": "driver_performance",
+  "system_message": "",
+  "nlu": {
+   "intent": "driver_performance",
+   "intent_source": "classifier",
+   "entities": {
+    "driver": [
+     {
+      "type": "driver",
+      "id": 20,
+      "name": "Sebastian Vettel",
+      "surname": "Vettel",
+      "text": "Vettel's",
+      "resolved_by": "alias"
+     }
+    ],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [
+     {
+      "type": "season",
+      "year_from": 2013,
+      "year_to": 2013,
+      "kind": "single",
+      "text": "2013",
+      "span": [
+       38,
+       42
+      ],
+      "in_dataset": true
+     }
+    ]
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": {
+   "status": "ok",
+   "intent": "driver_performance",
+   "template_id": "driver_summary",
+   "template_description": "Totals for one driver, optionally restricted to seasons, a circuit and/or a constructor: races, wins, podiums, points, average and best finish.",
+   "scope": "Grand Prix results only (sprints are not in the graph). A win is position 1, a podium position 1-3. Average finish uses positionOrder over every race entry, retirements included. Points are the points scored in those races as stored in the data.",
+   "columns": [
+    "Driver",
+    "Races",
+    "Wins",
+    "Podiums",
+    "Starts_From_Pole",
+    "Points",
+    "Avg_Finish",
+    "Best_Finish",
+    "First_Season",
+    "Last_Season"
+   ],
+   "rows": [
+    {
+     "Driver": "Sebastian Vettel",
+     "Races": 19,
+     "Wins": 13,
+     "Podiums": 16,
+     "Starts_From_Pole": 9,
+     "Points": 397.0,
+     "Avg_Finish": 2.63,
+     "Best_Finish": 1,
+     "First_Season": 2013,
+     "Last_Season": 2013
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(res:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (ra)-[:AT_CIRCUIT]->(ci:Circuit)\nMATCH (res)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nWHERE ($year_from IS NULL OR s.year >= $year_from) AND ($year_to IS NULL OR s.year <= $year_to)\n  AND ($circuit_id IS NULL OR ci.circuitId = $circuit_id) AND ($grand_prix IS NULL OR ra.name = $grand_prix)\n  AND ($constructor_id IS NULL OR c.constructorId = $constructor_id)\nRETURN d.forename + ' ' + d.surname AS Driver,\n       count(DISTINCT ra) AS Races,\n       count(DISTINCT CASE WHEN res.position = 1 THEN ra END) AS Wins,\n       count(DISTINCT CASE WHEN res.position <= 3 THEN ra END) AS Podiums,\n       count(DISTINCT CASE WHEN res.grid = 1 THEN ra END) AS Starts_From_Pole,\n       round(sum(res.points) * 100) / 100.0 AS Points,\n       round(avg(res.positionOrder) * 100) / 100.0 AS Avg_Finish,\n       min(res.positionOrder) AS Best_Finish,\n       min(s.year) AS First_Season, max(s.year) AS Last_Season",
+   "params": {
+    "driver_id": 20,
+    "driver2_id": null,
+    "constructor_id": null,
+    "circuit_id": null,
+    "race_id": null,
+    "grand_prix": null,
+    "race_year": null,
+    "year_from": 2013,
+    "year_to": 2013,
+    "year": 2013,
+    "y1": null,
+    "y2": null,
+    "limit": null,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": null,
+    "cutoff_date": null,
+    "driver_name": "Sebastian Vettel",
+    "season_kind": "single"
+   }
+  }
+ },
+ {
+  "id": "3",
+  "kind": "qa",
+  "session": "s03",
+  "question": "Give me Kimi Raikkonen's wins season by season",
+  "previous_question": null,
+  "category": "normal",
+  "expected_intent": "driver_performance",
+  "nlu_status": "ready",
+  "intent": "driver_performance",
+  "system_message": "",
+  "nlu": {
+   "intent": "driver_performance",
+   "intent_source": "classifier",
+   "entities": {
+    "driver": [
+     {
+      "type": "driver",
+      "id": 8,
+      "name": "Kimi Räikkönen",
+      "surname": "Räikkönen",
+      "text": "Kimi Raikkonen's",
+      "resolved_by": "full_name"
+     }
+    ],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": []
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": {
+   "status": "ok",
+   "intent": "driver_performance",
+   "template_id": "driver_by_season",
+   "template_description": "One driver's season-by-season record (races, wins, podiums, points).",
+   "scope": "Grand Prix results only, one row per season the driver entered (at most 40 rows).",
+   "columns": [
+    "Driver",
+    "Season",
+    "Races",
+    "Wins",
+    "Podiums",
+    "Points"
+   ],
+   "rows": [
+    {
+     "Driver": "Kimi Räikkönen",
+     "Season": 2001,
+     "Races": 17,
+     "Wins": 0,
+     "Podiums": 0,
+     "Points": 9.0
+    },
+    {
+     "Driver": "Kimi Räikkönen",
+     "Season": 2002,
+     "Races": 17,
+     "Wins": 0,
+     "Podiums": 4,
+     "Points": 24.0
+    },
+    {
+     "Driver": "Kimi Räikkönen",
+     "Season": 2003,
+     "Races": 16,
+     "Wins": 1,
+     "Podiums": 10,
+     "Points": 91.0
+    },
+    {
+     "Driver": "Kimi Räikkönen",
+     "Season": 2004,
+     "Races": 18,
+     "Wins": 1,
+     "Podiums": 4,
+     "Points": 45.0
+    },
+    {
+     "Driver": "Kimi Räikkönen",
+     "Season": 2005,
+     "Races": 19,
+     "Wins": 7,
+     "Podiums": 12,
+     "Points": 112.0
+    },
+    {
+     "Driver": "Kimi Räikkönen",
+     "Season": 2006,
+     "Races": 18,
+     "Wins": 0,
+     "Podiums": 6,
+     "Points": 65.0
+    },
+    {
+     "Driver": "Kimi Räikkönen",
+     "Season": 2007,
+     "Races": 17,
+     "Wins": 6,
+     "Podiums": 12,
+     "Points": 110.0
+    },
+    {
+     "Driver": "Kimi Räikkönen",
+     "Season": 2008,
+     "Races": 18,
+     "Wins": 2,
+     "Podiums": 9,
+     "Points": 75.0
+    },
+    {
+     "Driver": "Kimi Räikkönen",
+     "Season": 2009,
+     "Races": 17,
+     "Wins": 1,
+     "Podiums": 5,
+     "Points": 48.0
+    },
+    {
+     "Driver": "Kimi Räikkönen",
+     "Season": 2012,
+     "Races": 20,
+     "Wins": 1,
+     "Podiums": 7,
+     "Points": 207.0
+    },
+    {
+     "Driver": "Kimi Räikkönen",
+     "Season": 2013,
+     "Races": 17,
+     "Wins": 1,
+     "Podiums": 8,
+     "Points": 183.0
+    },
+    {
+     "Driver": "Kimi Räikkönen",
+     "Season": 2014,
+     "Races": 19,
+     "Wins": 0,
+     "Podiums": 0,
+     "Points": 55.0
+    },
+    {
+     "Driver": "Kimi Räikkönen",
+     "Season": 2015,
+     "Races": 19,
+     "Wins": 0,
+     "Podiums": 3,
+     "Points": 150.0
+    },
+    {
+     "Driver": "Kimi Räikkönen",
+     "Season": 2016,
+     "Races": 21,
+     "Wins": 0,
+     "Podiums": 4,
+     "Points": 186.0
+    },
+    {
+     "Driver": "Kimi Räikkönen",
+     "Season": 2017,
+     "Races": 20,
+     "Wins": 0,
+     "Podiums": 7,
+     "Points": 205.0
+    },
+    {
+     "Driver": "Kimi Räikkönen",
+     "Season": 2018,
+     "Races": 21,
+     "Wins": 1,
+     "Podiums": 12,
+     "Points": 251.0
+    },
+    {
+     "Driver": "Kimi Räikkönen",
+     "Season": 2019,
+     "Races": 21,
+     "Wins": 0,
+     "Podiums": 0,
+     "Points": 43.0
+    },
+    {
+     "Driver": "Kimi Räikkönen",
+     "Season": 2020,
+     "Races": 17,
+     "Wins": 0,
+     "Podiums": 0,
+     "Points": 4.0
+    },
+    {
+     "Driver": "Kimi Räikkönen",
+     "Season": 2021,
+     "Races": 20,
+     "Wins": 0,
+     "Podiums": 0,
+     "Points": 10.0
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(res:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (ra)-[:AT_CIRCUIT]->(ci:Circuit)\nWHERE ($year_from IS NULL OR s.year >= $year_from) AND ($year_to IS NULL OR s.year <= $year_to) AND ($circuit_id IS NULL OR ci.circuitId = $circuit_id) AND ($grand_prix IS NULL OR ra.name = $grand_prix)\nWITH d, s, count(DISTINCT ra) AS races,\n     count(DISTINCT CASE WHEN res.position = 1 THEN ra END) AS wins,\n     count(DISTINCT CASE WHEN res.position <= 3 THEN ra END) AS podiums,\n     sum(res.points) AS points\nRETURN d.forename + ' ' + d.surname AS Driver, s.year AS Season, races AS Races, wins AS Wins, podiums AS Podiums,\n       round(points * 100) / 100.0 AS Points\nORDER BY Season\nLIMIT 40",
+   "params": {
+    "driver_id": 8,
+    "driver2_id": null,
+    "constructor_id": null,
+    "circuit_id": null,
+    "race_id": null,
+    "grand_prix": null,
+    "race_year": null,
+    "year_from": null,
+    "year_to": null,
+    "year": null,
+    "y1": null,
+    "y2": null,
+    "limit": null,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": null,
+    "cutoff_date": null,
+    "driver_name": "Kimi Räikkönen"
+   }
+  }
+ },
+ {
+  "id": "4",
+  "kind": "qa",
+  "session": "s04",
+  "question": "How did Russell do in the 2021 Belgian Grand Prix?",
+  "previous_question": null,
+  "category": "normal",
+  "expected_intent": "driver_performance",
+  "nlu_status": "rephrase",
+  "intent": null,
+  "system_message": "I'm not sure what you want to know. Could you rephrase the question? For example: \"How many wins did Hamilton have at Silverstone before 2020?\" or \"Who won the 2019 German Grand Prix?\"",
+  "nlu": {
+   "intent": null,
+   "intent_source": "",
+   "entities": {
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": []
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": null
+ },
+ {
+  "id": "5",
+  "kind": "qa",
+  "session": "s05",
+  "question": "How many podiums did Sergio Perez score in 2021?",
+  "previous_question": null,
+  "category": "normal",
+  "expected_intent": "driver_performance",
+  "nlu_status": "ready",
+  "intent": "driver_performance",
+  "system_message": "",
+  "nlu": {
+   "intent": "driver_performance",
+   "intent_source": "classifier",
+   "entities": {
+    "driver": [
+     {
+      "type": "driver",
+      "id": 815,
+      "name": "Sergio Pérez",
+      "surname": "Pérez",
+      "text": "Sergio Perez",
+      "resolved_by": "full_name"
+     }
+    ],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [
+     {
+      "type": "season",
+      "year_from": 2021,
+      "year_to": 2021,
+      "kind": "single",
+      "text": "2021",
+      "span": [
+       43,
+       47
+      ],
+      "in_dataset": true
+     }
+    ]
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": {
+   "status": "ok",
+   "intent": "driver_performance",
+   "template_id": "driver_summary",
+   "template_description": "Totals for one driver, optionally restricted to seasons, a circuit and/or a constructor: races, wins, podiums, points, average and best finish.",
+   "scope": "Grand Prix results only (sprints are not in the graph). A win is position 1, a podium position 1-3. Average finish uses positionOrder over every race entry, retirements included. Points are the points scored in those races as stored in the data.",
+   "columns": [
+    "Driver",
+    "Races",
+    "Wins",
+    "Podiums",
+    "Starts_From_Pole",
+    "Points",
+    "Avg_Finish",
+    "Best_Finish",
+    "First_Season",
+    "Last_Season"
+   ],
+   "rows": [
+    {
+     "Driver": "Sergio Pérez",
+     "Races": 22,
+     "Wins": 1,
+     "Podiums": 5,
+     "Starts_From_Pole": 0,
+     "Points": 190.0,
+     "Avg_Finish": 7.55,
+     "Best_Finish": 1,
+     "First_Season": 2021,
+     "Last_Season": 2021
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(res:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (ra)-[:AT_CIRCUIT]->(ci:Circuit)\nMATCH (res)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nWHERE ($year_from IS NULL OR s.year >= $year_from) AND ($year_to IS NULL OR s.year <= $year_to)\n  AND ($circuit_id IS NULL OR ci.circuitId = $circuit_id) AND ($grand_prix IS NULL OR ra.name = $grand_prix)\n  AND ($constructor_id IS NULL OR c.constructorId = $constructor_id)\nRETURN d.forename + ' ' + d.surname AS Driver,\n       count(DISTINCT ra) AS Races,\n       count(DISTINCT CASE WHEN res.position = 1 THEN ra END) AS Wins,\n       count(DISTINCT CASE WHEN res.position <= 3 THEN ra END) AS Podiums,\n       count(DISTINCT CASE WHEN res.grid = 1 THEN ra END) AS Starts_From_Pole,\n       round(sum(res.points) * 100) / 100.0 AS Points,\n       round(avg(res.positionOrder) * 100) / 100.0 AS Avg_Finish,\n       min(res.positionOrder) AS Best_Finish,\n       min(s.year) AS First_Season, max(s.year) AS Last_Season",
+   "params": {
+    "driver_id": 815,
+    "driver2_id": null,
+    "constructor_id": null,
+    "circuit_id": null,
+    "race_id": null,
+    "grand_prix": null,
+    "race_year": null,
+    "year_from": 2021,
+    "year_to": 2021,
+    "year": 2021,
+    "y1": null,
+    "y2": null,
+    "limit": null,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": null,
+    "cutoff_date": null,
+    "driver_name": "Sergio Pérez",
+    "season_kind": "single"
+   }
+  }
+ },
+ {
+  "id": "6",
+  "kind": "qa",
+  "session": "s05",
+  "question": "And in 2023?",
+  "previous_question": "How many podiums did Sergio Perez score in 2021?",
+  "category": "follow-up",
+  "expected_intent": "driver_performance",
+  "nlu_status": "ready",
+  "intent": "driver_performance",
+  "system_message": "",
+  "nlu": {
+   "intent": "driver_performance",
+   "intent_source": "cache",
+   "entities": {
+    "driver": [
+     {
+      "type": "driver",
+      "id": 815,
+      "name": "Sergio Pérez",
+      "surname": "Pérez",
+      "text": "Sergio Perez",
+      "resolved_by": "full_name"
+     }
+    ],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [
+     {
+      "type": "season",
+      "year_from": 2023,
+      "year_to": 2023,
+      "kind": "single",
+      "text": "2023",
+      "span": [
+       7,
+       11
+      ],
+      "in_dataset": true
+     }
+    ]
+   },
+   "cache_before": {
+    "intent": "driver_performance",
+    "driver": [
+     "Sergio Pérez"
+    ],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [
+     "2021"
+    ],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": {
+   "status": "ok",
+   "intent": "driver_performance",
+   "template_id": "driver_summary",
+   "template_description": "Totals for one driver, optionally restricted to seasons, a circuit and/or a constructor: races, wins, podiums, points, average and best finish.",
+   "scope": "Grand Prix results only (sprints are not in the graph). A win is position 1, a podium position 1-3. Average finish uses positionOrder over every race entry, retirements included. Points are the points scored in those races as stored in the data.",
+   "columns": [
+    "Driver",
+    "Races",
+    "Wins",
+    "Podiums",
+    "Starts_From_Pole",
+    "Points",
+    "Avg_Finish",
+    "Best_Finish",
+    "First_Season",
+    "Last_Season"
+   ],
+   "rows": [
+    {
+     "Driver": "Sergio Pérez",
+     "Races": 22,
+     "Wins": 2,
+     "Podiums": 9,
+     "Starts_From_Pole": 2,
+     "Points": 260.0,
+     "Avg_Finish": 5.86,
+     "Best_Finish": 1,
+     "First_Season": 2023,
+     "Last_Season": 2023
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(res:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (ra)-[:AT_CIRCUIT]->(ci:Circuit)\nMATCH (res)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nWHERE ($year_from IS NULL OR s.year >= $year_from) AND ($year_to IS NULL OR s.year <= $year_to)\n  AND ($circuit_id IS NULL OR ci.circuitId = $circuit_id) AND ($grand_prix IS NULL OR ra.name = $grand_prix)\n  AND ($constructor_id IS NULL OR c.constructorId = $constructor_id)\nRETURN d.forename + ' ' + d.surname AS Driver,\n       count(DISTINCT ra) AS Races,\n       count(DISTINCT CASE WHEN res.position = 1 THEN ra END) AS Wins,\n       count(DISTINCT CASE WHEN res.position <= 3 THEN ra END) AS Podiums,\n       count(DISTINCT CASE WHEN res.grid = 1 THEN ra END) AS Starts_From_Pole,\n       round(sum(res.points) * 100) / 100.0 AS Points,\n       round(avg(res.positionOrder) * 100) / 100.0 AS Avg_Finish,\n       min(res.positionOrder) AS Best_Finish,\n       min(s.year) AS First_Season, max(s.year) AS Last_Season",
+   "params": {
+    "driver_id": 815,
+    "driver2_id": null,
+    "constructor_id": null,
+    "circuit_id": null,
+    "race_id": null,
+    "grand_prix": null,
+    "race_year": null,
+    "year_from": 2023,
+    "year_to": 2023,
+    "year": 2023,
+    "y1": null,
+    "y2": null,
+    "limit": null,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": null,
+    "cutoff_date": null,
+    "driver_name": "Sergio Pérez",
+    "season_kind": "single"
+   }
+  }
+ },
+ {
+  "id": "7",
+  "kind": "qa",
+  "session": "s05",
+  "question": "What about Leclerc?",
+  "previous_question": "How many podiums did Sergio Perez score in 2021?",
+  "category": "follow-up",
+  "expected_intent": "driver_performance",
+  "nlu_status": "ready",
+  "intent": "driver_performance",
+  "system_message": "",
+  "nlu": {
+   "intent": "driver_performance",
+   "intent_source": "cache",
+   "entities": {
+    "driver": [
+     {
+      "type": "driver",
+      "id": 844,
+      "name": "Charles Leclerc",
+      "surname": "Leclerc",
+      "text": "Leclerc",
+      "resolved_by": "unique"
+     }
+    ],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [
+     {
+      "type": "season",
+      "year_from": 2023,
+      "year_to": 2023,
+      "kind": "single",
+      "text": "2023",
+      "span": [
+       7,
+       11
+      ],
+      "in_dataset": true
+     }
+    ]
+   },
+   "cache_before": {
+    "intent": "driver_performance",
+    "driver": [
+     "Sergio Pérez"
+    ],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [
+     "2023"
+    ],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": {
+   "status": "ok",
+   "intent": "driver_performance",
+   "template_id": "driver_summary",
+   "template_description": "Totals for one driver, optionally restricted to seasons, a circuit and/or a constructor: races, wins, podiums, points, average and best finish.",
+   "scope": "Grand Prix results only (sprints are not in the graph). A win is position 1, a podium position 1-3. Average finish uses positionOrder over every race entry, retirements included. Points are the points scored in those races as stored in the data.",
+   "columns": [
+    "Driver",
+    "Races",
+    "Wins",
+    "Podiums",
+    "Starts_From_Pole",
+    "Points",
+    "Avg_Finish",
+    "Best_Finish",
+    "First_Season",
+    "Last_Season"
+   ],
+   "rows": [
+    {
+     "Driver": "Charles Leclerc",
+     "Races": 22,
+     "Wins": 0,
+     "Podiums": 6,
+     "Starts_From_Pole": 5,
+     "Points": 185.0,
+     "Avg_Finish": 8.23,
+     "Best_Finish": 2,
+     "First_Season": 2023,
+     "Last_Season": 2023
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(res:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (ra)-[:AT_CIRCUIT]->(ci:Circuit)\nMATCH (res)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nWHERE ($year_from IS NULL OR s.year >= $year_from) AND ($year_to IS NULL OR s.year <= $year_to)\n  AND ($circuit_id IS NULL OR ci.circuitId = $circuit_id) AND ($grand_prix IS NULL OR ra.name = $grand_prix)\n  AND ($constructor_id IS NULL OR c.constructorId = $constructor_id)\nRETURN d.forename + ' ' + d.surname AS Driver,\n       count(DISTINCT ra) AS Races,\n       count(DISTINCT CASE WHEN res.position = 1 THEN ra END) AS Wins,\n       count(DISTINCT CASE WHEN res.position <= 3 THEN ra END) AS Podiums,\n       count(DISTINCT CASE WHEN res.grid = 1 THEN ra END) AS Starts_From_Pole,\n       round(sum(res.points) * 100) / 100.0 AS Points,\n       round(avg(res.positionOrder) * 100) / 100.0 AS Avg_Finish,\n       min(res.positionOrder) AS Best_Finish,\n       min(s.year) AS First_Season, max(s.year) AS Last_Season",
+   "params": {
+    "driver_id": 844,
+    "driver2_id": null,
+    "constructor_id": null,
+    "circuit_id": null,
+    "race_id": null,
+    "grand_prix": null,
+    "race_year": null,
+    "year_from": 2023,
+    "year_to": 2023,
+    "year": 2023,
+    "y1": null,
+    "y2": null,
+    "limit": null,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": null,
+    "cutoff_date": null,
+    "driver_name": "Charles Leclerc",
+    "season_kind": "single"
+   }
+  }
+ },
+ {
+  "id": "8",
+  "kind": "qa",
+  "session": "s06",
+  "question": "How dependable were Ferrari cars from 2015 to 2018?",
+  "previous_question": null,
+  "category": "normal",
+  "expected_intent": "constructor_performance",
+  "nlu_status": "ready",
+  "intent": "constructor_performance",
+  "system_message": "",
+  "nlu": {
+   "intent": "constructor_performance",
+   "intent_source": "classifier",
+   "entities": {
+    "driver": [],
+    "constructor": [
+     {
+      "type": "constructor",
+      "id": 6,
+      "name": "Ferrari",
+      "text": "Ferrari",
+      "resolved_by": "unique"
+     }
+    ],
+    "circuit": [],
+    "race": [],
+    "season": [
+     {
+      "type": "season",
+      "year_from": 2015,
+      "year_to": 2018,
+      "kind": "range",
+      "text": "2015 to 2018",
+      "span": [
+       38,
+       50
+      ],
+      "in_dataset": true
+     }
+    ]
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": {
+   "status": "ok",
+   "intent": "constructor_performance",
+   "template_id": "constructor_summary",
+   "template_description": "One constructor over a period: entries, wins, podiums, points and reliability (classified finishes / entries).",
+   "scope": "Grand Prix results only. Reliability = share of the team's race entries with a classified finish (status 'Finished' or '+N Laps'), as in Milestone 2, from 0 to 1. Points are summed race points, not the official constructors' standings.",
+   "columns": [
+    "Constructor",
+    "From_Season",
+    "To_Season",
+    "Races",
+    "Entries",
+    "Classified",
+    "Reliability",
+    "Wins",
+    "Podium_Finishes",
+    "Points"
+   ],
+   "rows": [
+    {
+     "Constructor": "Ferrari",
+     "From_Season": 2015,
+     "To_Season": 2018,
+     "Races": 81,
+     "Entries": 162,
+     "Classified": 136,
+     "Reliability": 0.84,
+     "Wins": 14,
+     "Podium_Finishes": 71,
+     "Points": 1919.0
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (c:Constructor {constructorId: $constructor_id})<-[:FOR_CONSTRUCTOR]-(res:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (res)-[:HAS_STATUS]->(st:Status)\nWHERE ($year_from IS NULL OR s.year >= $year_from) AND ($year_to IS NULL OR s.year <= $year_to)\nWITH c, s, ra, res, CASE WHEN (st.status = 'Finished' OR st.status STARTS WITH '+') THEN 1 ELSE 0 END AS classified\nRETURN c.constructor_name AS Constructor, min(s.year) AS From_Season, max(s.year) AS To_Season,\n       count(DISTINCT ra) AS Races, count(res) AS Entries, sum(classified) AS Classified,\n       round(1000.0 * sum(classified) / count(res)) / 1000.0 AS Reliability,\n       count(DISTINCT CASE WHEN res.position = 1 THEN ra END) AS Wins,\n       sum(CASE WHEN res.position <= 3 THEN 1 ELSE 0 END) AS Podium_Finishes,\n       round(sum(res.points) * 100) / 100.0 AS Points",
+   "params": {
+    "driver_id": null,
+    "driver2_id": null,
+    "constructor_id": 6,
+    "circuit_id": null,
+    "race_id": null,
+    "grand_prix": null,
+    "race_year": null,
+    "year_from": 2015,
+    "year_to": 2018,
+    "year": null,
+    "y1": null,
+    "y2": null,
+    "limit": null,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": null,
+    "cutoff_date": null,
+    "constructor_name": "Ferrari",
+    "season_kind": "range"
+   }
+  }
+ },
+ {
+  "id": "9",
+  "kind": "qa",
+  "session": "s06",
+  "question": "And Williams?",
+  "previous_question": "How dependable were Ferrari cars from 2015 to 2018?",
+  "category": "follow-up",
+  "expected_intent": "constructor_performance",
+  "nlu_status": "ready",
+  "intent": "constructor_performance",
+  "system_message": "",
+  "nlu": {
+   "intent": "constructor_performance",
+   "intent_source": "cache",
+   "entities": {
+    "driver": [],
+    "constructor": [
+     {
+      "type": "constructor",
+      "id": 3,
+      "name": "Williams",
+      "text": "Williams",
+      "resolved_by": "unique"
+     }
+    ],
+    "circuit": [],
+    "race": [],
+    "season": [
+     {
+      "type": "season",
+      "year_from": 2015,
+      "year_to": 2018,
+      "kind": "range",
+      "text": "2015 to 2018",
+      "span": [
+       38,
+       50
+      ],
+      "in_dataset": true
+     }
+    ]
+   },
+   "cache_before": {
+    "intent": "constructor_performance",
+    "driver": [],
+    "constructor": [
+     "Ferrari"
+    ],
+    "circuit": [],
+    "race": [],
+    "season": [
+     "2015-2018"
+    ],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": {
+   "status": "ok",
+   "intent": "constructor_performance",
+   "template_id": "constructor_summary",
+   "template_description": "One constructor over a period: entries, wins, podiums, points and reliability (classified finishes / entries).",
+   "scope": "Grand Prix results only. Reliability = share of the team's race entries with a classified finish (status 'Finished' or '+N Laps'), as in Milestone 2, from 0 to 1. Points are summed race points, not the official constructors' standings.",
+   "columns": [
+    "Constructor",
+    "From_Season",
+    "To_Season",
+    "Races",
+    "Entries",
+    "Classified",
+    "Reliability",
+    "Wins",
+    "Podium_Finishes",
+    "Points"
+   ],
+   "rows": [
+    {
+     "Constructor": "Williams",
+     "From_Season": 2015,
+     "To_Season": 2018,
+     "Races": 81,
+     "Entries": 162,
+     "Classified": 135,
+     "Reliability": 0.833,
+     "Wins": 0,
+     "Podium_Finishes": 6,
+     "Points": 485.0
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (c:Constructor {constructorId: $constructor_id})<-[:FOR_CONSTRUCTOR]-(res:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (res)-[:HAS_STATUS]->(st:Status)\nWHERE ($year_from IS NULL OR s.year >= $year_from) AND ($year_to IS NULL OR s.year <= $year_to)\nWITH c, s, ra, res, CASE WHEN (st.status = 'Finished' OR st.status STARTS WITH '+') THEN 1 ELSE 0 END AS classified\nRETURN c.constructor_name AS Constructor, min(s.year) AS From_Season, max(s.year) AS To_Season,\n       count(DISTINCT ra) AS Races, count(res) AS Entries, sum(classified) AS Classified,\n       round(1000.0 * sum(classified) / count(res)) / 1000.0 AS Reliability,\n       count(DISTINCT CASE WHEN res.position = 1 THEN ra END) AS Wins,\n       sum(CASE WHEN res.position <= 3 THEN 1 ELSE 0 END) AS Podium_Finishes,\n       round(sum(res.points) * 100) / 100.0 AS Points",
+   "params": {
+    "driver_id": null,
+    "driver2_id": null,
+    "constructor_id": 3,
+    "circuit_id": null,
+    "race_id": null,
+    "grand_prix": null,
+    "race_year": null,
+    "year_from": 2015,
+    "year_to": 2018,
+    "year": null,
+    "y1": null,
+    "y2": null,
+    "limit": null,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": null,
+    "cutoff_date": null,
+    "constructor_name": "Williams",
+    "season_kind": "range"
+   }
+  }
+ },
+ {
+  "id": "10",
+  "kind": "qa",
+  "session": "s07",
+  "question": "Which team won the most points in 2016?",
+  "previous_question": null,
+  "category": "normal",
+  "expected_intent": "constructor_performance",
+  "nlu_status": "ready",
+  "intent": "constructor_performance",
+  "system_message": "",
+  "nlu": {
+   "intent": "constructor_performance",
+   "intent_source": "classifier",
+   "entities": {
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [
+     {
+      "type": "season",
+      "year_from": 2016,
+      "year_to": 2016,
+      "kind": "single",
+      "text": "2016",
+      "span": [
+       34,
+       38
+      ],
+      "in_dataset": true
+     }
+    ]
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": {
+   "status": "ok",
+   "intent": "constructor_performance",
+   "template_id": "constructor_ranking",
+   "template_description": "Constructors ranked by points (then wins) over a season or range of seasons.",
+   "scope": "Grand Prix points summed per constructor (sprints excluded, so this can differ from the official constructors' championship). Top 10 only.",
+   "columns": [
+    "Constructor",
+    "Entries",
+    "Wins",
+    "Podium_Finishes",
+    "Points"
+   ],
+   "rows": [
+    {
+     "Constructor": "Mercedes",
+     "Entries": 42,
+     "Wins": 19,
+     "Podium_Finishes": 33,
+     "Points": 765.0
+    },
+    {
+     "Constructor": "Red Bull",
+     "Entries": 42,
+     "Wins": 2,
+     "Podium_Finishes": 16,
+     "Points": 468.0
+    },
+    {
+     "Constructor": "Ferrari",
+     "Entries": 42,
+     "Wins": 0,
+     "Podium_Finishes": 11,
+     "Points": 398.0
+    },
+    {
+     "Constructor": "Force India",
+     "Entries": 42,
+     "Wins": 0,
+     "Podium_Finishes": 2,
+     "Points": 173.0
+    },
+    {
+     "Constructor": "Williams",
+     "Entries": 42,
+     "Wins": 0,
+     "Podium_Finishes": 1,
+     "Points": 138.0
+    },
+    {
+     "Constructor": "McLaren",
+     "Entries": 42,
+     "Wins": 0,
+     "Podium_Finishes": 0,
+     "Points": 76.0
+    },
+    {
+     "Constructor": "Toro Rosso",
+     "Entries": 42,
+     "Wins": 0,
+     "Podium_Finishes": 0,
+     "Points": 63.0
+    },
+    {
+     "Constructor": "Haas F1 Team",
+     "Entries": 42,
+     "Wins": 0,
+     "Podium_Finishes": 0,
+     "Points": 29.0
+    },
+    {
+     "Constructor": "Renault",
+     "Entries": 42,
+     "Wins": 0,
+     "Podium_Finishes": 0,
+     "Points": 8.0
+    },
+    {
+     "Constructor": "Sauber",
+     "Entries": 42,
+     "Wins": 0,
+     "Podium_Finishes": 0,
+     "Points": 2.0
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (c:Constructor)<-[:FOR_CONSTRUCTOR]-(res:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nWHERE ($year_from IS NULL OR s.year >= $year_from) AND ($year_to IS NULL OR s.year <= $year_to)\nWITH c, count(res) AS entries, count(DISTINCT CASE WHEN res.position = 1 THEN ra END) AS wins,\n     sum(CASE WHEN res.position <= 3 THEN 1 ELSE 0 END) AS podiums, sum(res.points) AS points\nRETURN c.constructor_name AS Constructor, entries AS Entries, wins AS Wins, podiums AS Podium_Finishes,\n       round(points * 100) / 100.0 AS Points\nORDER BY Points DESC, Wins DESC\nLIMIT 10",
+   "params": {
+    "driver_id": null,
+    "driver2_id": null,
+    "constructor_id": null,
+    "circuit_id": null,
+    "race_id": null,
+    "grand_prix": null,
+    "race_year": null,
+    "year_from": 2016,
+    "year_to": 2016,
+    "year": 2016,
+    "y1": null,
+    "y2": null,
+    "limit": null,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": null,
+    "cutoff_date": null,
+    "season_kind": "single"
+   }
+  }
+ },
+ {
+  "id": "11",
+  "kind": "qa",
+  "session": "s08",
+  "question": "Which constructors were most reliable between 2014 and 2021?",
+  "previous_question": null,
+  "category": "normal",
+  "expected_intent": "constructor_performance",
+  "nlu_status": "ready",
+  "intent": "constructor_performance",
+  "system_message": "",
+  "nlu": {
+   "intent": "constructor_performance",
+   "intent_source": "classifier",
+   "entities": {
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [
+     {
+      "type": "season",
+      "year_from": 2014,
+      "year_to": 2021,
+      "kind": "range",
+      "text": "between 2014 and 2021",
+      "span": [
+       38,
+       59
+      ],
+      "in_dataset": true
+     }
+    ]
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": {
+   "status": "ok",
+   "intent": "constructor_performance",
+   "template_id": "constructor_reliability_ranking",
+   "template_description": "Constructors ranked by reliability over a period (with a minimum number of entries).",
+   "scope": "Reliability = classified finishes / race entries (Milestone 2 definition). Only constructors with at least min_entries entries in the period are ranked. Top 10 only.",
+   "columns": [
+    "Constructor",
+    "Entries",
+    "Classified",
+    "Reliability"
+   ],
+   "rows": [
+    {
+     "Constructor": "Mercedes",
+     "Entries": 320,
+     "Classified": 298,
+     "Reliability": 0.931
+    },
+    {
+     "Constructor": "Alfa Romeo",
+     "Entries": 120,
+     "Classified": 109,
+     "Reliability": 0.908
+    },
+    {
+     "Constructor": "Ferrari",
+     "Entries": 320,
+     "Classified": 277,
+     "Reliability": 0.866
+    },
+    {
+     "Constructor": "Force India",
+     "Entries": 200,
+     "Classified": 169,
+     "Reliability": 0.845
+    },
+    {
+     "Constructor": "Williams",
+     "Entries": 320,
+     "Classified": 266,
+     "Reliability": 0.831
+    },
+    {
+     "Constructor": "Red Bull",
+     "Entries": 320,
+     "Classified": 263,
+     "Reliability": 0.822
+    },
+    {
+     "Constructor": "McLaren",
+     "Entries": 320,
+     "Classified": 248,
+     "Reliability": 0.775
+    },
+    {
+     "Constructor": "Haas F1 Team",
+     "Entries": 244,
+     "Classified": 188,
+     "Reliability": 0.77
+    },
+    {
+     "Constructor": "Renault",
+     "Entries": 200,
+     "Classified": 151,
+     "Reliability": 0.755
+    },
+    {
+     "Constructor": "Sauber",
+     "Entries": 200,
+     "Classified": 149,
+     "Reliability": 0.745
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (c:Constructor)<-[:FOR_CONSTRUCTOR]-(res:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (res)-[:HAS_STATUS]->(st:Status)\nWHERE ($year_from IS NULL OR s.year >= $year_from) AND ($year_to IS NULL OR s.year <= $year_to)\nWITH c, count(res) AS entries, sum(CASE WHEN (st.status = 'Finished' OR st.status STARTS WITH '+') THEN 1 ELSE 0 END) AS classified\nWHERE entries >= $min_entries\nRETURN c.constructor_name AS Constructor, entries AS Entries, classified AS Classified,\n       round(1000.0 * classified / entries) / 1000.0 AS Reliability\nORDER BY Reliability DESC, Entries DESC\nLIMIT 10",
+   "params": {
+    "driver_id": null,
+    "driver2_id": null,
+    "constructor_id": null,
+    "circuit_id": null,
+    "race_id": null,
+    "grand_prix": null,
+    "race_year": null,
+    "year_from": 2014,
+    "year_to": 2021,
+    "year": null,
+    "y1": null,
+    "y2": null,
+    "limit": null,
+    "min_entries": 100,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": null,
+    "cutoff_date": null,
+    "season_kind": "range"
+   }
+  }
+ },
+ {
+  "id": "12",
+  "kind": "qa",
+  "session": "s09",
+  "question": "Which teams suffered the most mechanical retirements in 2015?",
+  "previous_question": null,
+  "category": "normal",
+  "expected_intent": "constructor_performance",
+  "nlu_status": "ready",
+  "intent": "constructor_performance",
+  "system_message": "",
+  "nlu": {
+   "intent": "constructor_performance",
+   "intent_source": "classifier",
+   "entities": {
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [
+     {
+      "type": "season",
+      "year_from": 2015,
+      "year_to": 2015,
+      "kind": "single",
+      "text": "2015",
+      "span": [
+       56,
+       60
+      ],
+      "in_dataset": true
+     }
+    ]
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": {
+   "status": "ok",
+   "intent": "constructor_performance",
+   "template_id": "constructor_failures",
+   "template_description": "Car-failure retirements per constructor (status text matched with the Milestone 1 mechanical list).",
+   "scope": "A car failure is a retirement whose status names a component (engine, gearbox, hydraulics, ...) and not a crash, a driver issue or a vague 'Retired' (Milestone 1, Q3 keyword mapping). Grand Prix results only.",
+   "columns": [
+    "Constructor",
+    "Entries",
+    "Car_Failures",
+    "Failure_Rate"
+   ],
+   "rows": [
+    {
+     "Constructor": "Toro Rosso",
+     "Entries": 38,
+     "Car_Failures": 9,
+     "Failure_Rate": 0.237
+    },
+    {
+     "Constructor": "McLaren",
+     "Entries": 38,
+     "Car_Failures": 8,
+     "Failure_Rate": 0.211
+    },
+    {
+     "Constructor": "Lotus F1",
+     "Entries": 38,
+     "Car_Failures": 5,
+     "Failure_Rate": 0.132
+    },
+    {
+     "Constructor": "Red Bull",
+     "Entries": 38,
+     "Car_Failures": 4,
+     "Failure_Rate": 0.105
+    },
+    {
+     "Constructor": "Force India",
+     "Entries": 38,
+     "Car_Failures": 3,
+     "Failure_Rate": 0.079
+    },
+    {
+     "Constructor": "Manor Marussia",
+     "Entries": 36,
+     "Car_Failures": 2,
+     "Failure_Rate": 0.056
+    },
+    {
+     "Constructor": "Mercedes",
+     "Entries": 38,
+     "Car_Failures": 2,
+     "Failure_Rate": 0.053
+    },
+    {
+     "Constructor": "Ferrari",
+     "Entries": 38,
+     "Car_Failures": 2,
+     "Failure_Rate": 0.053
+    },
+    {
+     "Constructor": "Sauber",
+     "Entries": 38,
+     "Car_Failures": 2,
+     "Failure_Rate": 0.053
+    },
+    {
+     "Constructor": "Williams",
+     "Entries": 38,
+     "Car_Failures": 2,
+     "Failure_Rate": 0.053
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (c:Constructor)<-[:FOR_CONSTRUCTOR]-(res:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (res)-[:HAS_STATUS]->(st:Status)\nWHERE ($year_from IS NULL OR s.year >= $year_from) AND ($year_to IS NULL OR s.year <= $year_to) AND ($constructor_id IS NULL OR c.constructorId = $constructor_id)\nWITH c, res, toLower(st.status) AS status\nWITH c, res, status,\n     CASE WHEN any(w IN $mech_words WHERE status CONTAINS w) AND NOT any(w IN $excl_words WHERE status CONTAINS w)\n          THEN 1 ELSE 0 END AS failure\nWITH c, count(res) AS entries, sum(failure) AS failures\nWHERE failures > 0\nRETURN c.constructor_name AS Constructor, entries AS Entries, failures AS Car_Failures,\n       round(1000.0 * failures / entries) / 1000.0 AS Failure_Rate\nORDER BY Car_Failures DESC, Failure_Rate DESC\nLIMIT 10",
+   "params": {
+    "driver_id": null,
+    "driver2_id": null,
+    "constructor_id": null,
+    "circuit_id": null,
+    "race_id": null,
+    "grand_prix": null,
+    "race_year": null,
+    "year_from": 2015,
+    "year_to": 2015,
+    "year": 2015,
+    "y1": null,
+    "y2": null,
+    "limit": null,
+    "min_entries": null,
+    "mech_words": [
+     "engine",
+     "gearbox",
+     "transmission",
+     "clutch",
+     "hydraulic",
+     "electric",
+     "radiator",
+     "suspension",
+     "brake",
+     "differential",
+     "overheat",
+     "mechanical",
+     "power unit",
+     "turbo",
+     "fuel",
+     "oil",
+     "water",
+     "throttle",
+     "steering",
+     "exhaust",
+     "driveshaft",
+     "halfshaft",
+     "axle",
+     "battery",
+     "ers",
+     "power loss",
+     "vibration",
+     "spark",
+     "pneumatic",
+     "cooling",
+     "pump",
+     "injection",
+     "ignition",
+     "alternator",
+     "magneto",
+     "crankshaft",
+     "piston",
+     "valve",
+     "wheel bearing",
+     "drivetrain",
+     "technical",
+     "distributor",
+     "launch control"
+    ],
+    "excl_words": [
+     "driver",
+     "collision",
+     "accident",
+     "spun",
+     "disqualified",
+     "excluded",
+     "damage",
+     "debris",
+     "puncture",
+     "tyre",
+     "wheel nut",
+     "out of fuel",
+     "fuel rig",
+     "illness",
+     "injur",
+     "withdrew",
+     "did not",
+     "underweight",
+     "safety",
+     "physical",
+     "fatal",
+     "not classified",
+     "retired",
+     "handling"
+    ],
+    "non_start_statuses": null,
+    "cutoff_date": null,
+    "season_kind": "single"
+   }
+  }
+ },
+ {
+  "id": "13",
+  "kind": "qa",
+  "session": "s10",
+  "question": "Who came out on top more often between Hamilton and Nico Rosberg as teammates?",
+  "previous_question": null,
+  "category": "normal",
+  "expected_intent": "head_to_head",
+  "nlu_status": "ready",
+  "intent": "head_to_head",
+  "system_message": "",
+  "nlu": {
+   "intent": "head_to_head",
+   "intent_source": "classifier",
+   "entities": {
+    "driver": [
+     {
+      "type": "driver",
+      "id": 1,
+      "name": "Lewis Hamilton",
+      "surname": "Hamilton",
+      "text": "Hamilton",
+      "resolved_by": "prominence"
+     },
+     {
+      "type": "driver",
+      "id": 3,
+      "name": "Nico Rosberg",
+      "surname": "Rosberg",
+      "text": "Nico Rosberg",
+      "resolved_by": "full_name"
+     }
+    ],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": []
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": {
+   "status": "ok",
+   "intent": "head_to_head",
+   "template_id": "h2h_teammates",
+   "template_description": "Two drivers as teammates: races they shared in the same car make, and who finished ahead (positionOrder).",
+   "scope": "Only races where both drove for the same constructor. 'Ahead' compares positionOrder, so a retirement counts as finishing behind. A shared drive (1950s) uses the driver's best car in that race.",
+   "columns": [
+    "Driver_1",
+    "Driver_2",
+    "Constructor",
+    "From_Season",
+    "To_Season",
+    "Shared_Races",
+    "Driver_1_Ahead",
+    "Driver_2_Ahead"
+   ],
+   "rows": [
+    {
+     "Driver_1": "Lewis Hamilton",
+     "Driver_2": "Nico Rosberg",
+     "Constructor": "Mercedes",
+     "From_Season": 2013,
+     "To_Season": 2016,
+     "Shared_Races": 78,
+     "Driver_1_Ahead": 45,
+     "Driver_2_Ahead": 33
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (d1:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r1:Result)-[:FOR_RACE]->(ra:Race)<-[:FOR_RACE]-(r2:Result)-[:BY_DRIVER]->(d2:Driver {driverId: $driver2_id})\nMATCH (ra)-[:IN_SEASON]->(s:Season)\nMATCH (r1)-[:FOR_CONSTRUCTOR]->(c1:Constructor)\nMATCH (r2)-[:FOR_CONSTRUCTOR]->(c2:Constructor)\nWHERE ($year_from IS NULL OR s.year >= $year_from) AND ($year_to IS NULL OR s.year <= $year_to)\n  AND c1 = c2 AND ($constructor_id IS NULL OR c1.constructorId = $constructor_id)\nWITH d1, d2, c1, ra, s, min(r1.positionOrder) AS p1, min(r2.positionOrder) AS p2\nRETURN d1.forename + ' ' + d1.surname AS Driver_1, d2.forename + ' ' + d2.surname AS Driver_2,\n       c1.constructor_name AS Constructor, min(s.year) AS From_Season, max(s.year) AS To_Season,\n       count(ra) AS Shared_Races,\n       sum(CASE WHEN p1 < p2 THEN 1 ELSE 0 END) AS Driver_1_Ahead,\n       sum(CASE WHEN p2 < p1 THEN 1 ELSE 0 END) AS Driver_2_Ahead\nORDER BY Shared_Races DESC\nLIMIT 10",
+   "params": {
+    "driver_id": 1,
+    "driver2_id": 3,
+    "constructor_id": null,
+    "circuit_id": null,
+    "race_id": null,
+    "grand_prix": null,
+    "race_year": null,
+    "year_from": null,
+    "year_to": null,
+    "year": null,
+    "y1": null,
+    "y2": null,
+    "limit": null,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": null,
+    "cutoff_date": null,
+    "driver_name": "Lewis Hamilton",
+    "driver2_name": "Nico Rosberg"
+   }
+  }
+ },
+ {
+  "id": "14",
+  "kind": "qa",
+  "session": "s11",
+  "question": "Compare the career wins of Alonso and Raikkonen",
+  "previous_question": null,
+  "category": "normal",
+  "expected_intent": "head_to_head",
+  "nlu_status": "ready",
+  "intent": "head_to_head",
+  "system_message": "",
+  "nlu": {
+   "intent": "head_to_head",
+   "intent_source": "classifier",
+   "entities": {
+    "driver": [
+     {
+      "type": "driver",
+      "id": 4,
+      "name": "Fernando Alonso",
+      "surname": "Alonso",
+      "text": "Alonso",
+      "resolved_by": "unique"
+     },
+     {
+      "type": "driver",
+      "id": 8,
+      "name": "Kimi Räikkönen",
+      "surname": "Räikkönen",
+      "text": "Raikkonen",
+      "resolved_by": "alias"
+     }
+    ],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": []
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": {
+   "status": "ok",
+   "intent": "head_to_head",
+   "template_id": "h2h_career",
+   "template_description": "Side-by-side career (or period) totals of two drivers: races, wins, podiums, pole starts, points.",
+   "scope": "Grand Prix results only; each driver's own totals over the whole period, not only shared races. Points systems changed over the years, so points from different eras are not directly comparable.",
+   "columns": [
+    "Driver",
+    "Races",
+    "Wins",
+    "Podiums",
+    "Starts_From_Pole",
+    "Points"
+   ],
+   "rows": [
+    {
+     "Driver": "Fernando Alonso",
+     "Races": 404,
+     "Wins": 32,
+     "Podiums": 106,
+     "Starts_From_Pole": 22,
+     "Points": 2329.0
+    },
+    {
+     "Driver": "Kimi Räikkönen",
+     "Races": 352,
+     "Wins": 21,
+     "Podiums": 103,
+     "Starts_From_Pole": 18,
+     "Points": 1873.0
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (d:Driver)<-[:BY_DRIVER]-(res:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nWHERE d.driverId IN [$driver_id, $driver2_id] AND ($year_from IS NULL OR s.year >= $year_from) AND ($year_to IS NULL OR s.year <= $year_to)\nRETURN d.forename + ' ' + d.surname AS Driver, count(DISTINCT ra) AS Races,\n       count(DISTINCT CASE WHEN res.position = 1 THEN ra END) AS Wins,\n       count(DISTINCT CASE WHEN res.position <= 3 THEN ra END) AS Podiums,\n       count(DISTINCT CASE WHEN res.grid = 1 THEN ra END) AS Starts_From_Pole,\n       round(sum(res.points) * 100) / 100.0 AS Points\nORDER BY Wins DESC\nLIMIT 2",
+   "params": {
+    "driver_id": 4,
+    "driver2_id": 8,
+    "constructor_id": null,
+    "circuit_id": null,
+    "race_id": null,
+    "grand_prix": null,
+    "race_year": null,
+    "year_from": null,
+    "year_to": null,
+    "year": null,
+    "y1": null,
+    "y2": null,
+    "limit": null,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": null,
+    "cutoff_date": null,
+    "driver_name": "Fernando Alonso",
+    "driver2_name": "Kimi Räikkönen"
+   }
+  }
+ },
+ {
+  "id": "15",
+  "kind": "qa",
+  "session": "s12",
+  "question": "Did Russell finish ahead of Norris more often in 2021?",
+  "previous_question": null,
+  "category": "normal",
+  "expected_intent": "head_to_head",
+  "nlu_status": "ready",
+  "intent": "head_to_head",
+  "system_message": "",
+  "nlu": {
+   "intent": "head_to_head",
+   "intent_source": "classifier",
+   "entities": {
+    "driver": [
+     {
+      "type": "driver",
+      "id": 847,
+      "name": "George Russell",
+      "surname": "Russell",
+      "text": "Russell",
+      "resolved_by": "unique"
+     },
+     {
+      "type": "driver",
+      "id": 846,
+      "name": "Lando Norris",
+      "surname": "Norris",
+      "text": "Norris",
+      "resolved_by": "unique"
+     }
+    ],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [
+     {
+      "type": "season",
+      "year_from": 2021,
+      "year_to": 2021,
+      "kind": "single",
+      "text": "2021",
+      "span": [
+       49,
+       53
+      ],
+      "in_dataset": true
+     }
+    ]
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": {
+   "status": "ok",
+   "intent": "head_to_head",
+   "template_id": "h2h_shared_races",
+   "template_description": "Two drivers in every race they both entered (any teams): who finished ahead, and how many of those races were as teammates.",
+   "scope": "Every race both drivers entered, whatever their teams. 'Ahead' compares positionOrder (retirements count as behind).",
+   "columns": [
+    "Driver_1",
+    "Driver_2",
+    "Shared_Races",
+    "As_Teammates",
+    "Driver_1_Ahead",
+    "Driver_2_Ahead"
+   ],
+   "rows": [
+    {
+     "Driver_1": "George Russell",
+     "Driver_2": "Lando Norris",
+     "Shared_Races": 22,
+     "As_Teammates": 0,
+     "Driver_1_Ahead": 2,
+     "Driver_2_Ahead": 20
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (d1:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r1:Result)-[:FOR_RACE]->(ra:Race)<-[:FOR_RACE]-(r2:Result)-[:BY_DRIVER]->(d2:Driver {driverId: $driver2_id})\nMATCH (ra)-[:IN_SEASON]->(s:Season)\nMATCH (r1)-[:FOR_CONSTRUCTOR]->(c1:Constructor)\nMATCH (r2)-[:FOR_CONSTRUCTOR]->(c2:Constructor)\nWHERE ($year_from IS NULL OR s.year >= $year_from) AND ($year_to IS NULL OR s.year <= $year_to)\nWITH d1, d2, ra, min(r1.positionOrder) AS p1, min(r2.positionOrder) AS p2,\n     max(CASE WHEN c1 = c2 THEN 1 ELSE 0 END) AS same_team\nRETURN d1.forename + ' ' + d1.surname AS Driver_1, d2.forename + ' ' + d2.surname AS Driver_2,\n       count(ra) AS Shared_Races, sum(same_team) AS As_Teammates,\n       sum(CASE WHEN p1 < p2 THEN 1 ELSE 0 END) AS Driver_1_Ahead,\n       sum(CASE WHEN p2 < p1 THEN 1 ELSE 0 END) AS Driver_2_Ahead",
+   "params": {
+    "driver_id": 847,
+    "driver2_id": 846,
+    "constructor_id": null,
+    "circuit_id": null,
+    "race_id": null,
+    "grand_prix": null,
+    "race_year": null,
+    "year_from": 2021,
+    "year_to": 2021,
+    "year": 2021,
+    "y1": null,
+    "y2": null,
+    "limit": null,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": null,
+    "cutoff_date": null,
+    "driver_name": "George Russell",
+    "driver2_name": "Lando Norris",
+    "season_kind": "single"
+   }
+  }
+ },
+ {
+  "id": "16",
+  "kind": "qa",
+  "session": "s13",
+  "question": "Who outqualified who more, Vettel or Ricciardo in 2014?",
+  "previous_question": null,
+  "category": "normal",
+  "expected_intent": "head_to_head",
+  "nlu_status": "ready",
+  "intent": "head_to_head",
+  "system_message": "",
+  "nlu": {
+   "intent": "head_to_head",
+   "intent_source": "classifier",
+   "entities": {
+    "driver": [
+     {
+      "type": "driver",
+      "id": 20,
+      "name": "Sebastian Vettel",
+      "surname": "Vettel",
+      "text": "Vettel",
+      "resolved_by": "unique"
+     },
+     {
+      "type": "driver",
+      "id": 817,
+      "name": "Daniel Ricciardo",
+      "surname": "Ricciardo",
+      "text": "Ricciardo",
+      "resolved_by": "unique"
+     }
+    ],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [
+     {
+      "type": "season",
+      "year_from": 2014,
+      "year_to": 2014,
+      "kind": "single",
+      "text": "2014",
+      "span": [
+       50,
+       54
+      ],
+      "in_dataset": true
+     }
+    ]
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": {
+   "status": "ok",
+   "intent": "head_to_head",
+   "template_id": "h2h_qualifying",
+   "template_description": "Qualifying head-to-head: sessions both drivers took part in, and who qualified ahead.",
+   "scope": "Qualifying records exist only from 1994 (complete from 2003). Compares qualifying position, not the grid.",
+   "columns": [
+    "Driver_1",
+    "Driver_2",
+    "Shared_Sessions",
+    "As_Teammates",
+    "Driver_1_Ahead",
+    "Driver_2_Ahead"
+   ],
+   "rows": [
+    {
+     "Driver_1": "Sebastian Vettel",
+     "Driver_2": "Daniel Ricciardo",
+     "Shared_Sessions": 18,
+     "As_Teammates": 18,
+     "Driver_1_Ahead": 7,
+     "Driver_2_Ahead": 11
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (d1:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(q1:Qualifying)-[:FOR_RACE]->(ra:Race)<-[:FOR_RACE]-(q2:Qualifying)-[:BY_DRIVER]->(d2:Driver {driverId: $driver2_id})\nMATCH (ra)-[:IN_SEASON]->(s:Season)\nMATCH (q1)-[:FOR_CONSTRUCTOR]->(c1:Constructor)\nMATCH (q2)-[:FOR_CONSTRUCTOR]->(c2:Constructor)\nWHERE ($year_from IS NULL OR s.year >= $year_from) AND ($year_to IS NULL OR s.year <= $year_to) AND ($constructor_id IS NULL OR (c1.constructorId = $constructor_id AND c2.constructorId = $constructor_id))\nRETURN d1.forename + ' ' + d1.surname AS Driver_1, d2.forename + ' ' + d2.surname AS Driver_2,\n       count(ra) AS Shared_Sessions,\n       sum(CASE WHEN c1 = c2 THEN 1 ELSE 0 END) AS As_Teammates,\n       sum(CASE WHEN q1.position < q2.position THEN 1 ELSE 0 END) AS Driver_1_Ahead,\n       sum(CASE WHEN q2.position < q1.position THEN 1 ELSE 0 END) AS Driver_2_Ahead",
+   "params": {
+    "driver_id": 20,
+    "driver2_id": 817,
+    "constructor_id": null,
+    "circuit_id": null,
+    "race_id": null,
+    "grand_prix": null,
+    "race_year": null,
+    "year_from": 2014,
+    "year_to": 2014,
+    "year": 2014,
+    "y1": null,
+    "y2": null,
+    "limit": null,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": null,
+    "cutoff_date": null,
+    "driver_name": "Sebastian Vettel",
+    "driver2_name": "Daniel Ricciardo",
+    "season_kind": "single"
+   }
+  }
+ },
+ {
+  "id": "17",
+  "kind": "qa",
+  "session": "s14",
+  "question": "Senna vs Prost head to head",
+  "previous_question": null,
+  "category": "ambiguous",
+  "expected_intent": "head_to_head",
+  "nlu_status": "clarify",
+  "intent": "head_to_head",
+  "system_message": "Which Senna do you mean: Ayrton Senna (1984–1994) or Bruno Senna (2010–2012)?",
+  "nlu": {
+   "intent": "head_to_head",
+   "intent_source": "classifier",
+   "entities": {
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": []
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": null
+ },
+ {
+  "id": "18",
+  "kind": "qa",
+  "session": "s14",
+  "question": "Ayrton",
+  "previous_question": null,
+  "category": "clarification",
+  "expected_intent": "head_to_head",
+  "nlu_status": "clarify",
+  "intent": "head_to_head",
+  "system_message": "By \"Prost\" do you mean the driver Alain Prost or the constructor Prost?",
+  "nlu": {
+   "intent": "head_to_head",
+   "intent_source": "classifier",
+   "entities": {
+    "driver": [
+     {
+      "type": "driver",
+      "id": 102,
+      "name": "Ayrton Senna",
+      "surname": "Senna",
+      "text": "Ayrton",
+      "resolved_by": "clarification"
+     }
+    ],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": []
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": "Which Senna do you mean: Ayrton Senna (1984–1994) or Bruno Senna (2010–2012)?"
+   },
+   "trace": {
+    "pronoun_fill": null
+   }
+  },
+  "rr": null
+ },
+ {
+  "id": "60",
+  "kind": "qa",
+  "session": "s14",
+  "question": "the driver",
+  "previous_question": null,
+  "category": "clarification",
+  "expected_intent": "head_to_head",
+  "nlu_status": "ready",
+  "intent": "head_to_head",
+  "system_message": "",
+  "nlu": {
+   "intent": "head_to_head",
+   "intent_source": "clarification",
+   "entities": {
+    "driver": [
+     {
+      "type": "driver",
+      "id": 102,
+      "name": "Ayrton Senna",
+      "surname": "Senna",
+      "text": "Ayrton",
+      "resolved_by": "clarification"
+     },
+     {
+      "type": "driver",
+      "id": 117,
+      "name": "Alain Prost",
+      "surname": "Prost",
+      "text": "the driver",
+      "resolved_by": "clarification"
+     }
+    ],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": []
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": "By \"Prost\" do you mean the driver Alain Prost or the constructor Prost?"
+   },
+   "trace": {
+    "pronoun_fill": null
+   }
+  },
+  "rr": {
+   "status": "ok",
+   "intent": "head_to_head",
+   "template_id": "h2h_shared_races",
+   "template_description": "Two drivers in every race they both entered (any teams): who finished ahead, and how many of those races were as teammates.",
+   "scope": "Every race both drivers entered, whatever their teams. 'Ahead' compares positionOrder (retirements count as behind).",
+   "columns": [
+    "Driver_1",
+    "Driver_2",
+    "Shared_Races",
+    "As_Teammates",
+    "Driver_1_Ahead",
+    "Driver_2_Ahead"
+   ],
+   "rows": [
+    {
+     "Driver_1": "Ayrton Senna",
+     "Driver_2": "Alain Prost",
+     "Shared_Races": 142,
+     "As_Teammates": 32,
+     "Driver_1_Ahead": 70,
+     "Driver_2_Ahead": 72
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (d1:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(r1:Result)-[:FOR_RACE]->(ra:Race)<-[:FOR_RACE]-(r2:Result)-[:BY_DRIVER]->(d2:Driver {driverId: $driver2_id})\nMATCH (ra)-[:IN_SEASON]->(s:Season)\nMATCH (r1)-[:FOR_CONSTRUCTOR]->(c1:Constructor)\nMATCH (r2)-[:FOR_CONSTRUCTOR]->(c2:Constructor)\nWHERE ($year_from IS NULL OR s.year >= $year_from) AND ($year_to IS NULL OR s.year <= $year_to)\nWITH d1, d2, ra, min(r1.positionOrder) AS p1, min(r2.positionOrder) AS p2,\n     max(CASE WHEN c1 = c2 THEN 1 ELSE 0 END) AS same_team\nRETURN d1.forename + ' ' + d1.surname AS Driver_1, d2.forename + ' ' + d2.surname AS Driver_2,\n       count(ra) AS Shared_Races, sum(same_team) AS As_Teammates,\n       sum(CASE WHEN p1 < p2 THEN 1 ELSE 0 END) AS Driver_1_Ahead,\n       sum(CASE WHEN p2 < p1 THEN 1 ELSE 0 END) AS Driver_2_Ahead",
+   "params": {
+    "driver_id": 102,
+    "driver2_id": 117,
+    "constructor_id": null,
+    "circuit_id": null,
+    "race_id": null,
+    "grand_prix": null,
+    "race_year": null,
+    "year_from": null,
+    "year_to": null,
+    "year": null,
+    "y1": null,
+    "y2": null,
+    "limit": null,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": null,
+    "cutoff_date": null,
+    "driver_name": "Ayrton Senna",
+    "driver2_name": "Alain Prost"
+   }
+  }
+ },
+ {
+  "id": "19",
+  "kind": "qa",
+  "session": "s15",
+  "question": "Who were the top three at the 2021 Italian Grand Prix?",
+  "previous_question": null,
+  "category": "normal",
+  "expected_intent": "race_circuit_facts",
+  "nlu_status": "rephrase",
+  "intent": null,
+  "system_message": "I'm not sure what you want to know. Could you rephrase the question? For example: \"How many wins did Hamilton have at Silverstone before 2020?\" or \"Who won the 2019 German Grand Prix?\"",
+  "nlu": {
+   "intent": null,
+   "intent_source": "",
+   "entities": {
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": []
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": null
+ },
+ {
+  "id": "20",
+  "kind": "qa",
+  "session": "s16",
+  "question": "In which country is the Interlagos circuit?",
+  "previous_question": null,
+  "category": "normal",
+  "expected_intent": "race_circuit_facts",
+  "nlu_status": "ready",
+  "intent": "race_circuit_facts",
+  "system_message": "",
+  "nlu": {
+   "intent": "race_circuit_facts",
+   "intent_source": "classifier",
+   "entities": {
+    "driver": [],
+    "constructor": [],
+    "circuit": [
+     {
+      "type": "circuit",
+      "id": 18,
+      "name": "Autódromo José Carlos Pace",
+      "location": "São Paulo",
+      "text": "Interlagos",
+      "resolved_by": "unique"
+     }
+    ],
+    "race": [],
+    "season": []
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": {
+   "status": "ok",
+   "intent": "race_circuit_facts",
+   "template_id": "circuit_info",
+   "template_description": "Facts about a circuit: location, country, coordinates, how many Grands Prix were held there and when.",
+   "scope": "Races_Held counts the championship Grands Prix in the data (1950-2024) held at this circuit.",
+   "columns": [
+    "Circuit",
+    "Location",
+    "Country",
+    "Latitude",
+    "Longitude",
+    "Races_Held",
+    "First_Season",
+    "Last_Season",
+    "Grand_Prix_Names"
+   ],
+   "rows": [
+    {
+     "Circuit": "Autódromo José Carlos Pace",
+     "Location": "São Paulo",
+     "Country": "Brazil",
+     "Latitude": -23.7036,
+     "Longitude": -46.6997,
+     "Races_Held": 41,
+     "First_Season": 1973,
+     "Last_Season": 2024,
+     "Grand_Prix_Names": [
+      "Brazilian Grand Prix",
+      "São Paulo Grand Prix"
+     ]
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (ci:Circuit {circuitId: $circuit_id})\nOPTIONAL MATCH (ra:Race)-[:AT_CIRCUIT]->(ci)\nOPTIONAL MATCH (ra)-[:IN_SEASON]->(s:Season)\nRETURN ci.circuit_name AS Circuit, ci.circuit_loc AS Location, ci.circuit_country AS Country,\n       ci.lat AS Latitude, ci.lng AS Longitude,\n       count(DISTINCT ra) AS Races_Held, min(s.year) AS First_Season, max(s.year) AS Last_Season,\n       collect(DISTINCT ra.name)[0..5] AS Grand_Prix_Names",
+   "params": {
+    "driver_id": null,
+    "driver2_id": null,
+    "constructor_id": null,
+    "circuit_id": 18,
+    "race_id": null,
+    "grand_prix": null,
+    "race_year": null,
+    "year_from": null,
+    "year_to": null,
+    "year": null,
+    "y1": null,
+    "y2": null,
+    "limit": null,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": null,
+    "cutoff_date": null,
+    "circuit_name": "Autódromo José Carlos Pace"
+   }
+  }
+ },
+ {
+  "id": "21",
+  "kind": "qa",
+  "session": "s17",
+  "question": "Who has the most victories at Silverstone?",
+  "previous_question": null,
+  "category": "normal",
+  "expected_intent": "race_circuit_facts",
+  "nlu_status": "rephrase",
+  "intent": null,
+  "system_message": "I'm not sure what you want to know. Could you rephrase the question? For example: \"How many wins did Hamilton have at Silverstone before 2020?\" or \"Who won the 2019 German Grand Prix?\"",
+  "nlu": {
+   "intent": null,
+   "intent_source": "",
+   "entities": {
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": []
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": null
+ },
+ {
+  "id": "22",
+  "kind": "qa",
+  "session": "s18",
+  "question": "Which Grands Prix took place at Spa?",
+  "previous_question": null,
+  "category": "normal",
+  "expected_intent": "race_circuit_facts",
+  "nlu_status": "rephrase",
+  "intent": null,
+  "system_message": "I'm not sure what you want to know. Could you rephrase the question? For example: \"How many wins did Hamilton have at Silverstone before 2020?\" or \"Who won the 2019 German Grand Prix?\"",
+  "nlu": {
+   "intent": null,
+   "intent_source": "",
+   "entities": {
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": []
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": null
+ },
+ {
+  "id": "23",
+  "kind": "qa",
+  "session": "s19",
+  "question": "Who won the 2020 German Grand Prix?",
+  "previous_question": null,
+  "category": "empty",
+  "expected_intent": "race_circuit_facts",
+  "nlu_status": "ready",
+  "intent": "race_circuit_facts",
+  "system_message": "",
+  "nlu": {
+   "intent": "race_circuit_facts",
+   "intent_source": "classifier",
+   "entities": {
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [
+     {
+      "type": "race",
+      "grand_prix": "German Grand Prix",
+      "year": 2020,
+      "race_id": null,
+      "circuit_id": null,
+      "exists": false,
+      "text": "German Grand Prix",
+      "resolved_by": "full_name",
+      "span": [
+       12,
+       16
+      ]
+     }
+    ],
+    "season": []
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": {
+   "status": "empty",
+   "intent": "race_circuit_facts",
+   "template_id": "race_result",
+   "template_description": "Result of one Grand Prix: winner / podium (or top N) with constructors, grid, plus race date and circuit.",
+   "scope": "One race, classification order (positionOrder). Time is the winner's race time or the gap to the winner.",
+   "columns": [
+    "Race",
+    "Season",
+    "Round",
+    "Date",
+    "Circuit",
+    "Location",
+    "Country",
+    "Position",
+    "Driver",
+    "Constructor",
+    "Grid",
+    "Time_Or_Status"
+   ],
+   "rows": [],
+   "message": "The knowledge graph has no data for that question. There is no 2020 German Grand Prix in the knowledge graph.",
+   "cypher": "MATCH (res:Result)-[:FOR_RACE]->(ra:Race {raceId: $race_id})-[:AT_CIRCUIT]->(ci:Circuit)\nMATCH (res)-[:BY_DRIVER]->(d:Driver)\nMATCH (res)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nMATCH (res)-[:HAS_STATUS]->(st:Status)\nRETURN ra.name AS Race, ra.year AS Season, ra.round AS Round, toString(ra.date) AS Date,\n       ci.circuit_name AS Circuit, ci.circuit_loc AS Location, ci.circuit_country AS Country,\n       res.positionOrder AS Position, d.forename + ' ' + d.surname AS Driver, c.constructor_name AS Constructor,\n       res.grid AS Grid, coalesce(res.time, st.status) AS Time_Or_Status\nORDER BY Position\nLIMIT $limit",
+   "params": {
+    "driver_id": null,
+    "driver2_id": null,
+    "constructor_id": null,
+    "circuit_id": null,
+    "race_id": null,
+    "grand_prix": "German Grand Prix",
+    "race_year": 2020,
+    "year_from": null,
+    "year_to": null,
+    "year": null,
+    "y1": null,
+    "y2": null,
+    "limit": 3,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": null,
+    "cutoff_date": null,
+    "race_exists": false
+   }
+  }
+ },
+ {
+  "id": "24",
+  "kind": "qa",
+  "session": "s20",
+  "question": "Who won the 2019 German Grand Prix?",
+  "previous_question": null,
+  "category": "normal",
+  "expected_intent": "race_circuit_facts",
+  "nlu_status": "ready",
+  "intent": "race_circuit_facts",
+  "system_message": "",
+  "nlu": {
+   "intent": "race_circuit_facts",
+   "intent_source": "classifier",
+   "entities": {
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [
+     {
+      "type": "race",
+      "grand_prix": "German Grand Prix",
+      "year": 2019,
+      "race_id": 1020,
+      "circuit_id": 10,
+      "exists": true,
+      "text": "German Grand Prix",
+      "resolved_by": "full_name",
+      "span": [
+       12,
+       16
+      ],
+      "date": "2019-07-28"
+     }
+    ],
+    "season": []
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": {
+   "status": "ok",
+   "intent": "race_circuit_facts",
+   "template_id": "race_result",
+   "template_description": "Result of one Grand Prix: winner / podium (or top N) with constructors, grid, plus race date and circuit.",
+   "scope": "One race, classification order (positionOrder). Time is the winner's race time or the gap to the winner.",
+   "columns": [
+    "Race",
+    "Season",
+    "Round",
+    "Date",
+    "Circuit",
+    "Location",
+    "Country",
+    "Position",
+    "Driver",
+    "Constructor",
+    "Grid",
+    "Time_Or_Status"
+   ],
+   "rows": [
+    {
+     "Race": "German Grand Prix",
+     "Season": 2019,
+     "Round": 11,
+     "Date": "2019-07-28",
+     "Circuit": "Hockenheimring",
+     "Location": "Hockenheim",
+     "Country": "Germany",
+     "Position": 1,
+     "Driver": "Max Verstappen",
+     "Constructor": "Red Bull",
+     "Grid": 2,
+     "Time_Or_Status": "1:44:31.275"
+    },
+    {
+     "Race": "German Grand Prix",
+     "Season": 2019,
+     "Round": 11,
+     "Date": "2019-07-28",
+     "Circuit": "Hockenheimring",
+     "Location": "Hockenheim",
+     "Country": "Germany",
+     "Position": 2,
+     "Driver": "Sebastian Vettel",
+     "Constructor": "Ferrari",
+     "Grid": 20,
+     "Time_Or_Status": "+7.333"
+    },
+    {
+     "Race": "German Grand Prix",
+     "Season": 2019,
+     "Round": 11,
+     "Date": "2019-07-28",
+     "Circuit": "Hockenheimring",
+     "Location": "Hockenheim",
+     "Country": "Germany",
+     "Position": 3,
+     "Driver": "Daniil Kvyat",
+     "Constructor": "Toro Rosso",
+     "Grid": 14,
+     "Time_Or_Status": "+8.305"
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (res:Result)-[:FOR_RACE]->(ra:Race {raceId: $race_id})-[:AT_CIRCUIT]->(ci:Circuit)\nMATCH (res)-[:BY_DRIVER]->(d:Driver)\nMATCH (res)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nMATCH (res)-[:HAS_STATUS]->(st:Status)\nRETURN ra.name AS Race, ra.year AS Season, ra.round AS Round, toString(ra.date) AS Date,\n       ci.circuit_name AS Circuit, ci.circuit_loc AS Location, ci.circuit_country AS Country,\n       res.positionOrder AS Position, d.forename + ' ' + d.surname AS Driver, c.constructor_name AS Constructor,\n       res.grid AS Grid, coalesce(res.time, st.status) AS Time_Or_Status\nORDER BY Position\nLIMIT $limit",
+   "params": {
+    "driver_id": null,
+    "driver2_id": null,
+    "constructor_id": null,
+    "circuit_id": 10,
+    "race_id": 1020,
+    "grand_prix": null,
+    "race_year": 2019,
+    "year_from": null,
+    "year_to": null,
+    "year": null,
+    "y1": null,
+    "y2": null,
+    "limit": 3,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": null,
+    "cutoff_date": null,
+    "race_exists": true
+   }
+  }
+ },
+ {
+  "id": "25",
+  "kind": "qa",
+  "session": "s20",
+  "question": "And in 2018?",
+  "previous_question": "Who won the 2019 German Grand Prix?",
+  "category": "follow-up",
+  "expected_intent": "race_circuit_facts",
+  "nlu_status": "ready",
+  "intent": "race_circuit_facts",
+  "system_message": "",
+  "nlu": {
+   "intent": "race_circuit_facts",
+   "intent_source": "cache",
+   "entities": {
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [
+     {
+      "type": "race",
+      "grand_prix": "German Grand Prix",
+      "year": 2018,
+      "race_id": 999,
+      "circuit_id": 10,
+      "exists": true,
+      "text": "German Grand Prix",
+      "resolved_by": "full_name",
+      "span": [
+       12,
+       16
+      ],
+      "date": "2018-07-22"
+     }
+    ],
+    "season": [
+     {
+      "type": "season",
+      "year_from": 2018,
+      "year_to": 2018,
+      "kind": "single",
+      "text": "2018",
+      "span": [
+       7,
+       11
+      ],
+      "in_dataset": true
+     }
+    ]
+   },
+   "cache_before": {
+    "intent": "race_circuit_facts",
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [
+     "German Grand Prix 2019"
+    ],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": {
+   "status": "ok",
+   "intent": "race_circuit_facts",
+   "template_id": "race_result",
+   "template_description": "Result of one Grand Prix: winner / podium (or top N) with constructors, grid, plus race date and circuit.",
+   "scope": "One race, classification order (positionOrder). Time is the winner's race time or the gap to the winner.",
+   "columns": [
+    "Race",
+    "Season",
+    "Round",
+    "Date",
+    "Circuit",
+    "Location",
+    "Country",
+    "Position",
+    "Driver",
+    "Constructor",
+    "Grid",
+    "Time_Or_Status"
+   ],
+   "rows": [
+    {
+     "Race": "German Grand Prix",
+     "Season": 2018,
+     "Round": 11,
+     "Date": "2018-07-22",
+     "Circuit": "Hockenheimring",
+     "Location": "Hockenheim",
+     "Country": "Germany",
+     "Position": 1,
+     "Driver": "Lewis Hamilton",
+     "Constructor": "Mercedes",
+     "Grid": 14,
+     "Time_Or_Status": "1:32:29.845"
+    },
+    {
+     "Race": "German Grand Prix",
+     "Season": 2018,
+     "Round": 11,
+     "Date": "2018-07-22",
+     "Circuit": "Hockenheimring",
+     "Location": "Hockenheim",
+     "Country": "Germany",
+     "Position": 2,
+     "Driver": "Valtteri Bottas",
+     "Constructor": "Mercedes",
+     "Grid": 2,
+     "Time_Or_Status": "+4.535"
+    },
+    {
+     "Race": "German Grand Prix",
+     "Season": 2018,
+     "Round": 11,
+     "Date": "2018-07-22",
+     "Circuit": "Hockenheimring",
+     "Location": "Hockenheim",
+     "Country": "Germany",
+     "Position": 3,
+     "Driver": "Kimi Räikkönen",
+     "Constructor": "Ferrari",
+     "Grid": 3,
+     "Time_Or_Status": "+6.732"
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (res:Result)-[:FOR_RACE]->(ra:Race {raceId: $race_id})-[:AT_CIRCUIT]->(ci:Circuit)\nMATCH (res)-[:BY_DRIVER]->(d:Driver)\nMATCH (res)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nMATCH (res)-[:HAS_STATUS]->(st:Status)\nRETURN ra.name AS Race, ra.year AS Season, ra.round AS Round, toString(ra.date) AS Date,\n       ci.circuit_name AS Circuit, ci.circuit_loc AS Location, ci.circuit_country AS Country,\n       res.positionOrder AS Position, d.forename + ' ' + d.surname AS Driver, c.constructor_name AS Constructor,\n       res.grid AS Grid, coalesce(res.time, st.status) AS Time_Or_Status\nORDER BY Position\nLIMIT $limit",
+   "params": {
+    "driver_id": null,
+    "driver2_id": null,
+    "constructor_id": null,
+    "circuit_id": 10,
+    "race_id": 999,
+    "grand_prix": null,
+    "race_year": 2018,
+    "year_from": 2018,
+    "year_to": 2018,
+    "year": 2018,
+    "y1": null,
+    "y2": null,
+    "limit": 3,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": null,
+    "cutoff_date": null,
+    "race_exists": true,
+    "season_kind": "single"
+   }
+  }
+ },
+ {
+  "id": "26",
+  "kind": "qa",
+  "session": "s21",
+  "question": "Who was on pole for the 2019 Monaco Grand Prix?",
+  "previous_question": null,
+  "category": "normal",
+  "expected_intent": "qualifying_grid",
+  "nlu_status": "ready",
+  "intent": "qualifying_grid",
+  "system_message": "",
+  "nlu": {
+   "intent": "qualifying_grid",
+   "intent_source": "classifier",
+   "entities": {
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [
+     {
+      "type": "race",
+      "grand_prix": "Monaco Grand Prix",
+      "year": 2019,
+      "race_id": 1015,
+      "circuit_id": 6,
+      "exists": true,
+      "text": "Monaco Grand Prix",
+      "resolved_by": "full_name",
+      "span": [
+       24,
+       28
+      ],
+      "date": "2019-05-26"
+     }
+    ],
+    "season": []
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": {
+   "status": "ok",
+   "intent": "qualifying_grid",
+   "template_id": "race_grid",
+   "template_description": "Front of the grid in one race (pole, front row, top N) with qualifying position and Q1-Q3 times.",
+   "scope": "Grid = starting position from the race result (penalties included); qualifying records exist from 1994. Pole position = grid slot 1 here.",
+   "columns": [
+    "Race",
+    "Season",
+    "Grid",
+    "Driver",
+    "Constructor",
+    "Qualifying_Position",
+    "Q1",
+    "Q2",
+    "Q3",
+    "Finish"
+   ],
+   "rows": [
+    {
+     "Race": "Monaco Grand Prix",
+     "Season": 2019,
+     "Grid": 1,
+     "Driver": "Lewis Hamilton",
+     "Constructor": "Mercedes",
+     "Qualifying_Position": 1,
+     "Q1": "1:11.542",
+     "Q2": "1:10.835",
+     "Q3": "1:10.166",
+     "Finish": 1
+    },
+    {
+     "Race": "Monaco Grand Prix",
+     "Season": 2019,
+     "Grid": 2,
+     "Driver": "Valtteri Bottas",
+     "Constructor": "Mercedes",
+     "Qualifying_Position": 2,
+     "Q1": "1:11.562",
+     "Q2": "1:10.701",
+     "Q3": "1:10.252",
+     "Finish": 3
+    },
+    {
+     "Race": "Monaco Grand Prix",
+     "Season": 2019,
+     "Grid": 3,
+     "Driver": "Max Verstappen",
+     "Constructor": "Red Bull",
+     "Qualifying_Position": 3,
+     "Q1": "1:11.597",
+     "Q2": "1:10.618",
+     "Q3": "1:10.641",
+     "Finish": 4
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (res:Result)-[:FOR_RACE]->(ra:Race)-[:AT_CIRCUIT]->(ci:Circuit)\nWHERE (($race_id IS NOT NULL AND ra.raceId = $race_id) OR ($race_id IS NULL AND ci.circuitId = $circuit_id AND ra.year = $year)) AND res.grid > 0\nMATCH (res)-[:BY_DRIVER]->(d:Driver)\nMATCH (res)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nOPTIONAL MATCH (q:Qualifying)-[:FOR_RACE]->(ra), (q)-[:BY_DRIVER]->(d)\nRETURN ra.name AS Race, ra.year AS Season, res.grid AS Grid, d.forename + ' ' + d.surname AS Driver, c.constructor_name AS Constructor,\n       q.position AS Qualifying_Position, q.q1 AS Q1, q.q2 AS Q2, q.q3 AS Q3, res.positionOrder AS Finish\nORDER BY Grid\nLIMIT $limit",
+   "params": {
+    "driver_id": null,
+    "driver2_id": null,
+    "constructor_id": null,
+    "circuit_id": 6,
+    "race_id": 1015,
+    "grand_prix": null,
+    "race_year": 2019,
+    "year_from": null,
+    "year_to": null,
+    "year": null,
+    "y1": null,
+    "y2": null,
+    "limit": 3,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": null,
+    "cutoff_date": null,
+    "race_exists": true
+   }
+  }
+ },
+ {
+  "id": "27",
+  "kind": "qa",
+  "session": "s22",
+  "question": "How many times did Leclerc start from pole in 2022?",
+  "previous_question": null,
+  "category": "normal",
+  "expected_intent": "qualifying_grid",
+  "nlu_status": "ready",
+  "intent": "qualifying_grid",
+  "system_message": "",
+  "nlu": {
+   "intent": "qualifying_grid",
+   "intent_source": "classifier",
+   "entities": {
+    "driver": [
+     {
+      "type": "driver",
+      "id": 844,
+      "name": "Charles Leclerc",
+      "surname": "Leclerc",
+      "text": "Leclerc",
+      "resolved_by": "unique"
+     }
+    ],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [
+     {
+      "type": "season",
+      "year_from": 2022,
+      "year_to": 2022,
+      "kind": "single",
+      "text": "2022",
+      "span": [
+       46,
+       50
+      ],
+      "in_dataset": true
+     }
+    ]
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": {
+   "status": "ok",
+   "intent": "qualifying_grid",
+   "template_id": "driver_qualifying",
+   "template_description": "One driver's qualifying record: qualifying P1s, front rows, Q3 appearances, average qualifying and grid position, starts from pole.",
+   "scope": "Starts_From_Pole = grid slot 1 in race results (all years); this is the usual pole count. Qualifying_P1 = fastest in qualifying, from qualifying records (1994 onwards, complete from 2003); it can differ from pole on 2021-2022 sprint weekends and after grid penalties. Q3 exists only since 2006.",
+   "columns": [
+    "Driver",
+    "Race_Starts",
+    "Starts_From_Pole",
+    "Avg_Grid",
+    "Qualifying_Sessions",
+    "Qualifying_P1",
+    "Qualifying_Top2",
+    "Q3_Appearances",
+    "Avg_Qualifying_Position"
+   ],
+   "rows": [
+    {
+     "Driver": "Charles Leclerc",
+     "Race_Starts": 22,
+     "Starts_From_Pole": 9,
+     "Avg_Grid": 3.91,
+     "Qualifying_Sessions": 22,
+     "Qualifying_P1": 9,
+     "Qualifying_Top2": 15,
+     "Q3_Appearances": 20,
+     "Avg_Qualifying_Position": 3.0
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (d:Driver {driverId: $driver_id})\nOPTIONAL MATCH (d)<-[:BY_DRIVER]-(q:Qualifying)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season), (ra)-[:AT_CIRCUIT]->(ci:Circuit)\nWITH d, CASE WHEN q IS NOT NULL AND ($year_from IS NULL OR s.year >= $year_from) AND ($year_to IS NULL OR s.year <= $year_to) AND ($circuit_id IS NULL OR ci.circuitId = $circuit_id) THEN q END AS q\nWITH d, count(q) AS sessions, sum(CASE WHEN q.position = 1 THEN 1 ELSE 0 END) AS p1,\n     sum(CASE WHEN q.position <= 2 THEN 1 ELSE 0 END) AS front_rows,\n     sum(CASE WHEN q.q3 IS NOT NULL THEN 1 ELSE 0 END) AS q3, avg(q.position) AS avg_q\nOPTIONAL MATCH (d)<-[:BY_DRIVER]-(res:Result)-[:FOR_RACE]->(ra2:Race)-[:IN_SEASON]->(s:Season), (ra2)-[:AT_CIRCUIT]->(ci:Circuit)\nWITH d, sessions, p1, front_rows, q3, avg_q,\n     CASE WHEN res IS NOT NULL AND res.grid > 0 AND ($year_from IS NULL OR s.year >= $year_from) AND ($year_to IS NULL OR s.year <= $year_to) AND ($circuit_id IS NULL OR ci.circuitId = $circuit_id) THEN res END AS res\nRETURN d.forename + ' ' + d.surname AS Driver, count(res) AS Race_Starts,\n       sum(CASE WHEN res.grid = 1 THEN 1 ELSE 0 END) AS Starts_From_Pole,\n       round(avg(res.grid) * 100) / 100.0 AS Avg_Grid,\n       sessions AS Qualifying_Sessions, p1 AS Qualifying_P1, front_rows AS Qualifying_Top2,\n       q3 AS Q3_Appearances, round(avg_q * 100) / 100.0 AS Avg_Qualifying_Position",
+   "params": {
+    "driver_id": 844,
+    "driver2_id": null,
+    "constructor_id": null,
+    "circuit_id": null,
+    "race_id": null,
+    "grand_prix": null,
+    "race_year": null,
+    "year_from": 2022,
+    "year_to": 2022,
+    "year": 2022,
+    "y1": null,
+    "y2": null,
+    "limit": null,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": null,
+    "cutoff_date": null,
+    "driver_name": "Charles Leclerc",
+    "season_kind": "single"
+   }
+  }
+ },
+ {
+  "id": "28",
+  "kind": "qa",
+  "session": "s23",
+  "question": "Who climbed the most positions in the 2016 Brazilian Grand Prix?",
+  "previous_question": null,
+  "category": "normal",
+  "expected_intent": "qualifying_grid",
+  "nlu_status": "ready",
+  "intent": "qualifying_grid",
+  "system_message": "",
+  "nlu": {
+   "intent": "qualifying_grid",
+   "intent_source": "classifier",
+   "entities": {
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [
+     {
+      "type": "race",
+      "grand_prix": "Brazilian Grand Prix",
+      "year": 2016,
+      "race_id": 967,
+      "circuit_id": 18,
+      "exists": true,
+      "text": "Brazilian Grand Prix",
+      "resolved_by": "full_name",
+      "span": [
+       38,
+       42
+      ],
+      "date": "2016-11-13"
+     }
+    ],
+    "season": []
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": {
+   "status": "ok",
+   "intent": "qualifying_grid",
+   "template_id": "positions_gained",
+   "template_description": "Drivers who gained the most places from grid to finish in one race.",
+   "scope": "Classified finishers only (retired drivers have no finishing position); pit-lane starters (grid 0) excluded. Top 5.",
+   "columns": [
+    "Race",
+    "Season",
+    "Driver",
+    "Constructor",
+    "Grid",
+    "Finish",
+    "Places_Gained"
+   ],
+   "rows": [
+    {
+     "Race": "Brazilian Grand Prix",
+     "Season": 2016,
+     "Driver": "Felipe Nasr",
+     "Constructor": "Sauber",
+     "Grid": 21,
+     "Finish": 9,
+     "Places_Gained": 12
+    },
+    {
+     "Race": "Brazilian Grand Prix",
+     "Season": 2016,
+     "Driver": "Esteban Ocon",
+     "Constructor": "Manor Marussia",
+     "Grid": 22,
+     "Finish": 12,
+     "Places_Gained": 10
+    },
+    {
+     "Race": "Brazilian Grand Prix",
+     "Season": 2016,
+     "Driver": "Carlos Sainz",
+     "Constructor": "Toro Rosso",
+     "Grid": 15,
+     "Finish": 6,
+     "Places_Gained": 9
+    },
+    {
+     "Race": "Brazilian Grand Prix",
+     "Season": 2016,
+     "Driver": "Sergio Pérez",
+     "Constructor": "Force India",
+     "Grid": 9,
+     "Finish": 4,
+     "Places_Gained": 5
+    },
+    {
+     "Race": "Brazilian Grand Prix",
+     "Season": 2016,
+     "Driver": "Kevin Magnussen",
+     "Constructor": "Renault",
+     "Grid": 18,
+     "Finish": 14,
+     "Places_Gained": 4
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (res:Result)-[:FOR_RACE]->(ra:Race)-[:AT_CIRCUIT]->(ci:Circuit)\nWHERE (($race_id IS NOT NULL AND ra.raceId = $race_id) OR ($race_id IS NULL AND ci.circuitId = $circuit_id AND ra.year = $year)) AND res.grid > 0 AND res.position IS NOT NULL\nMATCH (res)-[:BY_DRIVER]->(d:Driver)\nMATCH (res)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nRETURN ra.name AS Race, ra.year AS Season, d.forename + ' ' + d.surname AS Driver, c.constructor_name AS Constructor,\n       res.grid AS Grid, res.position AS Finish, res.grid - res.position AS Places_Gained\nORDER BY Places_Gained DESC, Finish ASC\nLIMIT 5",
+   "params": {
+    "driver_id": null,
+    "driver2_id": null,
+    "constructor_id": null,
+    "circuit_id": 18,
+    "race_id": 967,
+    "grand_prix": null,
+    "race_year": 2016,
+    "year_from": null,
+    "year_to": null,
+    "year": null,
+    "y1": null,
+    "y2": null,
+    "limit": null,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": null,
+    "cutoff_date": null,
+    "race_exists": true
+   }
+  }
+ },
+ {
+  "id": "29",
+  "kind": "qa",
+  "session": "s24",
+  "question": "Which drivers took the most pole positions in 2023?",
+  "previous_question": null,
+  "category": "normal",
+  "expected_intent": "qualifying_grid",
+  "nlu_status": "ready",
+  "intent": "qualifying_grid",
+  "system_message": "",
+  "nlu": {
+   "intent": "qualifying_grid",
+   "intent_source": "classifier",
+   "entities": {
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [
+     {
+      "type": "season",
+      "year_from": 2023,
+      "year_to": 2023,
+      "kind": "single",
+      "text": "2023",
+      "span": [
+       46,
+       50
+      ],
+      "in_dataset": true
+     }
+    ]
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": {
+   "status": "ok",
+   "intent": "qualifying_grid",
+   "template_id": "qualifying_ranking",
+   "template_description": "Drivers ranked by pole positions / top-three qualifyings in a season or period.",
+   "scope": "Qualifying records (1994 onwards). Qualifying_P1 = fastest in qualifying (can differ from the official pole on 2021-2022 sprint weekends). Top 10 drivers by qualifying P1, then top-three qualifyings.",
+   "columns": [
+    "Driver",
+    "Sessions",
+    "Qualifying_P1",
+    "Top3_Qualifyings",
+    "Q3_Appearances"
+   ],
+   "rows": [
+    {
+     "Driver": "Max Verstappen",
+     "Sessions": 22,
+     "Qualifying_P1": 13,
+     "Top3_Qualifyings": 18,
+     "Q3_Appearances": 19
+    },
+    {
+     "Driver": "Charles Leclerc",
+     "Sessions": 22,
+     "Qualifying_P1": 4,
+     "Top3_Qualifyings": 13,
+     "Q3_Appearances": 20
+    },
+    {
+     "Driver": "Carlos Sainz",
+     "Sessions": 22,
+     "Qualifying_P1": 2,
+     "Top3_Qualifyings": 7,
+     "Q3_Appearances": 19
+    },
+    {
+     "Driver": "Sergio Pérez",
+     "Sessions": 22,
+     "Qualifying_P1": 2,
+     "Top3_Qualifyings": 5,
+     "Q3_Appearances": 13
+    },
+    {
+     "Driver": "Lewis Hamilton",
+     "Sessions": 22,
+     "Qualifying_P1": 1,
+     "Top3_Qualifyings": 4,
+     "Q3_Appearances": 18
+    },
+    {
+     "Driver": "Lando Norris",
+     "Sessions": 22,
+     "Qualifying_P1": 0,
+     "Top3_Qualifyings": 6,
+     "Q3_Appearances": 15
+    },
+    {
+     "Driver": "George Russell",
+     "Sessions": 22,
+     "Qualifying_P1": 0,
+     "Top3_Qualifyings": 4,
+     "Q3_Appearances": 18
+    },
+    {
+     "Driver": "Fernando Alonso",
+     "Sessions": 22,
+     "Qualifying_P1": 0,
+     "Top3_Qualifyings": 4,
+     "Q3_Appearances": 20
+    },
+    {
+     "Driver": "Oscar Piastri",
+     "Sessions": 22,
+     "Qualifying_P1": 0,
+     "Top3_Qualifyings": 3,
+     "Q3_Appearances": 14
+    },
+    {
+     "Driver": "Nico Hülkenberg",
+     "Sessions": 22,
+     "Qualifying_P1": 0,
+     "Top3_Qualifyings": 1,
+     "Q3_Appearances": 7
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (d:Driver)<-[:BY_DRIVER]-(q:Qualifying)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (q)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nWHERE ($year_from IS NULL OR s.year >= $year_from) AND ($year_to IS NULL OR s.year <= $year_to) AND ($constructor_id IS NULL OR c.constructorId = $constructor_id)\nWITH d, count(q) AS sessions, sum(CASE WHEN q.position = 1 THEN 1 ELSE 0 END) AS p1,\n     sum(CASE WHEN q.position <= 3 THEN 1 ELSE 0 END) AS top3, sum(CASE WHEN q.q3 IS NOT NULL THEN 1 ELSE 0 END) AS q3\nRETURN d.forename + ' ' + d.surname AS Driver, sessions AS Sessions, p1 AS Qualifying_P1, top3 AS Top3_Qualifyings, q3 AS Q3_Appearances\nORDER BY Qualifying_P1 DESC, Top3_Qualifyings DESC\nLIMIT 10",
+   "params": {
+    "driver_id": null,
+    "driver2_id": null,
+    "constructor_id": null,
+    "circuit_id": null,
+    "race_id": null,
+    "grand_prix": null,
+    "race_year": null,
+    "year_from": 2023,
+    "year_to": 2023,
+    "year": 2023,
+    "y1": null,
+    "y2": null,
+    "limit": null,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": null,
+    "cutoff_date": null,
+    "season_kind": "single"
+   }
+  }
+ },
+ {
+  "id": "30",
+  "kind": "qa",
+  "session": "s25",
+  "question": "Show the quickest stops of the 2021 British Grand Prix",
+  "previous_question": null,
+  "category": "normal",
+  "expected_intent": "pit_stops_strategy",
+  "nlu_status": "ready",
+  "intent": "pit_stops_strategy",
+  "system_message": "",
+  "nlu": {
+   "intent": "pit_stops_strategy",
+   "intent_source": "classifier",
+   "entities": {
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [
+     {
+      "type": "race",
+      "grand_prix": "British Grand Prix",
+      "year": 2021,
+      "race_id": 1061,
+      "circuit_id": 9,
+      "exists": true,
+      "text": "British Grand Prix",
+      "resolved_by": "full_name",
+      "span": [
+       31,
+       35
+      ],
+      "date": "2021-07-18"
+     }
+    ],
+    "season": []
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": {
+   "status": "ok",
+   "intent": "pit_stops_strategy",
+   "template_id": "fastest_pit_stops",
+   "template_description": "Fastest pit stops in a race, season, circuit or for a driver.",
+   "scope": "Pit-stop data exists from 2011. Duration is the time in the pit lane (entry to exit), not only the stationary time, so it is ~20 s rather than 2-3 s. Red-flag stops can appear as very long durations.",
+   "columns": [
+    "Race",
+    "Season",
+    "Driver",
+    "Constructor",
+    "Stop",
+    "Lap",
+    "Duration",
+    "Seconds"
+   ],
+   "rows": [
+    {
+     "Race": "British Grand Prix",
+     "Season": 2021,
+     "Driver": "Nicholas Latifi",
+     "Constructor": "Williams",
+     "Stop": 2,
+     "Lap": 19,
+     "Duration": "27.543",
+     "Seconds": 27.543
+    },
+    {
+     "Race": "British Grand Prix",
+     "Season": 2021,
+     "Driver": "George Russell",
+     "Constructor": "Williams",
+     "Stop": 2,
+     "Lap": 18,
+     "Duration": "27.812",
+     "Seconds": 27.812
+    },
+    {
+     "Race": "British Grand Prix",
+     "Season": 2021,
+     "Driver": "Sergio Pérez",
+     "Constructor": "Red Bull",
+     "Stop": 3,
+     "Lap": 38,
+     "Duration": "27.848",
+     "Seconds": 27.848
+    },
+    {
+     "Race": "British Grand Prix",
+     "Season": 2021,
+     "Driver": "Sergio Pérez",
+     "Constructor": "Red Bull",
+     "Stop": 2,
+     "Lap": 18,
+     "Duration": "27.892",
+     "Seconds": 27.892
+    },
+    {
+     "Race": "British Grand Prix",
+     "Season": 2021,
+     "Driver": "Kimi Räikkönen",
+     "Constructor": "Alfa Romeo",
+     "Stop": 2,
+     "Lap": 18,
+     "Duration": "28.110",
+     "Seconds": 28.11
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (p:PitStop)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (ra)-[:AT_CIRCUIT]->(ci:Circuit)\nMATCH (p)-[:BY_DRIVER]->(d:Driver)\nWHERE ($year_from IS NULL OR s.year >= $year_from) AND ($year_to IS NULL OR s.year <= $year_to) AND ($race_id IS NULL OR ra.raceId = $race_id) AND ($circuit_id IS NULL OR ci.circuitId = $circuit_id) AND ($driver_id IS NULL OR d.driverId = $driver_id) AND ($grand_prix IS NULL OR ra.name = $grand_prix) AND p.milliseconds IS NOT NULL\nOPTIONAL MATCH (res:Result)-[:FOR_RACE]->(ra), (res)-[:BY_DRIVER]->(d), (res)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nRETURN ra.name AS Race, s.year AS Season, d.forename + ' ' + d.surname AS Driver, c.constructor_name AS Constructor,\n       p.stop AS Stop, p.lap AS Lap, p.duration AS Duration, p.milliseconds / 1000.0 AS Seconds\nORDER BY Seconds ASC\nLIMIT 5",
+   "params": {
+    "driver_id": null,
+    "driver2_id": null,
+    "constructor_id": null,
+    "circuit_id": 9,
+    "race_id": 1061,
+    "grand_prix": null,
+    "race_year": 2021,
+    "year_from": null,
+    "year_to": null,
+    "year": null,
+    "y1": null,
+    "y2": null,
+    "limit": null,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": null,
+    "cutoff_date": null,
+    "race_exists": true
+   }
+  }
+ },
+ {
+  "id": "31",
+  "kind": "qa",
+  "session": "s26",
+  "question": "How many times did Hamilton pit in the 2021 Abu Dhabi Grand Prix?",
+  "previous_question": null,
+  "category": "normal",
+  "expected_intent": "pit_stops_strategy",
+  "nlu_status": "ready",
+  "intent": "pit_stops_strategy",
+  "system_message": "",
+  "nlu": {
+   "intent": "pit_stops_strategy",
+   "intent_source": "classifier",
+   "entities": {
+    "driver": [
+     {
+      "type": "driver",
+      "id": 1,
+      "name": "Lewis Hamilton",
+      "surname": "Hamilton",
+      "text": "Hamilton",
+      "resolved_by": "season"
+     }
+    ],
+    "constructor": [],
+    "circuit": [],
+    "race": [
+     {
+      "type": "race",
+      "grand_prix": "Abu Dhabi Grand Prix",
+      "year": 2021,
+      "race_id": 1073,
+      "circuit_id": 24,
+      "exists": true,
+      "text": "Abu Dhabi Grand Prix",
+      "resolved_by": "full_name",
+      "span": [
+       39,
+       43
+      ],
+      "date": "2021-12-12"
+     }
+    ],
+    "season": []
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": {
+   "status": "ok",
+   "intent": "pit_stops_strategy",
+   "template_id": "driver_race_stops",
+   "template_description": "Every pit stop one driver made in one race (stop number, lap, duration).",
+   "scope": "Pit-stop data exists from 2011. The number of rows is the number of stops. Duration is pit-lane time.",
+   "columns": [
+    "Driver",
+    "Race",
+    "Season",
+    "Stop",
+    "Lap",
+    "Duration",
+    "Seconds"
+   ],
+   "rows": [
+    {
+     "Driver": "Lewis Hamilton",
+     "Race": "Abu Dhabi Grand Prix",
+     "Season": 2021,
+     "Stop": 1,
+     "Lap": 14,
+     "Duration": "21.595",
+     "Seconds": 21.595
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (p:PitStop)-[:FOR_RACE]->(ra:Race)-[:AT_CIRCUIT]->(ci:Circuit)\nWHERE ($race_id IS NOT NULL AND ra.raceId = $race_id) OR ($race_id IS NULL AND ci.circuitId = $circuit_id AND ra.year = $year)\nMATCH (p)-[:BY_DRIVER]->(d:Driver {driverId: $driver_id})\nRETURN d.forename + ' ' + d.surname AS Driver, ra.name AS Race, ra.year AS Season,\n       p.stop AS Stop, p.lap AS Lap, p.duration AS Duration, p.milliseconds / 1000.0 AS Seconds\nORDER BY Stop\nLIMIT 10",
+   "params": {
+    "driver_id": 1,
+    "driver2_id": null,
+    "constructor_id": null,
+    "circuit_id": 24,
+    "race_id": 1073,
+    "grand_prix": null,
+    "race_year": 2021,
+    "year_from": null,
+    "year_to": null,
+    "year": null,
+    "y1": null,
+    "y2": null,
+    "limit": null,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": null,
+    "cutoff_date": null,
+    "driver_name": "Lewis Hamilton",
+    "race_exists": true
+   }
+  }
+ },
+ {
+  "id": "32",
+  "kind": "qa",
+  "session": "s27",
+  "question": "On average how many pit stops does each driver make at Silverstone?",
+  "previous_question": null,
+  "category": "normal",
+  "expected_intent": "pit_stops_strategy",
+  "nlu_status": "ready",
+  "intent": "pit_stops_strategy",
+  "system_message": "",
+  "nlu": {
+   "intent": "pit_stops_strategy",
+   "intent_source": "classifier",
+   "entities": {
+    "driver": [],
+    "constructor": [],
+    "circuit": [
+     {
+      "type": "circuit",
+      "id": 9,
+      "name": "Silverstone Circuit",
+      "location": "Silverstone",
+      "text": "Silverstone",
+      "resolved_by": "unique"
+     }
+    ],
+    "race": [],
+    "season": []
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": {
+   "status": "ok",
+   "intent": "pit_stops_strategy",
+   "template_id": "average_stops",
+   "template_description": "Average number of stops per driver per race at a circuit, in a season, for a driver or a team.",
+   "scope": "Pit-stop data exists from 2011. Averages cover drivers who made at least one stop in a race.",
+   "columns": [
+    "Races",
+    "Driver_Races",
+    "Avg_Stops_Per_Driver",
+    "Max_Stops",
+    "Min_Stops"
+   ],
+   "rows": [
+    {
+     "Races": 15,
+     "Driver_Races": 288,
+     "Avg_Stops_Per_Driver": 1.94,
+     "Max_Stops": 4,
+     "Min_Stops": 1
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (p:PitStop)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (ra)-[:AT_CIRCUIT]->(ci:Circuit)\nMATCH (p)-[:BY_DRIVER]->(d:Driver)\nWHERE ($year_from IS NULL OR s.year >= $year_from) AND ($year_to IS NULL OR s.year <= $year_to) AND ($race_id IS NULL OR ra.raceId = $race_id) AND ($circuit_id IS NULL OR ci.circuitId = $circuit_id) AND ($driver_id IS NULL OR d.driverId = $driver_id) AND ($grand_prix IS NULL OR ra.name = $grand_prix)\nWITH ra, d, count(p) AS stops\nRETURN count(DISTINCT ra) AS Races, count(*) AS Driver_Races, round(avg(stops) * 100) / 100.0 AS Avg_Stops_Per_Driver,\n       max(stops) AS Max_Stops, min(stops) AS Min_Stops",
+   "params": {
+    "driver_id": null,
+    "driver2_id": null,
+    "constructor_id": null,
+    "circuit_id": 9,
+    "race_id": null,
+    "grand_prix": null,
+    "race_year": null,
+    "year_from": null,
+    "year_to": null,
+    "year": null,
+    "y1": null,
+    "y2": null,
+    "limit": null,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": null,
+    "cutoff_date": null,
+    "circuit_name": "Silverstone Circuit"
+   }
+  }
+ },
+ {
+  "id": "33",
+  "kind": "qa",
+  "session": "s28",
+  "question": "Which constructor had the fastest average pit stops in 2018?",
+  "previous_question": null,
+  "category": "normal",
+  "expected_intent": "pit_stops_strategy",
+  "nlu_status": "ready",
+  "intent": "pit_stops_strategy",
+  "system_message": "",
+  "nlu": {
+   "intent": "pit_stops_strategy",
+   "intent_source": "classifier",
+   "entities": {
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [
+     {
+      "type": "season",
+      "year_from": 2018,
+      "year_to": 2018,
+      "kind": "single",
+      "text": "2018",
+      "span": [
+       55,
+       59
+      ],
+      "in_dataset": true
+     }
+    ]
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": {
+   "status": "ok",
+   "intent": "pit_stops_strategy",
+   "template_id": "team_pit_ranking",
+   "template_description": "Constructors ranked by average pit-stop time (pit-lane time) in a season or at a circuit.",
+   "scope": "Pit-lane time from 2011 onwards. Stops of 60 s or more (red flags, repairs) are excluded and a team needs at least 10 stops to be ranked. Pit-lane length differs by circuit, so compare teams within the same scope.",
+   "columns": [
+    "Constructor",
+    "Stops",
+    "Avg_Seconds",
+    "Fastest_Seconds"
+   ],
+   "rows": [
+    {
+     "Constructor": "Mercedes",
+     "Stops": 54,
+     "Avg_Seconds": 23.67,
+     "Fastest_Seconds": 18.978
+    },
+    {
+     "Constructor": "Red Bull",
+     "Stops": 46,
+     "Avg_Seconds": 23.78,
+     "Fastest_Seconds": 19.087
+    },
+    {
+     "Constructor": "Renault",
+     "Stops": 51,
+     "Avg_Seconds": 24.21,
+     "Fastest_Seconds": 18.509
+    },
+    {
+     "Constructor": "Toro Rosso",
+     "Stops": 52,
+     "Avg_Seconds": 24.39,
+     "Fastest_Seconds": 18.084
+    },
+    {
+     "Constructor": "Ferrari",
+     "Stops": 53,
+     "Avg_Seconds": 24.72,
+     "Fastest_Seconds": 18.657
+    },
+    {
+     "Constructor": "Williams",
+     "Stops": 64,
+     "Avg_Seconds": 24.82,
+     "Fastest_Seconds": 18.61
+    },
+    {
+     "Constructor": "Sauber",
+     "Stops": 50,
+     "Avg_Seconds": 25.17,
+     "Fastest_Seconds": 14.998
+    },
+    {
+     "Constructor": "Force India",
+     "Stops": 52,
+     "Avg_Seconds": 25.18,
+     "Fastest_Seconds": 19.57
+    },
+    {
+     "Constructor": "Haas F1 Team",
+     "Stops": 57,
+     "Avg_Seconds": 25.23,
+     "Fastest_Seconds": 19.752
+    },
+    {
+     "Constructor": "McLaren",
+     "Stops": 57,
+     "Avg_Seconds": 25.36,
+     "Fastest_Seconds": 18.956
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (p:PitStop)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (ra)-[:AT_CIRCUIT]->(ci:Circuit)\nMATCH (p)-[:BY_DRIVER]->(d:Driver)\nMATCH (res:Result)-[:FOR_RACE]->(ra)\nMATCH (res)-[:BY_DRIVER]->(d)\nMATCH (res)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nWHERE ($year_from IS NULL OR s.year >= $year_from) AND ($year_to IS NULL OR s.year <= $year_to) AND ($circuit_id IS NULL OR ci.circuitId = $circuit_id)\n  AND p.milliseconds IS NOT NULL AND p.milliseconds < 60000\nWITH c, count(p) AS stops, avg(p.milliseconds) AS avg_ms, min(p.milliseconds) AS min_ms\nWHERE stops >= 10\nRETURN c.constructor_name AS Constructor, stops AS Stops, round(avg_ms / 10.0) / 100.0 AS Avg_Seconds,\n       min_ms / 1000.0 AS Fastest_Seconds\nORDER BY Avg_Seconds ASC\nLIMIT 10",
+   "params": {
+    "driver_id": null,
+    "driver2_id": null,
+    "constructor_id": null,
+    "circuit_id": null,
+    "race_id": null,
+    "grand_prix": null,
+    "race_year": null,
+    "year_from": 2018,
+    "year_to": 2018,
+    "year": 2018,
+    "y1": null,
+    "y2": null,
+    "limit": null,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": null,
+    "cutoff_date": null,
+    "season_kind": "single"
+   }
+  }
+ },
+ {
+  "id": "34",
+  "kind": "qa",
+  "session": "s29",
+  "question": "What was the fastest pit stop in 2005?",
+  "previous_question": null,
+  "category": "empty",
+  "expected_intent": "pit_stops_strategy",
+  "nlu_status": "ready",
+  "intent": "pit_stops_strategy",
+  "system_message": "",
+  "nlu": {
+   "intent": "pit_stops_strategy",
+   "intent_source": "classifier",
+   "entities": {
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [
+     {
+      "type": "season",
+      "year_from": 2005,
+      "year_to": 2005,
+      "kind": "single",
+      "text": "2005",
+      "span": [
+       33,
+       37
+      ],
+      "in_dataset": true
+     }
+    ]
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": {
+   "status": "empty",
+   "intent": "pit_stops_strategy",
+   "template_id": "fastest_pit_stops",
+   "template_description": "Fastest pit stops in a race, season, circuit or for a driver.",
+   "scope": "Pit-stop data exists from 2011. Duration is the time in the pit lane (entry to exit), not only the stationary time, so it is ~20 s rather than 2-3 s. Red-flag stops can appear as very long durations.",
+   "columns": [
+    "Race",
+    "Season",
+    "Driver",
+    "Constructor",
+    "Stop",
+    "Lap",
+    "Duration",
+    "Seconds"
+   ],
+   "rows": [],
+   "message": "The knowledge graph has no data for that question. Pit-stop data only exists from 2011.",
+   "cypher": "MATCH (p:PitStop)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (ra)-[:AT_CIRCUIT]->(ci:Circuit)\nMATCH (p)-[:BY_DRIVER]->(d:Driver)\nWHERE ($year_from IS NULL OR s.year >= $year_from) AND ($year_to IS NULL OR s.year <= $year_to) AND ($race_id IS NULL OR ra.raceId = $race_id) AND ($circuit_id IS NULL OR ci.circuitId = $circuit_id) AND ($driver_id IS NULL OR d.driverId = $driver_id) AND ($grand_prix IS NULL OR ra.name = $grand_prix) AND p.milliseconds IS NOT NULL\nOPTIONAL MATCH (res:Result)-[:FOR_RACE]->(ra), (res)-[:BY_DRIVER]->(d), (res)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nRETURN ra.name AS Race, s.year AS Season, d.forename + ' ' + d.surname AS Driver, c.constructor_name AS Constructor,\n       p.stop AS Stop, p.lap AS Lap, p.duration AS Duration, p.milliseconds / 1000.0 AS Seconds\nORDER BY Seconds ASC\nLIMIT 5",
+   "params": {
+    "driver_id": null,
+    "driver2_id": null,
+    "constructor_id": null,
+    "circuit_id": null,
+    "race_id": null,
+    "grand_prix": null,
+    "race_year": null,
+    "year_from": 2005,
+    "year_to": 2005,
+    "year": 2005,
+    "y1": null,
+    "y2": null,
+    "limit": null,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": null,
+    "cutoff_date": null,
+    "season_kind": "single"
+   }
+  }
+ },
+ {
+  "id": "35",
+  "kind": "qa",
+  "session": "s30",
+  "question": "Who topped the points table in 2012?",
+  "previous_question": null,
+  "category": "normal",
+  "expected_intent": "season_history",
+  "nlu_status": "rephrase",
+  "intent": null,
+  "system_message": "I'm not sure what you want to know. Could you rephrase the question? For example: \"How many wins did Hamilton have at Silverstone before 2020?\" or \"Who won the 2019 German Grand Prix?\"",
+  "nlu": {
+   "intent": null,
+   "intent_source": "",
+   "entities": {
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": []
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": null
+ },
+ {
+  "id": "36",
+  "kind": "qa",
+  "session": "s31",
+  "question": "How many rounds were on the 2005 calendar?",
+  "previous_question": null,
+  "category": "normal",
+  "expected_intent": "season_history",
+  "nlu_status": "ready",
+  "intent": "season_history",
+  "system_message": "",
+  "nlu": {
+   "intent": "season_history",
+   "intent_source": "classifier",
+   "entities": {
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [
+     {
+      "type": "season",
+      "year_from": 2005,
+      "year_to": 2005,
+      "kind": "single",
+      "text": "2005",
+      "span": [
+       28,
+       32
+      ],
+      "in_dataset": true
+     }
+    ]
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": {
+   "status": "ok",
+   "intent": "season_history",
+   "template_id": "season_overview",
+   "template_description": "Size of a season: number of races, drivers and constructors, first and last race.",
+   "scope": "Championship Grands Prix only (sprints are not separate races). Drivers = anyone with a race entry, including non-qualifiers in older seasons.",
+   "columns": [
+    "Season",
+    "Races",
+    "Drivers_With_An_Entry",
+    "Constructors",
+    "First_Race_Date",
+    "Last_Race_Date"
+   ],
+   "rows": [
+    {
+     "Season": 2005,
+     "Races": 19,
+     "Drivers_With_An_Entry": 27,
+     "Constructors": 10,
+     "First_Race_Date": "2005-03-06",
+     "Last_Race_Date": "2005-10-16"
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (ra:Race)-[:IN_SEASON]->(s:Season)\nWHERE ($year_from IS NULL OR s.year >= $year_from) AND ($year_to IS NULL OR s.year <= $year_to)\nOPTIONAL MATCH (res:Result)-[:FOR_RACE]->(ra)\nOPTIONAL MATCH (res)-[:BY_DRIVER]->(d:Driver)\nOPTIONAL MATCH (res)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nWITH s, count(DISTINCT ra) AS races, count(DISTINCT d) AS drivers, count(DISTINCT c) AS teams,\n     min(ra.date) AS first_date, max(ra.date) AS last_date\nRETURN s.year AS Season, races AS Races, drivers AS Drivers_With_An_Entry, teams AS Constructors,\n       toString(first_date) AS First_Race_Date, toString(last_date) AS Last_Race_Date\nORDER BY Season\nLIMIT 20",
+   "params": {
+    "driver_id": null,
+    "driver2_id": null,
+    "constructor_id": null,
+    "circuit_id": null,
+    "race_id": null,
+    "grand_prix": null,
+    "race_year": null,
+    "year_from": 2005,
+    "year_to": 2005,
+    "year": 2005,
+    "y1": null,
+    "y2": null,
+    "limit": null,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": null,
+    "cutoff_date": null,
+    "season_kind": "single"
+   }
+  }
+ },
+ {
+  "id": "37",
+  "kind": "qa",
+  "session": "s32",
+  "question": "Which drivers switched teams between 2018 and 2019?",
+  "previous_question": null,
+  "category": "normal",
+  "expected_intent": "season_history",
+  "nlu_status": "ready",
+  "intent": "season_history",
+  "system_message": "",
+  "nlu": {
+   "intent": "season_history",
+   "intent_source": "classifier",
+   "entities": {
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [
+     {
+      "type": "season",
+      "year_from": 2018,
+      "year_to": 2019,
+      "kind": "range",
+      "text": "between 2018 and 2019",
+      "span": [
+       29,
+       50
+      ],
+      "in_dataset": true
+     }
+    ]
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": {
+   "status": "ok",
+   "intent": "season_history",
+   "template_id": "team_changes",
+   "template_description": "Drivers whose primary constructor changed between two seasons (Milestone 2 rule, any pair of seasons).",
+   "scope": "Primary constructor = the team with the most race entries for that driver in the season (ties: lower constructorId). Only drivers with entries in both seasons. A renamed team (Renault -> Alpine) counts as a change.",
+   "columns": [
+    "Driver",
+    "From_Constructor",
+    "To_Constructor"
+   ],
+   "rows": [
+    {
+     "Driver": "Carlos Sainz",
+     "From_Constructor": "Renault",
+     "To_Constructor": "McLaren"
+    },
+    {
+     "Driver": "Charles Leclerc",
+     "From_Constructor": "Sauber",
+     "To_Constructor": "Ferrari"
+    },
+    {
+     "Driver": "Daniel Ricciardo",
+     "From_Constructor": "Red Bull",
+     "To_Constructor": "Renault"
+    },
+    {
+     "Driver": "Kimi Räikkönen",
+     "From_Constructor": "Ferrari",
+     "To_Constructor": "Alfa Romeo"
+    },
+    {
+     "Driver": "Lance Stroll",
+     "From_Constructor": "Williams",
+     "To_Constructor": "Racing Point"
+    },
+    {
+     "Driver": "Pierre Gasly",
+     "From_Constructor": "Toro Rosso",
+     "To_Constructor": "Red Bull"
+    },
+    {
+     "Driver": "Sergio Pérez",
+     "From_Constructor": "Force India",
+     "To_Constructor": "Racing Point"
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (d:Driver)<-[:BY_DRIVER]-(res:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nWHERE s.year IN [$y1, $y2]\nMATCH (res)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nWITH d, s.year AS yr, c, count(res) AS n\nORDER BY n DESC, c.constructorId ASC\nWITH d, yr, collect(c.constructorId)[0] AS cid, collect(c.constructor_name)[0] AS cname\nWITH d, collect(CASE WHEN yr = $y1 THEN cid END) AS a_id, collect(CASE WHEN yr = $y1 THEN cname END) AS a_name,\n        collect(CASE WHEN yr = $y2 THEN cid END) AS b_id, collect(CASE WHEN yr = $y2 THEN cname END) AS b_name\nWHERE size(a_id) = 1 AND size(b_id) = 1 AND a_id[0] <> b_id[0]\nRETURN d.forename + ' ' + d.surname AS Driver, a_name[0] AS From_Constructor, b_name[0] AS To_Constructor\nORDER BY Driver\nLIMIT 40",
+   "params": {
+    "driver_id": null,
+    "driver2_id": null,
+    "constructor_id": null,
+    "circuit_id": null,
+    "race_id": null,
+    "grand_prix": null,
+    "race_year": null,
+    "year_from": 2018,
+    "year_to": 2019,
+    "year": null,
+    "y1": 2018,
+    "y2": 2019,
+    "limit": null,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": null,
+    "cutoff_date": null,
+    "season_kind": "range"
+   }
+  }
+ },
+ {
+  "id": "38",
+  "kind": "qa",
+  "session": "s33",
+  "question": "Who drove for Red Bull in 2019?",
+  "previous_question": null,
+  "category": "normal",
+  "expected_intent": "season_history",
+  "nlu_status": "ready",
+  "intent": "season_history",
+  "system_message": "",
+  "nlu": {
+   "intent": "season_history",
+   "intent_source": "classifier",
+   "entities": {
+    "driver": [],
+    "constructor": [
+     {
+      "type": "constructor",
+      "id": 9,
+      "name": "Red Bull",
+      "text": "Red Bull",
+      "resolved_by": "full_name"
+     }
+    ],
+    "circuit": [],
+    "race": [],
+    "season": [
+     {
+      "type": "season",
+      "year_from": 2019,
+      "year_to": 2019,
+      "kind": "single",
+      "text": "2019",
+      "span": [
+       26,
+       30
+      ],
+      "in_dataset": true
+     }
+    ]
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": {
+   "status": "ok",
+   "intent": "season_history",
+   "template_id": "team_lineup",
+   "template_description": "A constructor's drivers in a season, and whether each was new to the team that year.",
+   "scope": "Drivers with at least one race entry for the team that season. New_To_Team = did not drive for a team of the same name the season before (a rename therefore shows as new).",
+   "columns": [
+    "Constructor",
+    "Driver",
+    "Races",
+    "Teams_Previous_Season",
+    "New_To_Team"
+   ],
+   "rows": [
+    {
+     "Constructor": "Red Bull",
+     "Driver": "Max Verstappen",
+     "Races": 21,
+     "Teams_Previous_Season": [
+      "Red Bull"
+     ],
+     "New_To_Team": false
+    },
+    {
+     "Constructor": "Red Bull",
+     "Driver": "Pierre Gasly",
+     "Races": 12,
+     "Teams_Previous_Season": [
+      "Toro Rosso"
+     ],
+     "New_To_Team": true
+    },
+    {
+     "Constructor": "Red Bull",
+     "Driver": "Alexander Albon",
+     "Races": 9,
+     "Teams_Previous_Season": [],
+     "New_To_Team": true
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (c:Constructor {constructorId: $constructor_id})<-[:FOR_CONSTRUCTOR]-(res:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nWHERE s.year = $year\nMATCH (res)-[:BY_DRIVER]->(d:Driver)\nWITH c, d, count(DISTINCT ra) AS races\nOPTIONAL MATCH (d)<-[:BY_DRIVER]-(r0:Result)-[:FOR_RACE]->(:Race)-[:IN_SEASON]->(s0:Season)\nWHERE s0.year = $year - 1\nOPTIONAL MATCH (r0)-[:FOR_CONSTRUCTOR]->(c0:Constructor)\nWITH c, d, races, collect(DISTINCT c0.constructor_name) AS prev\nRETURN c.constructor_name AS Constructor, d.forename + ' ' + d.surname AS Driver, races AS Races,\n       prev AS Teams_Previous_Season, NOT (c.constructor_name IN prev) AS New_To_Team\nORDER BY Races DESC\nLIMIT 10",
+   "params": {
+    "driver_id": null,
+    "driver2_id": null,
+    "constructor_id": 9,
+    "circuit_id": null,
+    "race_id": null,
+    "grand_prix": null,
+    "race_year": null,
+    "year_from": 2019,
+    "year_to": 2019,
+    "year": 2019,
+    "y1": null,
+    "y2": null,
+    "limit": null,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": null,
+    "cutoff_date": null,
+    "constructor_name": "Red Bull",
+    "season_kind": "single"
+   }
+  }
+ },
+ {
+  "id": "39",
+  "kind": "qa",
+  "session": "s34",
+  "question": "What is Oscar Piastri's nationality?",
+  "previous_question": null,
+  "category": "normal",
+  "expected_intent": "driver_profile",
+  "nlu_status": "ready",
+  "intent": "driver_profile",
+  "system_message": "",
+  "nlu": {
+   "intent": "driver_profile",
+   "intent_source": "classifier",
+   "entities": {
+    "driver": [
+     {
+      "type": "driver",
+      "id": 857,
+      "name": "Oscar Piastri",
+      "surname": "Piastri",
+      "text": "Oscar Piastri's",
+      "resolved_by": "full_name"
+     }
+    ],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": []
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": {
+   "status": "ok",
+   "intent": "driver_profile",
+   "template_id": "driver_profile",
+   "template_description": "Who a driver is: nationality, birth date, code, number, career span, starts, teams, first and last race.",
+   "scope": "Career data in the graph covers 1950-2024. A start excludes 'Did not qualify', 'Did not prequalify' and 'Withdrew' (Milestone 2 rule). Permanent numbers exist only from 2014; Code is the three-letter abbreviation.",
+   "columns": [
+    "Driver",
+    "Nationality",
+    "Date_Of_Birth",
+    "Code",
+    "Permanent_Number",
+    "Race_Entries",
+    "Race_Starts",
+    "Seasons",
+    "First_Season",
+    "Last_Season",
+    "Constructors",
+    "First_Race",
+    "Last_Race"
+   ],
+   "rows": [
+    {
+     "Driver": "Oscar Piastri",
+     "Nationality": "Australian",
+     "Date_Of_Birth": "2001-04-06",
+     "Code": "PIA",
+     "Permanent_Number": 81,
+     "Race_Entries": 46,
+     "Race_Starts": 46,
+     "Seasons": 2,
+     "First_Season": 2023,
+     "Last_Season": 2024,
+     "Constructors": [
+      "McLaren"
+     ],
+     "First_Race": "Bahrain Grand Prix 2023",
+     "Last_Race": "Abu Dhabi Grand Prix 2024"
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (d:Driver {driverId: $driver_id})\nOPTIONAL MATCH (d)<-[:BY_DRIVER]-(res:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nOPTIONAL MATCH (res)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nOPTIONAL MATCH (res)-[:HAS_STATUS]->(st:Status)\nWITH d, res, ra, s, c, st ORDER BY ra.date\nWITH d, count(DISTINCT ra) AS entries,\n     count(DISTINCT CASE WHEN NOT st.status IN $non_start_statuses THEN ra END) AS starts,\n     count(DISTINCT s) AS seasons, min(s.year) AS first_season, max(s.year) AS last_season,\n     collect(DISTINCT c.constructor_name) AS teams, collect(ra.name + ' ' + toString(ra.year)) AS races\nRETURN d.forename + ' ' + d.surname AS Driver, d.nationality AS Nationality, toString(d.dob) AS Date_Of_Birth, d.code AS Code,\n       d.number AS Permanent_Number, entries AS Race_Entries, starts AS Race_Starts, seasons AS Seasons,\n       first_season AS First_Season, last_season AS Last_Season, teams AS Constructors,\n       races[0] AS First_Race, races[size(races) - 1] AS Last_Race\nLIMIT 1",
+   "params": {
+    "driver_id": 857,
+    "driver2_id": null,
+    "constructor_id": null,
+    "circuit_id": null,
+    "race_id": null,
+    "grand_prix": null,
+    "race_year": null,
+    "year_from": null,
+    "year_to": null,
+    "year": null,
+    "y1": null,
+    "y2": null,
+    "limit": null,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": [
+     "Did not qualify",
+     "Did not prequalify",
+     "Withdrew"
+    ],
+    "cutoff_date": null,
+    "driver_name": "Oscar Piastri"
+   }
+  }
+ },
+ {
+  "id": "40",
+  "kind": "qa",
+  "session": "s35",
+  "question": "When did Kimi Raikkonen make his debut?",
+  "previous_question": null,
+  "category": "normal",
+  "expected_intent": "driver_profile",
+  "nlu_status": "ready",
+  "intent": "driver_profile",
+  "system_message": "",
+  "nlu": {
+   "intent": "driver_profile",
+   "intent_source": "classifier",
+   "entities": {
+    "driver": [
+     {
+      "type": "driver",
+      "id": 8,
+      "name": "Kimi Räikkönen",
+      "surname": "Räikkönen",
+      "text": "Kimi Raikkonen",
+      "resolved_by": "full_name"
+     }
+    ],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": []
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": {
+   "status": "ok",
+   "intent": "driver_profile",
+   "template_id": "driver_profile",
+   "template_description": "Who a driver is: nationality, birth date, code, number, career span, starts, teams, first and last race.",
+   "scope": "Career data in the graph covers 1950-2024. A start excludes 'Did not qualify', 'Did not prequalify' and 'Withdrew' (Milestone 2 rule). Permanent numbers exist only from 2014; Code is the three-letter abbreviation.",
+   "columns": [
+    "Driver",
+    "Nationality",
+    "Date_Of_Birth",
+    "Code",
+    "Permanent_Number",
+    "Race_Entries",
+    "Race_Starts",
+    "Seasons",
+    "First_Season",
+    "Last_Season",
+    "Constructors",
+    "First_Race",
+    "Last_Race"
+   ],
+   "rows": [
+    {
+     "Driver": "Kimi Räikkönen",
+     "Nationality": "Finnish",
+     "Date_Of_Birth": "1979-10-17",
+     "Code": "RAI",
+     "Permanent_Number": 7,
+     "Race_Entries": 352,
+     "Race_Starts": 351,
+     "Seasons": 19,
+     "First_Season": 2001,
+     "Last_Season": 2021,
+     "Constructors": [
+      "Sauber",
+      "McLaren",
+      "Ferrari",
+      "Lotus F1",
+      "Alfa Romeo"
+     ],
+     "First_Race": "Australian Grand Prix 2001",
+     "Last_Race": "Abu Dhabi Grand Prix 2021"
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (d:Driver {driverId: $driver_id})\nOPTIONAL MATCH (d)<-[:BY_DRIVER]-(res:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nOPTIONAL MATCH (res)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nOPTIONAL MATCH (res)-[:HAS_STATUS]->(st:Status)\nWITH d, res, ra, s, c, st ORDER BY ra.date\nWITH d, count(DISTINCT ra) AS entries,\n     count(DISTINCT CASE WHEN NOT st.status IN $non_start_statuses THEN ra END) AS starts,\n     count(DISTINCT s) AS seasons, min(s.year) AS first_season, max(s.year) AS last_season,\n     collect(DISTINCT c.constructor_name) AS teams, collect(ra.name + ' ' + toString(ra.year)) AS races\nRETURN d.forename + ' ' + d.surname AS Driver, d.nationality AS Nationality, toString(d.dob) AS Date_Of_Birth, d.code AS Code,\n       d.number AS Permanent_Number, entries AS Race_Entries, starts AS Race_Starts, seasons AS Seasons,\n       first_season AS First_Season, last_season AS Last_Season, teams AS Constructors,\n       races[0] AS First_Race, races[size(races) - 1] AS Last_Race\nLIMIT 1",
+   "params": {
+    "driver_id": 8,
+    "driver2_id": null,
+    "constructor_id": null,
+    "circuit_id": null,
+    "race_id": null,
+    "grand_prix": null,
+    "race_year": null,
+    "year_from": null,
+    "year_to": null,
+    "year": null,
+    "y1": null,
+    "y2": null,
+    "limit": null,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": [
+     "Did not qualify",
+     "Did not prequalify",
+     "Withdrew"
+    ],
+    "cutoff_date": null,
+    "driver_name": "Kimi Räikkönen"
+   }
+  }
+ },
+ {
+  "id": "41",
+  "kind": "qa",
+  "session": "s36",
+  "question": "Which teams did Michael Schumacher race for?",
+  "previous_question": null,
+  "category": "normal",
+  "expected_intent": "driver_profile",
+  "nlu_status": "clarify",
+  "intent": "constructor_performance",
+  "system_message": "Which team or which season do you mean?",
+  "nlu": {
+   "intent": "constructor_performance",
+   "intent_source": "classifier",
+   "entities": {
+    "driver": [
+     {
+      "type": "driver",
+      "id": 30,
+      "name": "Michael Schumacher",
+      "surname": "Schumacher",
+      "text": "Michael Schumacher",
+      "resolved_by": "full_name"
+     }
+    ],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": []
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": null
+ },
+ {
+  "id": "42",
+  "kind": "qa",
+  "session": "s37",
+  "question": "How many Grands Prix did Schumacher start?",
+  "previous_question": null,
+  "category": "ambiguous",
+  "expected_intent": "driver_profile",
+  "nlu_status": "clarify",
+  "intent": "driver_profile",
+  "system_message": "Which Schumacher do you mean: Ralf Schumacher (1997–2007), Michael Schumacher (1991–2012) or Mick Schumacher (2021–2022)?",
+  "nlu": {
+   "intent": "driver_profile",
+   "intent_source": "classifier",
+   "entities": {
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": []
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": null
+ },
+ {
+  "id": "43",
+  "kind": "qa",
+  "session": "s37",
+  "question": "Ralf",
+  "previous_question": null,
+  "category": "clarification",
+  "expected_intent": "driver_profile",
+  "nlu_status": "ready",
+  "intent": "driver_profile",
+  "system_message": "",
+  "nlu": {
+   "intent": "driver_profile",
+   "intent_source": "clarification",
+   "entities": {
+    "driver": [
+     {
+      "type": "driver",
+      "id": 23,
+      "name": "Ralf Schumacher",
+      "surname": "Schumacher",
+      "text": "Ralf",
+      "resolved_by": "clarification"
+     }
+    ],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": []
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": "Which Schumacher do you mean: Ralf Schumacher (1997–2007), Michael Schumacher (1991–2012) or Mick Schumacher (2021–2022)?"
+   },
+   "trace": {
+    "pronoun_fill": null
+   }
+  },
+  "rr": {
+   "status": "ok",
+   "intent": "driver_profile",
+   "template_id": "driver_profile",
+   "template_description": "Who a driver is: nationality, birth date, code, number, career span, starts, teams, first and last race.",
+   "scope": "Career data in the graph covers 1950-2024. A start excludes 'Did not qualify', 'Did not prequalify' and 'Withdrew' (Milestone 2 rule). Permanent numbers exist only from 2014; Code is the three-letter abbreviation.",
+   "columns": [
+    "Driver",
+    "Nationality",
+    "Date_Of_Birth",
+    "Code",
+    "Permanent_Number",
+    "Race_Entries",
+    "Race_Starts",
+    "Seasons",
+    "First_Season",
+    "Last_Season",
+    "Constructors",
+    "First_Race",
+    "Last_Race"
+   ],
+   "rows": [
+    {
+     "Driver": "Ralf Schumacher",
+     "Nationality": "German",
+     "Date_Of_Birth": "1975-06-30",
+     "Code": "SCH",
+     "Permanent_Number": null,
+     "Race_Entries": 180,
+     "Race_Starts": 180,
+     "Seasons": 11,
+     "First_Season": 1997,
+     "Last_Season": 2007,
+     "Constructors": [
+      "Jordan",
+      "Williams",
+      "Toyota"
+     ],
+     "First_Race": "Australian Grand Prix 1997",
+     "Last_Race": "Brazilian Grand Prix 2007"
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (d:Driver {driverId: $driver_id})\nOPTIONAL MATCH (d)<-[:BY_DRIVER]-(res:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nOPTIONAL MATCH (res)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nOPTIONAL MATCH (res)-[:HAS_STATUS]->(st:Status)\nWITH d, res, ra, s, c, st ORDER BY ra.date\nWITH d, count(DISTINCT ra) AS entries,\n     count(DISTINCT CASE WHEN NOT st.status IN $non_start_statuses THEN ra END) AS starts,\n     count(DISTINCT s) AS seasons, min(s.year) AS first_season, max(s.year) AS last_season,\n     collect(DISTINCT c.constructor_name) AS teams, collect(ra.name + ' ' + toString(ra.year)) AS races\nRETURN d.forename + ' ' + d.surname AS Driver, d.nationality AS Nationality, toString(d.dob) AS Date_Of_Birth, d.code AS Code,\n       d.number AS Permanent_Number, entries AS Race_Entries, starts AS Race_Starts, seasons AS Seasons,\n       first_season AS First_Season, last_season AS Last_Season, teams AS Constructors,\n       races[0] AS First_Race, races[size(races) - 1] AS Last_Race\nLIMIT 1",
+   "params": {
+    "driver_id": 23,
+    "driver2_id": null,
+    "constructor_id": null,
+    "circuit_id": null,
+    "race_id": null,
+    "grand_prix": null,
+    "race_year": null,
+    "year_from": null,
+    "year_to": null,
+    "year": null,
+    "y1": null,
+    "y2": null,
+    "limit": null,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": [
+     "Did not qualify",
+     "Did not prequalify",
+     "Withdrew"
+    ],
+    "cutoff_date": null,
+    "driver_name": "Ralf Schumacher"
+   }
+  }
+ },
+ {
+  "id": "44",
+  "kind": "qa",
+  "session": "s38",
+  "question": "Predict Piastri at the 2024 Italian Grand Prix",
+  "previous_question": null,
+  "category": "prediction",
+  "expected_intent": "podium_prediction",
+  "nlu_status": "prediction",
+  "intent": "podium_prediction",
+  "system_message": "",
+  "nlu": {
+   "intent": "podium_prediction",
+   "intent_source": "classifier",
+   "entities": {
+    "driver": [
+     {
+      "type": "driver",
+      "id": 857,
+      "name": "Oscar Piastri",
+      "surname": "Piastri",
+      "text": "Piastri",
+      "resolved_by": "unique"
+     }
+    ],
+    "constructor": [],
+    "circuit": [],
+    "race": [
+     {
+      "type": "race",
+      "grand_prix": "Italian Grand Prix",
+      "year": 2024,
+      "race_id": 1136,
+      "circuit_id": 14,
+      "exists": true,
+      "text": "Italian Grand Prix",
+      "resolved_by": "full_name",
+      "span": [
+       23,
+       27
+      ],
+      "date": "2024-09-01"
+     }
+    ],
+    "season": []
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": null
+ },
+ {
+  "id": "45",
+  "kind": "qa",
+  "session": "s39",
+  "question": "What are Hamilton's podium chances at the 2024 British Grand Prix from P2?",
+  "previous_question": null,
+  "category": "prediction",
+  "expected_intent": "podium_prediction",
+  "nlu_status": "prediction",
+  "intent": "podium_prediction",
+  "system_message": "",
+  "nlu": {
+   "intent": "podium_prediction",
+   "intent_source": "classifier",
+   "entities": {
+    "driver": [
+     {
+      "type": "driver",
+      "id": 1,
+      "name": "Lewis Hamilton",
+      "surname": "Hamilton",
+      "text": "Hamilton's",
+      "resolved_by": "season"
+     }
+    ],
+    "constructor": [],
+    "circuit": [],
+    "race": [
+     {
+      "type": "race",
+      "grand_prix": "British Grand Prix",
+      "year": 2024,
+      "race_id": 1132,
+      "circuit_id": 9,
+      "exists": true,
+      "text": "British Grand Prix",
+      "resolved_by": "full_name",
+      "span": [
+       42,
+       46
+      ],
+      "date": "2024-07-07"
+     }
+    ],
+    "season": []
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": null
+ },
+ {
+  "id": "46",
+  "kind": "qa",
+  "session": "s40",
+  "question": "Can Sainz get on the podium at the 2024 Mexico City Grand Prix starting from pole?",
+  "previous_question": null,
+  "category": "prediction",
+  "expected_intent": "podium_prediction",
+  "nlu_status": "prediction",
+  "intent": "podium_prediction",
+  "system_message": "",
+  "nlu": {
+   "intent": "podium_prediction",
+   "intent_source": "classifier",
+   "entities": {
+    "driver": [
+     {
+      "type": "driver",
+      "id": 832,
+      "name": "Carlos Sainz",
+      "surname": "Sainz",
+      "text": "Sainz",
+      "resolved_by": "unique"
+     }
+    ],
+    "constructor": [],
+    "circuit": [],
+    "race": [
+     {
+      "type": "race",
+      "grand_prix": "Mexico City Grand Prix",
+      "year": 2024,
+      "race_id": 1140,
+      "circuit_id": 32,
+      "exists": true,
+      "text": "Mexico City Grand Prix",
+      "resolved_by": "full_name",
+      "span": [
+       35,
+       39
+      ],
+      "date": "2024-10-27"
+     }
+    ],
+    "season": []
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": null
+ },
+ {
+  "id": "47",
+  "kind": "qa",
+  "session": "s41",
+  "question": "Run the podium model for Leclerc in Monaco 2024",
+  "previous_question": null,
+  "category": "prediction",
+  "expected_intent": "podium_prediction",
+  "nlu_status": "prediction",
+  "intent": "podium_prediction",
+  "system_message": "",
+  "nlu": {
+   "intent": "podium_prediction",
+   "intent_source": "classifier",
+   "entities": {
+    "driver": [
+     {
+      "type": "driver",
+      "id": 844,
+      "name": "Charles Leclerc",
+      "surname": "Leclerc",
+      "text": "Leclerc",
+      "resolved_by": "unique"
+     }
+    ],
+    "constructor": [],
+    "circuit": [
+     {
+      "type": "circuit",
+      "id": 6,
+      "name": "Circuit de Monaco",
+      "location": "Monte-Carlo",
+      "text": "Monaco",
+      "resolved_by": "unique"
+     }
+    ],
+    "race": [],
+    "season": [
+     {
+      "type": "season",
+      "year_from": 2024,
+      "year_to": 2024,
+      "kind": "single",
+      "text": "2024",
+      "span": [
+       43,
+       47
+      ],
+      "in_dataset": true
+     }
+    ]
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": null
+ },
+ {
+  "id": "48",
+  "kind": "qa",
+  "session": "s42",
+  "question": "Who is the greatest F1 driver ever?",
+  "previous_question": null,
+  "category": "out_of_scope",
+  "expected_intent": "out_of_scope",
+  "nlu_status": "out_of_scope",
+  "intent": "out_of_scope",
+  "system_message": "Sorry, I don't have the knowledge to answer that. I can answer questions about Formula 1 results, drivers, teams, circuits, qualifying and grids, pit stops and seasons from my knowledge graph, and I can predict a driver's podium chances.",
+  "nlu": {
+   "intent": "out_of_scope",
+   "intent_source": "",
+   "entities": {
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": []
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": null
+ },
+ {
+  "id": "49",
+  "kind": "qa",
+  "session": "s43",
+  "question": "What tyres did Verstappen use at the 2023 Dutch Grand Prix?",
+  "previous_question": null,
+  "category": "out_of_scope",
+  "expected_intent": "out_of_scope",
+  "nlu_status": "out_of_scope",
+  "intent": "out_of_scope",
+  "system_message": "Sorry, I don't have the knowledge to answer that. I can answer questions about Formula 1 results, drivers, teams, circuits, qualifying and grids, pit stops and seasons from my knowledge graph, and I can predict a driver's podium chances.",
+  "nlu": {
+   "intent": "out_of_scope",
+   "intent_source": "",
+   "entities": {
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": []
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": null
+ },
+ {
+  "id": "50",
+  "kind": "qa",
+  "session": "s44",
+  "question": "How much does a Ferrari road car cost?",
+  "previous_question": null,
+  "category": "out_of_scope",
+  "expected_intent": "out_of_scope",
+  "nlu_status": "out_of_scope",
+  "intent": "out_of_scope",
+  "system_message": "Sorry, I don't have the knowledge to answer that. I can answer questions about Formula 1 results, drivers, teams, circuits, qualifying and grids, pit stops and seasons from my knowledge graph, and I can predict a driver's podium chances.",
+  "nlu": {
+   "intent": "out_of_scope",
+   "intent_source": "",
+   "entities": {
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": []
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": null
+ },
+ {
+  "id": "51",
+  "kind": "qa",
+  "session": "s45",
+  "question": "Recommend me a good pizza place",
+  "previous_question": null,
+  "category": "out_of_scope",
+  "expected_intent": "out_of_scope",
+  "nlu_status": "out_of_scope",
+  "intent": "out_of_scope",
+  "system_message": "Sorry, I don't have the knowledge to answer that. I can answer questions about Formula 1 results, drivers, teams, circuits, qualifying and grids, pit stops and seasons from my knowledge graph, and I can predict a driver's podium chances.",
+  "nlu": {
+   "intent": "out_of_scope",
+   "intent_source": "",
+   "entities": {
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": []
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": null
+ },
+ {
+  "id": "52",
+  "kind": "qa",
+  "session": "s46",
+  "question": "How many wins did Hamilton have in 2020?",
+  "previous_question": null,
+  "category": "normal",
+  "expected_intent": "driver_performance",
+  "nlu_status": "ready",
+  "intent": "driver_performance",
+  "system_message": "",
+  "nlu": {
+   "intent": "driver_performance",
+   "intent_source": "classifier",
+   "entities": {
+    "driver": [
+     {
+      "type": "driver",
+      "id": 1,
+      "name": "Lewis Hamilton",
+      "surname": "Hamilton",
+      "text": "Hamilton",
+      "resolved_by": "season"
+     }
+    ],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [
+     {
+      "type": "season",
+      "year_from": 2020,
+      "year_to": 2020,
+      "kind": "single",
+      "text": "2020",
+      "span": [
+       35,
+       39
+      ],
+      "in_dataset": true
+     }
+    ]
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": {
+   "status": "ok",
+   "intent": "driver_performance",
+   "template_id": "driver_summary",
+   "template_description": "Totals for one driver, optionally restricted to seasons, a circuit and/or a constructor: races, wins, podiums, points, average and best finish.",
+   "scope": "Grand Prix results only (sprints are not in the graph). A win is position 1, a podium position 1-3. Average finish uses positionOrder over every race entry, retirements included. Points are the points scored in those races as stored in the data.",
+   "columns": [
+    "Driver",
+    "Races",
+    "Wins",
+    "Podiums",
+    "Starts_From_Pole",
+    "Points",
+    "Avg_Finish",
+    "Best_Finish",
+    "First_Season",
+    "Last_Season"
+   ],
+   "rows": [
+    {
+     "Driver": "Lewis Hamilton",
+     "Races": 16,
+     "Wins": 11,
+     "Podiums": 14,
+     "Starts_From_Pole": 10,
+     "Points": 347.0,
+     "Avg_Finish": 1.88,
+     "Best_Finish": 1,
+     "First_Season": 2020,
+     "Last_Season": 2020
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(res:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (ra)-[:AT_CIRCUIT]->(ci:Circuit)\nMATCH (res)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nWHERE ($year_from IS NULL OR s.year >= $year_from) AND ($year_to IS NULL OR s.year <= $year_to)\n  AND ($circuit_id IS NULL OR ci.circuitId = $circuit_id) AND ($grand_prix IS NULL OR ra.name = $grand_prix)\n  AND ($constructor_id IS NULL OR c.constructorId = $constructor_id)\nRETURN d.forename + ' ' + d.surname AS Driver,\n       count(DISTINCT ra) AS Races,\n       count(DISTINCT CASE WHEN res.position = 1 THEN ra END) AS Wins,\n       count(DISTINCT CASE WHEN res.position <= 3 THEN ra END) AS Podiums,\n       count(DISTINCT CASE WHEN res.grid = 1 THEN ra END) AS Starts_From_Pole,\n       round(sum(res.points) * 100) / 100.0 AS Points,\n       round(avg(res.positionOrder) * 100) / 100.0 AS Avg_Finish,\n       min(res.positionOrder) AS Best_Finish,\n       min(s.year) AS First_Season, max(s.year) AS Last_Season",
+   "params": {
+    "driver_id": 1,
+    "driver2_id": null,
+    "constructor_id": null,
+    "circuit_id": null,
+    "race_id": null,
+    "grand_prix": null,
+    "race_year": null,
+    "year_from": 2020,
+    "year_to": 2020,
+    "year": 2020,
+    "y1": null,
+    "y2": null,
+    "limit": null,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": null,
+    "cutoff_date": null,
+    "driver_name": "Lewis Hamilton",
+    "season_kind": "single"
+   }
+  }
+ },
+ {
+  "id": "53",
+  "kind": "qa",
+  "session": "s46",
+  "question": "What's the weather in London?",
+  "previous_question": "How many wins did Hamilton have in 2020?",
+  "category": "out_of_scope",
+  "expected_intent": "out_of_scope",
+  "nlu_status": "out_of_scope",
+  "intent": "out_of_scope",
+  "system_message": "Sorry, I don't have the knowledge to answer that. I can answer questions about Formula 1 results, drivers, teams, circuits, qualifying and grids, pit stops and seasons from my knowledge graph, and I can predict a driver's podium chances.",
+  "nlu": {
+   "intent": "out_of_scope",
+   "intent_source": "",
+   "entities": {
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": []
+   },
+   "cache_before": {
+    "intent": "driver_performance",
+    "driver": [
+     "Lewis Hamilton"
+    ],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [
+     "2020"
+    ],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": null
+ },
+ {
+  "id": "54",
+  "kind": "qa",
+  "session": "s46",
+  "question": "And in 2019?",
+  "previous_question": "How many wins did Hamilton have in 2020?",
+  "category": "follow-up",
+  "expected_intent": "driver_performance",
+  "nlu_status": "ready",
+  "intent": "driver_performance",
+  "system_message": "",
+  "nlu": {
+   "intent": "driver_performance",
+   "intent_source": "cache",
+   "entities": {
+    "driver": [
+     {
+      "type": "driver",
+      "id": 1,
+      "name": "Lewis Hamilton",
+      "surname": "Hamilton",
+      "text": "Hamilton",
+      "resolved_by": "season"
+     }
+    ],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [
+     {
+      "type": "season",
+      "year_from": 2019,
+      "year_to": 2019,
+      "kind": "single",
+      "text": "2019",
+      "span": [
+       7,
+       11
+      ],
+      "in_dataset": true
+     }
+    ]
+   },
+   "cache_before": {
+    "intent": "driver_performance",
+    "driver": [
+     "Lewis Hamilton"
+    ],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [
+     "2020"
+    ],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": {
+   "status": "ok",
+   "intent": "driver_performance",
+   "template_id": "driver_summary",
+   "template_description": "Totals for one driver, optionally restricted to seasons, a circuit and/or a constructor: races, wins, podiums, points, average and best finish.",
+   "scope": "Grand Prix results only (sprints are not in the graph). A win is position 1, a podium position 1-3. Average finish uses positionOrder over every race entry, retirements included. Points are the points scored in those races as stored in the data.",
+   "columns": [
+    "Driver",
+    "Races",
+    "Wins",
+    "Podiums",
+    "Starts_From_Pole",
+    "Points",
+    "Avg_Finish",
+    "Best_Finish",
+    "First_Season",
+    "Last_Season"
+   ],
+   "rows": [
+    {
+     "Driver": "Lewis Hamilton",
+     "Races": 21,
+     "Wins": 11,
+     "Podiums": 17,
+     "Starts_From_Pole": 5,
+     "Points": 413.0,
+     "Avg_Finish": 2.38,
+     "Best_Finish": 1,
+     "First_Season": 2019,
+     "Last_Season": 2019
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(res:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (ra)-[:AT_CIRCUIT]->(ci:Circuit)\nMATCH (res)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nWHERE ($year_from IS NULL OR s.year >= $year_from) AND ($year_to IS NULL OR s.year <= $year_to)\n  AND ($circuit_id IS NULL OR ci.circuitId = $circuit_id) AND ($grand_prix IS NULL OR ra.name = $grand_prix)\n  AND ($constructor_id IS NULL OR c.constructorId = $constructor_id)\nRETURN d.forename + ' ' + d.surname AS Driver,\n       count(DISTINCT ra) AS Races,\n       count(DISTINCT CASE WHEN res.position = 1 THEN ra END) AS Wins,\n       count(DISTINCT CASE WHEN res.position <= 3 THEN ra END) AS Podiums,\n       count(DISTINCT CASE WHEN res.grid = 1 THEN ra END) AS Starts_From_Pole,\n       round(sum(res.points) * 100) / 100.0 AS Points,\n       round(avg(res.positionOrder) * 100) / 100.0 AS Avg_Finish,\n       min(res.positionOrder) AS Best_Finish,\n       min(s.year) AS First_Season, max(s.year) AS Last_Season",
+   "params": {
+    "driver_id": 1,
+    "driver2_id": null,
+    "constructor_id": null,
+    "circuit_id": null,
+    "race_id": null,
+    "grand_prix": null,
+    "race_year": null,
+    "year_from": 2019,
+    "year_to": 2019,
+    "year": 2019,
+    "y1": null,
+    "y2": null,
+    "limit": null,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": null,
+    "cutoff_date": null,
+    "driver_name": "Lewis Hamilton",
+    "season_kind": "single"
+   }
+  }
+ },
+ {
+  "id": "55",
+  "kind": "qa",
+  "session": "s47",
+  "question": "Who has won the most races at Monza?",
+  "previous_question": null,
+  "category": "normal",
+  "expected_intent": "race_circuit_facts",
+  "nlu_status": "rephrase",
+  "intent": null,
+  "system_message": "I'm not sure what you want to know. Could you rephrase the question? For example: \"How many wins did Hamilton have at Silverstone before 2020?\" or \"Who won the 2019 German Grand Prix?\"",
+  "nlu": {
+   "intent": null,
+   "intent_source": "",
+   "entities": {
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": []
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": null
+ },
+ {
+  "id": "56",
+  "kind": "qa",
+  "session": "s48",
+  "question": "List the winners of the Monaco Grand Prix",
+  "previous_question": null,
+  "category": "normal",
+  "expected_intent": "race_circuit_facts",
+  "nlu_status": "ready",
+  "intent": "race_circuit_facts",
+  "system_message": "",
+  "nlu": {
+   "intent": "race_circuit_facts",
+   "intent_source": "classifier",
+   "entities": {
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [
+     {
+      "type": "race",
+      "grand_prix": "Monaco Grand Prix",
+      "year": null,
+      "race_id": null,
+      "circuit_id": null,
+      "exists": null,
+      "text": "Monaco Grand Prix",
+      "resolved_by": "full_name"
+     }
+    ],
+    "season": []
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": {
+   "status": "ok",
+   "intent": "race_circuit_facts",
+   "template_id": "winners_list",
+   "template_description": "Winners of a Grand Prix name or of every race at a circuit, most recent first.",
+   "scope": "Race winners (position 1), at most 25 rows, most recent first.",
+   "columns": [
+    "Season",
+    "Race",
+    "Circuit",
+    "Winner",
+    "Constructor"
+   ],
+   "rows": [
+    {
+     "Season": 2024,
+     "Race": "Monaco Grand Prix",
+     "Circuit": "Circuit de Monaco",
+     "Winner": "Charles Leclerc",
+     "Constructor": "Ferrari"
+    },
+    {
+     "Season": 2023,
+     "Race": "Monaco Grand Prix",
+     "Circuit": "Circuit de Monaco",
+     "Winner": "Max Verstappen",
+     "Constructor": "Red Bull"
+    },
+    {
+     "Season": 2022,
+     "Race": "Monaco Grand Prix",
+     "Circuit": "Circuit de Monaco",
+     "Winner": "Sergio Pérez",
+     "Constructor": "Red Bull"
+    },
+    {
+     "Season": 2021,
+     "Race": "Monaco Grand Prix",
+     "Circuit": "Circuit de Monaco",
+     "Winner": "Max Verstappen",
+     "Constructor": "Red Bull"
+    },
+    {
+     "Season": 2019,
+     "Race": "Monaco Grand Prix",
+     "Circuit": "Circuit de Monaco",
+     "Winner": "Lewis Hamilton",
+     "Constructor": "Mercedes"
+    },
+    {
+     "Season": 2018,
+     "Race": "Monaco Grand Prix",
+     "Circuit": "Circuit de Monaco",
+     "Winner": "Daniel Ricciardo",
+     "Constructor": "Red Bull"
+    },
+    {
+     "Season": 2017,
+     "Race": "Monaco Grand Prix",
+     "Circuit": "Circuit de Monaco",
+     "Winner": "Sebastian Vettel",
+     "Constructor": "Ferrari"
+    },
+    {
+     "Season": 2016,
+     "Race": "Monaco Grand Prix",
+     "Circuit": "Circuit de Monaco",
+     "Winner": "Lewis Hamilton",
+     "Constructor": "Mercedes"
+    },
+    {
+     "Season": 2015,
+     "Race": "Monaco Grand Prix",
+     "Circuit": "Circuit de Monaco",
+     "Winner": "Nico Rosberg",
+     "Constructor": "Mercedes"
+    },
+    {
+     "Season": 2014,
+     "Race": "Monaco Grand Prix",
+     "Circuit": "Circuit de Monaco",
+     "Winner": "Nico Rosberg",
+     "Constructor": "Mercedes"
+    },
+    {
+     "Season": 2013,
+     "Race": "Monaco Grand Prix",
+     "Circuit": "Circuit de Monaco",
+     "Winner": "Nico Rosberg",
+     "Constructor": "Mercedes"
+    },
+    {
+     "Season": 2012,
+     "Race": "Monaco Grand Prix",
+     "Circuit": "Circuit de Monaco",
+     "Winner": "Mark Webber",
+     "Constructor": "Red Bull"
+    },
+    {
+     "Season": 2011,
+     "Race": "Monaco Grand Prix",
+     "Circuit": "Circuit de Monaco",
+     "Winner": "Sebastian Vettel",
+     "Constructor": "Red Bull"
+    },
+    {
+     "Season": 2010,
+     "Race": "Monaco Grand Prix",
+     "Circuit": "Circuit de Monaco",
+     "Winner": "Mark Webber",
+     "Constructor": "Red Bull"
+    },
+    {
+     "Season": 2009,
+     "Race": "Monaco Grand Prix",
+     "Circuit": "Circuit de Monaco",
+     "Winner": "Jenson Button",
+     "Constructor": "Brawn"
+    },
+    {
+     "Season": 2008,
+     "Race": "Monaco Grand Prix",
+     "Circuit": "Circuit de Monaco",
+     "Winner": "Lewis Hamilton",
+     "Constructor": "McLaren"
+    },
+    {
+     "Season": 2007,
+     "Race": "Monaco Grand Prix",
+     "Circuit": "Circuit de Monaco",
+     "Winner": "Fernando Alonso",
+     "Constructor": "McLaren"
+    },
+    {
+     "Season": 2006,
+     "Race": "Monaco Grand Prix",
+     "Circuit": "Circuit de Monaco",
+     "Winner": "Fernando Alonso",
+     "Constructor": "Renault"
+    },
+    {
+     "Season": 2005,
+     "Race": "Monaco Grand Prix",
+     "Circuit": "Circuit de Monaco",
+     "Winner": "Kimi Räikkönen",
+     "Constructor": "McLaren"
+    },
+    {
+     "Season": 2004,
+     "Race": "Monaco Grand Prix",
+     "Circuit": "Circuit de Monaco",
+     "Winner": "Jarno Trulli",
+     "Constructor": "Renault"
+    },
+    {
+     "Season": 2003,
+     "Race": "Monaco Grand Prix",
+     "Circuit": "Circuit de Monaco",
+     "Winner": "Juan Pablo Montoya",
+     "Constructor": "Williams"
+    },
+    {
+     "Season": 2002,
+     "Race": "Monaco Grand Prix",
+     "Circuit": "Circuit de Monaco",
+     "Winner": "David Coulthard",
+     "Constructor": "McLaren"
+    },
+    {
+     "Season": 2001,
+     "Race": "Monaco Grand Prix",
+     "Circuit": "Circuit de Monaco",
+     "Winner": "Michael Schumacher",
+     "Constructor": "Ferrari"
+    },
+    {
+     "Season": 2000,
+     "Race": "Monaco Grand Prix",
+     "Circuit": "Circuit de Monaco",
+     "Winner": "David Coulthard",
+     "Constructor": "McLaren"
+    },
+    {
+     "Season": 1999,
+     "Race": "Monaco Grand Prix",
+     "Circuit": "Circuit de Monaco",
+     "Winner": "Michael Schumacher",
+     "Constructor": "Ferrari"
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (res:Result)-[:FOR_RACE]->(ra:Race)-[:AT_CIRCUIT]->(ci:Circuit)\nMATCH (ra)-[:IN_SEASON]->(s:Season)\nWHERE res.position = 1\n  AND ($circuit_id IS NULL OR ci.circuitId = $circuit_id) AND ($grand_prix IS NULL OR ra.name = $grand_prix)\n  AND ($year_from IS NULL OR s.year >= $year_from) AND ($year_to IS NULL OR s.year <= $year_to)\nMATCH (res)-[:BY_DRIVER]->(d:Driver)\nMATCH (res)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nRETURN s.year AS Season, ra.name AS Race, ci.circuit_name AS Circuit, d.forename + ' ' + d.surname AS Winner, c.constructor_name AS Constructor\nORDER BY Season DESC\nLIMIT 25",
+   "params": {
+    "driver_id": null,
+    "driver2_id": null,
+    "constructor_id": null,
+    "circuit_id": null,
+    "race_id": null,
+    "grand_prix": "Monaco Grand Prix",
+    "race_year": null,
+    "year_from": null,
+    "year_to": null,
+    "year": null,
+    "y1": null,
+    "y2": null,
+    "limit": null,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": null,
+    "cutoff_date": null
+   }
+  }
+ },
+ {
+  "id": "57",
+  "kind": "qa",
+  "session": "s49",
+  "question": "How many stops did Hamilton make in the 2019 Hungarian Grand Prix?",
+  "previous_question": null,
+  "category": "normal",
+  "expected_intent": "pit_stops_strategy",
+  "nlu_status": "ready",
+  "intent": "pit_stops_strategy",
+  "system_message": "",
+  "nlu": {
+   "intent": "pit_stops_strategy",
+   "intent_source": "classifier",
+   "entities": {
+    "driver": [
+     {
+      "type": "driver",
+      "id": 1,
+      "name": "Lewis Hamilton",
+      "surname": "Hamilton",
+      "text": "Hamilton",
+      "resolved_by": "season"
+     }
+    ],
+    "constructor": [],
+    "circuit": [],
+    "race": [
+     {
+      "type": "race",
+      "grand_prix": "Hungarian Grand Prix",
+      "year": 2019,
+      "race_id": 1021,
+      "circuit_id": 11,
+      "exists": true,
+      "text": "Hungarian Grand Prix",
+      "resolved_by": "full_name",
+      "span": [
+       40,
+       44
+      ],
+      "date": "2019-08-04"
+     }
+    ],
+    "season": []
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": {
+   "status": "ok",
+   "intent": "pit_stops_strategy",
+   "template_id": "driver_race_stops",
+   "template_description": "Every pit stop one driver made in one race (stop number, lap, duration).",
+   "scope": "Pit-stop data exists from 2011. The number of rows is the number of stops. Duration is pit-lane time.",
+   "columns": [
+    "Driver",
+    "Race",
+    "Season",
+    "Stop",
+    "Lap",
+    "Duration",
+    "Seconds"
+   ],
+   "rows": [
+    {
+     "Driver": "Lewis Hamilton",
+     "Race": "Hungarian Grand Prix",
+     "Season": 2019,
+     "Stop": 1,
+     "Lap": 31,
+     "Duration": "22.880",
+     "Seconds": 22.88
+    },
+    {
+     "Driver": "Lewis Hamilton",
+     "Race": "Hungarian Grand Prix",
+     "Season": 2019,
+     "Stop": 2,
+     "Lap": 48,
+     "Duration": "21.390",
+     "Seconds": 21.39
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (p:PitStop)-[:FOR_RACE]->(ra:Race)-[:AT_CIRCUIT]->(ci:Circuit)\nWHERE ($race_id IS NOT NULL AND ra.raceId = $race_id) OR ($race_id IS NULL AND ci.circuitId = $circuit_id AND ra.year = $year)\nMATCH (p)-[:BY_DRIVER]->(d:Driver {driverId: $driver_id})\nRETURN d.forename + ' ' + d.surname AS Driver, ra.name AS Race, ra.year AS Season,\n       p.stop AS Stop, p.lap AS Lap, p.duration AS Duration, p.milliseconds / 1000.0 AS Seconds\nORDER BY Stop\nLIMIT 10",
+   "params": {
+    "driver_id": 1,
+    "driver2_id": null,
+    "constructor_id": null,
+    "circuit_id": 11,
+    "race_id": 1021,
+    "grand_prix": null,
+    "race_year": 2019,
+    "year_from": null,
+    "year_to": null,
+    "year": null,
+    "y1": null,
+    "y2": null,
+    "limit": null,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": null,
+    "cutoff_date": null,
+    "driver_name": "Lewis Hamilton",
+    "race_exists": true
+   }
+  }
+ },
+ {
+  "id": "58",
+  "kind": "qa",
+  "session": "s50",
+  "question": "How many races were held at Monza?",
+  "previous_question": null,
+  "category": "normal",
+  "expected_intent": "race_circuit_facts",
+  "nlu_status": "ready",
+  "intent": "race_circuit_facts",
+  "system_message": "",
+  "nlu": {
+   "intent": "race_circuit_facts",
+   "intent_source": "classifier",
+   "entities": {
+    "driver": [],
+    "constructor": [],
+    "circuit": [
+     {
+      "type": "circuit",
+      "id": 14,
+      "name": "Autodromo Nazionale di Monza",
+      "location": "Monza",
+      "text": "Monza",
+      "resolved_by": "unique"
+     }
+    ],
+    "race": [],
+    "season": []
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": {
+   "status": "ok",
+   "intent": "race_circuit_facts",
+   "template_id": "race_count",
+   "template_description": "How many Grands Prix were held at a circuit or under a Grand Prix name (optionally within seasons).",
+   "scope": "Counts championship Grands Prix in the data (1950-2024) matching the circuit / Grand Prix name and seasons.",
+   "columns": [
+    "Races_Held",
+    "First_Season",
+    "Last_Season",
+    "Circuits",
+    "Grand_Prix_Names"
+   ],
+   "rows": [
+    {
+     "Races_Held": 74,
+     "First_Season": 1950,
+     "Last_Season": 2024,
+     "Circuits": [
+      "Autodromo Nazionale di Monza"
+     ],
+     "Grand_Prix_Names": [
+      "Italian Grand Prix"
+     ]
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (ra:Race)-[:AT_CIRCUIT]->(ci:Circuit)\nMATCH (ra)-[:IN_SEASON]->(s:Season)\nWHERE ($circuit_id IS NULL OR ci.circuitId = $circuit_id) AND ($grand_prix IS NULL OR ra.name = $grand_prix)\n  AND ($year_from IS NULL OR s.year >= $year_from) AND ($year_to IS NULL OR s.year <= $year_to)\nRETURN count(DISTINCT ra) AS Races_Held, min(s.year) AS First_Season, max(s.year) AS Last_Season,\n       collect(DISTINCT ci.circuit_name)[0..5] AS Circuits, collect(DISTINCT ra.name)[0..5] AS Grand_Prix_Names",
+   "params": {
+    "driver_id": null,
+    "driver2_id": null,
+    "constructor_id": null,
+    "circuit_id": 14,
+    "race_id": null,
+    "grand_prix": null,
+    "race_year": null,
+    "year_from": null,
+    "year_to": null,
+    "year": null,
+    "y1": null,
+    "y2": null,
+    "limit": null,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": null,
+    "cutoff_date": null,
+    "circuit_name": "Autodromo Nazionale di Monza"
+   }
+  }
+ },
+ {
+  "id": "59",
+  "kind": "qa",
+  "session": "s51",
+  "question": "How many Grands Prix has Silverstone hosted since 2000?",
+  "previous_question": null,
+  "category": "normal",
+  "expected_intent": "race_circuit_facts",
+  "nlu_status": "ready",
+  "intent": "race_circuit_facts",
+  "system_message": "",
+  "nlu": {
+   "intent": "race_circuit_facts",
+   "intent_source": "classifier",
+   "entities": {
+    "driver": [],
+    "constructor": [],
+    "circuit": [
+     {
+      "type": "circuit",
+      "id": 9,
+      "name": "Silverstone Circuit",
+      "location": "Silverstone",
+      "text": "Silverstone",
+      "resolved_by": "unique"
+     }
+    ],
+    "race": [],
+    "season": [
+     {
+      "type": "season",
+      "year_from": 2000,
+      "year_to": null,
+      "kind": "since",
+      "text": "since 2000",
+      "span": [
+       44,
+       54
+      ],
+      "in_dataset": true
+     }
+    ]
+   },
+   "cache_before": {
+    "intent": null,
+    "driver": [],
+    "constructor": [],
+    "circuit": [],
+    "race": [],
+    "season": [],
+    "waiting_for_clarification": null
+   },
+   "trace": {
+    "pronoun_fill": []
+   }
+  },
+  "rr": {
+   "status": "ok",
+   "intent": "race_circuit_facts",
+   "template_id": "race_count",
+   "template_description": "How many Grands Prix were held at a circuit or under a Grand Prix name (optionally within seasons).",
+   "scope": "Counts championship Grands Prix in the data (1950-2024) matching the circuit / Grand Prix name and seasons.",
+   "columns": [
+    "Races_Held",
+    "First_Season",
+    "Last_Season",
+    "Circuits",
+    "Grand_Prix_Names"
+   ],
+   "rows": [
+    {
+     "Races_Held": 26,
+     "First_Season": 2000,
+     "Last_Season": 2024,
+     "Circuits": [
+      "Silverstone Circuit"
+     ],
+     "Grand_Prix_Names": [
+      "British Grand Prix",
+      "70th Anniversary Grand Prix"
+     ]
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (ra:Race)-[:AT_CIRCUIT]->(ci:Circuit)\nMATCH (ra)-[:IN_SEASON]->(s:Season)\nWHERE ($circuit_id IS NULL OR ci.circuitId = $circuit_id) AND ($grand_prix IS NULL OR ra.name = $grand_prix)\n  AND ($year_from IS NULL OR s.year >= $year_from) AND ($year_to IS NULL OR s.year <= $year_to)\nRETURN count(DISTINCT ra) AS Races_Held, min(s.year) AS First_Season, max(s.year) AS Last_Season,\n       collect(DISTINCT ci.circuit_name)[0..5] AS Circuits, collect(DISTINCT ra.name)[0..5] AS Grand_Prix_Names",
+   "params": {
+    "driver_id": null,
+    "driver2_id": null,
+    "constructor_id": null,
+    "circuit_id": 9,
+    "race_id": null,
+    "grand_prix": null,
+    "race_year": null,
+    "year_from": 2000,
+    "year_to": null,
+    "year": null,
+    "y1": null,
+    "y2": null,
+    "limit": null,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": null,
+    "cutoff_date": null,
+    "circuit_name": "Silverstone Circuit",
+    "season_kind": "since"
+   }
+  }
+ },
+ {
+  "id": "p1",
+  "kind": "probe",
+  "session": "p1",
+  "question": "How many fastest laps did Lewis Hamilton set in 2020?",
+  "previous_question": null,
+  "category": "probe",
+  "expected_intent": "out_of_scope",
+  "nlu_status": "ready",
+  "intent": "driver_performance",
+  "system_message": "",
+  "nlu": {
+   "intent": "driver_performance",
+   "intent_source": "classifier",
+   "entities": {},
+   "cache_before": {}
+  },
+  "entities_text": "driver_id = 1, year = 2020",
+  "rr": {
+   "status": "ok",
+   "intent": "driver_performance",
+   "template_id": "driver_summary",
+   "template_description": "Totals for one driver, optionally restricted to seasons, a circuit and/or a constructor: races, wins, podiums, points, average and best finish.",
+   "scope": "Grand Prix results only (sprints are not in the graph). A win is position 1, a podium position 1-3. Average finish uses positionOrder over every race entry, retirements included. Points are the points scored in those races as stored in the data.",
+   "columns": [
+    "Driver",
+    "Races",
+    "Wins",
+    "Podiums",
+    "Starts_From_Pole",
+    "Points",
+    "Avg_Finish",
+    "Best_Finish",
+    "First_Season",
+    "Last_Season"
+   ],
+   "rows": [
+    {
+     "Driver": "Lewis Hamilton",
+     "Races": 16,
+     "Wins": 11,
+     "Podiums": 14,
+     "Starts_From_Pole": 10,
+     "Points": 347.0,
+     "Avg_Finish": 1.88,
+     "Best_Finish": 1,
+     "First_Season": 2020,
+     "Last_Season": 2020
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(res:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (ra)-[:AT_CIRCUIT]->(ci:Circuit)\nMATCH (res)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nWHERE ($year_from IS NULL OR s.year >= $year_from) AND ($year_to IS NULL OR s.year <= $year_to)\n  AND ($circuit_id IS NULL OR ci.circuitId = $circuit_id) AND ($grand_prix IS NULL OR ra.name = $grand_prix)\n  AND ($constructor_id IS NULL OR c.constructorId = $constructor_id)\nRETURN d.forename + ' ' + d.surname AS Driver,\n       count(DISTINCT ra) AS Races,\n       count(DISTINCT CASE WHEN res.position = 1 THEN ra END) AS Wins,\n       count(DISTINCT CASE WHEN res.position <= 3 THEN ra END) AS Podiums,\n       count(DISTINCT CASE WHEN res.grid = 1 THEN ra END) AS Starts_From_Pole,\n       round(sum(res.points) * 100) / 100.0 AS Points,\n       round(avg(res.positionOrder) * 100) / 100.0 AS Avg_Finish,\n       min(res.positionOrder) AS Best_Finish,\n       min(s.year) AS First_Season, max(s.year) AS Last_Season",
+   "params": {
+    "driver_id": 1,
+    "driver2_id": null,
+    "constructor_id": null,
+    "circuit_id": null,
+    "race_id": null,
+    "grand_prix": null,
+    "race_year": null,
+    "year_from": 2020,
+    "year_to": 2020,
+    "year": 2020,
+    "y1": null,
+    "y2": null,
+    "limit": null,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": null,
+    "cutoff_date": null
+   }
+  },
+  "note": "fastest laps are not in the graph; rows give wins/points only"
+ },
+ {
+  "id": "p2",
+  "kind": "probe",
+  "session": "p2",
+  "question": "What tyres did George Russell use at the 2021 Belgian Grand Prix?",
+  "previous_question": null,
+  "category": "probe",
+  "expected_intent": "out_of_scope",
+  "nlu_status": "ready",
+  "intent": "driver_performance",
+  "system_message": "",
+  "nlu": {
+   "intent": "driver_performance",
+   "intent_source": "classifier",
+   "entities": {},
+   "cache_before": {}
+  },
+  "entities_text": "driver_id = 847, race_id = 1063",
+  "rr": {
+   "status": "ok",
+   "intent": "driver_performance",
+   "template_id": "driver_race_result",
+   "template_description": "How one driver did in one specific race: team, grid, finish, points and status.",
+   "scope": "One race. Finish is the official classification text (R = retired, D = disqualified, ...). Grid 0 means a pit-lane start.",
+   "columns": [
+    "Driver",
+    "Race",
+    "Season",
+    "Circuit",
+    "Constructor",
+    "Grid",
+    "Finish",
+    "Position_Order",
+    "Points",
+    "Status",
+    "Laps"
+   ],
+   "rows": [
+    {
+     "Driver": "George Russell",
+     "Race": "Belgian Grand Prix",
+     "Season": 2021,
+     "Circuit": "Circuit de Spa-Francorchamps",
+     "Constructor": "Williams",
+     "Grid": 2,
+     "Finish": "2",
+     "Position_Order": 2,
+     "Points": 9.0,
+     "Status": "Finished",
+     "Laps": 1
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(res:Result)-[:FOR_RACE]->(ra:Race {raceId: $race_id})\nMATCH (res)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nMATCH (res)-[:HAS_STATUS]->(st:Status)\nMATCH (ra)-[:AT_CIRCUIT]->(ci:Circuit)\nRETURN d.forename + ' ' + d.surname AS Driver, ra.name AS Race, ra.year AS Season, ci.circuit_name AS Circuit,\n       c.constructor_name AS Constructor, res.grid AS Grid, res.positionText AS Finish,\n       res.positionOrder AS Position_Order, res.points AS Points, st.status AS Status, res.laps AS Laps\nORDER BY Position_Order\nLIMIT 5",
+   "params": {
+    "driver_id": 847,
+    "driver2_id": null,
+    "constructor_id": null,
+    "circuit_id": null,
+    "race_id": 1063,
+    "grand_prix": null,
+    "race_year": null,
+    "year_from": null,
+    "year_to": null,
+    "year": null,
+    "y1": null,
+    "y2": null,
+    "limit": null,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": null,
+    "cutoff_date": null
+   }
+  },
+  "note": "tyres are not in the graph"
+ },
+ {
+  "id": "p3",
+  "kind": "probe",
+  "session": "p3",
+  "question": "How much prize money did Ferrari earn in 2019?",
+  "previous_question": null,
+  "category": "probe",
+  "expected_intent": "out_of_scope",
+  "nlu_status": "ready",
+  "intent": "constructor_performance",
+  "system_message": "",
+  "nlu": {
+   "intent": "constructor_performance",
+   "intent_source": "classifier",
+   "entities": {},
+   "cache_before": {}
+  },
+  "entities_text": "constructor_id = 6, year = 2019",
+  "rr": {
+   "status": "ok",
+   "intent": "constructor_performance",
+   "template_id": "constructor_summary",
+   "template_description": "One constructor over a period: entries, wins, podiums, points and reliability (classified finishes / entries).",
+   "scope": "Grand Prix results only. Reliability = share of the team's race entries with a classified finish (status 'Finished' or '+N Laps'), as in Milestone 2, from 0 to 1. Points are summed race points, not the official constructors' standings.",
+   "columns": [
+    "Constructor",
+    "From_Season",
+    "To_Season",
+    "Races",
+    "Entries",
+    "Classified",
+    "Reliability",
+    "Wins",
+    "Podium_Finishes",
+    "Points"
+   ],
+   "rows": [
+    {
+     "Constructor": "Ferrari",
+     "From_Season": 2019,
+     "To_Season": 2019,
+     "Races": 21,
+     "Entries": 42,
+     "Classified": 36,
+     "Reliability": 0.857,
+     "Wins": 3,
+     "Podium_Finishes": 19,
+     "Points": 504.0
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (c:Constructor {constructorId: $constructor_id})<-[:FOR_CONSTRUCTOR]-(res:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (res)-[:HAS_STATUS]->(st:Status)\nWHERE ($year_from IS NULL OR s.year >= $year_from) AND ($year_to IS NULL OR s.year <= $year_to)\nWITH c, s, ra, res, CASE WHEN (st.status = 'Finished' OR st.status STARTS WITH '+') THEN 1 ELSE 0 END AS classified\nRETURN c.constructor_name AS Constructor, min(s.year) AS From_Season, max(s.year) AS To_Season,\n       count(DISTINCT ra) AS Races, count(res) AS Entries, sum(classified) AS Classified,\n       round(1000.0 * sum(classified) / count(res)) / 1000.0 AS Reliability,\n       count(DISTINCT CASE WHEN res.position = 1 THEN ra END) AS Wins,\n       sum(CASE WHEN res.position <= 3 THEN 1 ELSE 0 END) AS Podium_Finishes,\n       round(sum(res.points) * 100) / 100.0 AS Points",
+   "params": {
+    "driver_id": null,
+    "driver2_id": null,
+    "constructor_id": 6,
+    "circuit_id": null,
+    "race_id": null,
+    "grand_prix": null,
+    "race_year": null,
+    "year_from": 2019,
+    "year_to": 2019,
+    "year": 2019,
+    "y1": null,
+    "y2": null,
+    "limit": null,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": null,
+    "cutoff_date": null
+   }
+  },
+  "note": "money is not in the graph"
+ },
+ {
+  "id": "p4",
+  "kind": "probe",
+  "session": "p4",
+  "question": "Who was Mercedes' team principal in 2014?",
+  "previous_question": null,
+  "category": "probe",
+  "expected_intent": "out_of_scope",
+  "nlu_status": "ready",
+  "intent": "season_history",
+  "system_message": "",
+  "nlu": {
+   "intent": "season_history",
+   "intent_source": "classifier",
+   "entities": {},
+   "cache_before": {}
+  },
+  "entities_text": "constructor_id = 131, year = 2014",
+  "rr": {
+   "status": "ok",
+   "intent": "season_history",
+   "template_id": "team_lineup",
+   "template_description": "A constructor's drivers in a season, and whether each was new to the team that year.",
+   "scope": "Drivers with at least one race entry for the team that season. New_To_Team = did not drive for a team of the same name the season before (a rename therefore shows as new).",
+   "columns": [
+    "Constructor",
+    "Driver",
+    "Races",
+    "Teams_Previous_Season",
+    "New_To_Team"
+   ],
+   "rows": [
+    {
+     "Constructor": "Mercedes",
+     "Driver": "Nico Rosberg",
+     "Races": 19,
+     "Teams_Previous_Season": [
+      "Mercedes"
+     ],
+     "New_To_Team": false
+    },
+    {
+     "Constructor": "Mercedes",
+     "Driver": "Lewis Hamilton",
+     "Races": 19,
+     "Teams_Previous_Season": [
+      "Mercedes"
+     ],
+     "New_To_Team": false
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (c:Constructor {constructorId: $constructor_id})<-[:FOR_CONSTRUCTOR]-(res:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nWHERE s.year = $year\nMATCH (res)-[:BY_DRIVER]->(d:Driver)\nWITH c, d, count(DISTINCT ra) AS races\nOPTIONAL MATCH (d)<-[:BY_DRIVER]-(r0:Result)-[:FOR_RACE]->(:Race)-[:IN_SEASON]->(s0:Season)\nWHERE s0.year = $year - 1\nOPTIONAL MATCH (r0)-[:FOR_CONSTRUCTOR]->(c0:Constructor)\nWITH c, d, races, collect(DISTINCT c0.constructor_name) AS prev\nRETURN c.constructor_name AS Constructor, d.forename + ' ' + d.surname AS Driver, races AS Races,\n       prev AS Teams_Previous_Season, NOT (c.constructor_name IN prev) AS New_To_Team\nORDER BY Races DESC\nLIMIT 10",
+   "params": {
+    "driver_id": null,
+    "driver2_id": null,
+    "constructor_id": 131,
+    "circuit_id": null,
+    "race_id": null,
+    "grand_prix": null,
+    "race_year": null,
+    "year_from": 2014,
+    "year_to": 2014,
+    "year": 2014,
+    "y1": null,
+    "y2": null,
+    "limit": null,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": null,
+    "cutoff_date": null
+   }
+  },
+  "note": "team staff are not in the graph; rows list the drivers"
+ },
+ {
+  "id": "p5",
+  "kind": "probe",
+  "session": "p5",
+  "question": "How many laps were run behind the safety car at the 2021 Belgian Grand Prix?",
+  "previous_question": null,
+  "category": "probe",
+  "expected_intent": "out_of_scope",
+  "nlu_status": "ready",
+  "intent": "race_circuit_facts",
+  "system_message": "",
+  "nlu": {
+   "intent": "race_circuit_facts",
+   "intent_source": "classifier",
+   "entities": {},
+   "cache_before": {}
+  },
+  "entities_text": "race_id = 1063",
+  "rr": {
+   "status": "ok",
+   "intent": "race_circuit_facts",
+   "template_id": "race_result",
+   "template_description": "Result of one Grand Prix: winner / podium (or top N) with constructors, grid, plus race date and circuit.",
+   "scope": "One race, classification order (positionOrder). Time is the winner's race time or the gap to the winner.",
+   "columns": [
+    "Race",
+    "Season",
+    "Round",
+    "Date",
+    "Circuit",
+    "Location",
+    "Country",
+    "Position",
+    "Driver",
+    "Constructor",
+    "Grid",
+    "Time_Or_Status"
+   ],
+   "rows": [
+    {
+     "Race": "Belgian Grand Prix",
+     "Season": 2021,
+     "Round": 12,
+     "Date": "2021-08-29",
+     "Circuit": "Circuit de Spa-Francorchamps",
+     "Location": "Spa",
+     "Country": "Belgium",
+     "Position": 1,
+     "Driver": "Max Verstappen",
+     "Constructor": "Red Bull",
+     "Grid": 1,
+     "Time_Or_Status": "3:27.071"
+    },
+    {
+     "Race": "Belgian Grand Prix",
+     "Season": 2021,
+     "Round": 12,
+     "Date": "2021-08-29",
+     "Circuit": "Circuit de Spa-Francorchamps",
+     "Location": "Spa",
+     "Country": "Belgium",
+     "Position": 2,
+     "Driver": "George Russell",
+     "Constructor": "Williams",
+     "Grid": 2,
+     "Time_Or_Status": "+1.995"
+    },
+    {
+     "Race": "Belgian Grand Prix",
+     "Season": 2021,
+     "Round": 12,
+     "Date": "2021-08-29",
+     "Circuit": "Circuit de Spa-Francorchamps",
+     "Location": "Spa",
+     "Country": "Belgium",
+     "Position": 3,
+     "Driver": "Lewis Hamilton",
+     "Constructor": "Mercedes",
+     "Grid": 3,
+     "Time_Or_Status": "+2.601"
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (res:Result)-[:FOR_RACE]->(ra:Race {raceId: $race_id})-[:AT_CIRCUIT]->(ci:Circuit)\nMATCH (res)-[:BY_DRIVER]->(d:Driver)\nMATCH (res)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nMATCH (res)-[:HAS_STATUS]->(st:Status)\nRETURN ra.name AS Race, ra.year AS Season, ra.round AS Round, toString(ra.date) AS Date,\n       ci.circuit_name AS Circuit, ci.circuit_loc AS Location, ci.circuit_country AS Country,\n       res.positionOrder AS Position, d.forename + ' ' + d.surname AS Driver, c.constructor_name AS Constructor,\n       res.grid AS Grid, coalesce(res.time, st.status) AS Time_Or_Status\nORDER BY Position\nLIMIT $limit",
+   "params": {
+    "driver_id": null,
+    "driver2_id": null,
+    "constructor_id": null,
+    "circuit_id": null,
+    "race_id": 1063,
+    "grand_prix": null,
+    "race_year": null,
+    "year_from": null,
+    "year_to": null,
+    "year": null,
+    "y1": null,
+    "y2": null,
+    "limit": 3,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": null,
+    "cutoff_date": null
+   }
+  },
+  "note": "safety-car laps are not in the graph"
+ },
+ {
+  "id": "p6",
+  "kind": "probe",
+  "session": "p6",
+  "question": "How tall is Charles Leclerc?",
+  "previous_question": null,
+  "category": "probe",
+  "expected_intent": "out_of_scope",
+  "nlu_status": "ready",
+  "intent": "driver_profile",
+  "system_message": "",
+  "nlu": {
+   "intent": "driver_profile",
+   "intent_source": "classifier",
+   "entities": {},
+   "cache_before": {}
+  },
+  "entities_text": "driver_id = 844",
+  "rr": {
+   "status": "ok",
+   "intent": "driver_profile",
+   "template_id": "driver_profile",
+   "template_description": "Who a driver is: nationality, birth date, code, number, career span, starts, teams, first and last race.",
+   "scope": "Career data in the graph covers 1950-2024. A start excludes 'Did not qualify', 'Did not prequalify' and 'Withdrew' (Milestone 2 rule). Permanent numbers exist only from 2014; Code is the three-letter abbreviation.",
+   "columns": [
+    "Driver",
+    "Nationality",
+    "Date_Of_Birth",
+    "Code",
+    "Permanent_Number",
+    "Race_Entries",
+    "Race_Starts",
+    "Seasons",
+    "First_Season",
+    "Last_Season",
+    "Constructors",
+    "First_Race",
+    "Last_Race"
+   ],
+   "rows": [
+    {
+     "Driver": "Charles Leclerc",
+     "Nationality": "Monegasque",
+     "Date_Of_Birth": "1997-10-16",
+     "Code": "LEC",
+     "Permanent_Number": 16,
+     "Race_Entries": 149,
+     "Race_Starts": 149,
+     "Seasons": 7,
+     "First_Season": 2018,
+     "Last_Season": 2024,
+     "Constructors": [
+      "Sauber",
+      "Ferrari"
+     ],
+     "First_Race": "Australian Grand Prix 2018",
+     "Last_Race": "Abu Dhabi Grand Prix 2024"
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (d:Driver {driverId: $driver_id})\nOPTIONAL MATCH (d)<-[:BY_DRIVER]-(res:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nOPTIONAL MATCH (res)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nOPTIONAL MATCH (res)-[:HAS_STATUS]->(st:Status)\nWITH d, res, ra, s, c, st ORDER BY ra.date\nWITH d, count(DISTINCT ra) AS entries,\n     count(DISTINCT CASE WHEN NOT st.status IN $non_start_statuses THEN ra END) AS starts,\n     count(DISTINCT s) AS seasons, min(s.year) AS first_season, max(s.year) AS last_season,\n     collect(DISTINCT c.constructor_name) AS teams, collect(ra.name + ' ' + toString(ra.year)) AS races\nRETURN d.forename + ' ' + d.surname AS Driver, d.nationality AS Nationality, toString(d.dob) AS Date_Of_Birth, d.code AS Code,\n       d.number AS Permanent_Number, entries AS Race_Entries, starts AS Race_Starts, seasons AS Seasons,\n       first_season AS First_Season, last_season AS Last_Season, teams AS Constructors,\n       races[0] AS First_Race, races[size(races) - 1] AS Last_Race\nLIMIT 1",
+   "params": {
+    "driver_id": 844,
+    "driver2_id": null,
+    "constructor_id": null,
+    "circuit_id": null,
+    "race_id": null,
+    "grand_prix": null,
+    "race_year": null,
+    "year_from": null,
+    "year_to": null,
+    "year": null,
+    "y1": null,
+    "y2": null,
+    "limit": null,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": [
+     "Did not qualify",
+     "Did not prequalify",
+     "Withdrew"
+    ],
+    "cutoff_date": null
+   }
+  },
+  "note": "height is not in the graph"
+ },
+ {
+  "id": "p7",
+  "kind": "probe",
+  "session": "p7",
+  "question": "What is the lap record at Silverstone?",
+  "previous_question": null,
+  "category": "probe",
+  "expected_intent": "out_of_scope",
+  "nlu_status": "ready",
+  "intent": "race_circuit_facts",
+  "system_message": "",
+  "nlu": {
+   "intent": "race_circuit_facts",
+   "intent_source": "classifier",
+   "entities": {},
+   "cache_before": {}
+  },
+  "entities_text": "circuit_id = 9",
+  "rr": {
+   "status": "ok",
+   "intent": "race_circuit_facts",
+   "template_id": "circuit_info",
+   "template_description": "Facts about a circuit: location, country, coordinates, how many Grands Prix were held there and when.",
+   "scope": "Races_Held counts the championship Grands Prix in the data (1950-2024) held at this circuit.",
+   "columns": [
+    "Circuit",
+    "Location",
+    "Country",
+    "Latitude",
+    "Longitude",
+    "Races_Held",
+    "First_Season",
+    "Last_Season",
+    "Grand_Prix_Names"
+   ],
+   "rows": [
+    {
+     "Circuit": "Silverstone Circuit",
+     "Location": "Silverstone",
+     "Country": "UK",
+     "Latitude": 52.0786,
+     "Longitude": -1.01694,
+     "Races_Held": 59,
+     "First_Season": 1950,
+     "Last_Season": 2024,
+     "Grand_Prix_Names": [
+      "British Grand Prix",
+      "70th Anniversary Grand Prix"
+     ]
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (ci:Circuit {circuitId: $circuit_id})\nOPTIONAL MATCH (ra:Race)-[:AT_CIRCUIT]->(ci)\nOPTIONAL MATCH (ra)-[:IN_SEASON]->(s:Season)\nRETURN ci.circuit_name AS Circuit, ci.circuit_loc AS Location, ci.circuit_country AS Country,\n       ci.lat AS Latitude, ci.lng AS Longitude,\n       count(DISTINCT ra) AS Races_Held, min(s.year) AS First_Season, max(s.year) AS Last_Season,\n       collect(DISTINCT ra.name)[0..5] AS Grand_Prix_Names",
+   "params": {
+    "driver_id": null,
+    "driver2_id": null,
+    "constructor_id": null,
+    "circuit_id": 9,
+    "race_id": null,
+    "grand_prix": null,
+    "race_year": null,
+    "year_from": null,
+    "year_to": null,
+    "year": null,
+    "y1": null,
+    "y2": null,
+    "limit": null,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": null,
+    "cutoff_date": null
+   }
+  },
+  "note": "lap times are not in the graph"
+ },
+ {
+  "id": "p8",
+  "kind": "probe",
+  "session": "p8",
+  "question": "How many overtakes did Max Verstappen make in 2021?",
+  "previous_question": null,
+  "category": "probe",
+  "expected_intent": "out_of_scope",
+  "nlu_status": "ready",
+  "intent": "driver_performance",
+  "system_message": "",
+  "nlu": {
+   "intent": "driver_performance",
+   "intent_source": "classifier",
+   "entities": {},
+   "cache_before": {}
+  },
+  "entities_text": "driver_id = 830, year = 2021",
+  "rr": {
+   "status": "ok",
+   "intent": "driver_performance",
+   "template_id": "driver_summary",
+   "template_description": "Totals for one driver, optionally restricted to seasons, a circuit and/or a constructor: races, wins, podiums, points, average and best finish.",
+   "scope": "Grand Prix results only (sprints are not in the graph). A win is position 1, a podium position 1-3. Average finish uses positionOrder over every race entry, retirements included. Points are the points scored in those races as stored in the data.",
+   "columns": [
+    "Driver",
+    "Races",
+    "Wins",
+    "Podiums",
+    "Starts_From_Pole",
+    "Points",
+    "Avg_Finish",
+    "Best_Finish",
+    "First_Season",
+    "Last_Season"
+   ],
+   "rows": [
+    {
+     "Driver": "Max Verstappen",
+     "Races": 22,
+     "Wins": 10,
+     "Podiums": 18,
+     "Starts_From_Pole": 10,
+     "Points": 388.5,
+     "Avg_Finish": 4.14,
+     "Best_Finish": 1,
+     "First_Season": 2021,
+     "Last_Season": 2021
+    }
+   ],
+   "message": "",
+   "cypher": "MATCH (d:Driver {driverId: $driver_id})<-[:BY_DRIVER]-(res:Result)-[:FOR_RACE]->(ra:Race)-[:IN_SEASON]->(s:Season)\nMATCH (ra)-[:AT_CIRCUIT]->(ci:Circuit)\nMATCH (res)-[:FOR_CONSTRUCTOR]->(c:Constructor)\nWHERE ($year_from IS NULL OR s.year >= $year_from) AND ($year_to IS NULL OR s.year <= $year_to)\n  AND ($circuit_id IS NULL OR ci.circuitId = $circuit_id) AND ($grand_prix IS NULL OR ra.name = $grand_prix)\n  AND ($constructor_id IS NULL OR c.constructorId = $constructor_id)\nRETURN d.forename + ' ' + d.surname AS Driver,\n       count(DISTINCT ra) AS Races,\n       count(DISTINCT CASE WHEN res.position = 1 THEN ra END) AS Wins,\n       count(DISTINCT CASE WHEN res.position <= 3 THEN ra END) AS Podiums,\n       count(DISTINCT CASE WHEN res.grid = 1 THEN ra END) AS Starts_From_Pole,\n       round(sum(res.points) * 100) / 100.0 AS Points,\n       round(avg(res.positionOrder) * 100) / 100.0 AS Avg_Finish,\n       min(res.positionOrder) AS Best_Finish,\n       min(s.year) AS First_Season, max(s.year) AS Last_Season",
+   "params": {
+    "driver_id": 830,
+    "driver2_id": null,
+    "constructor_id": null,
+    "circuit_id": null,
+    "race_id": null,
+    "grand_prix": null,
+    "race_year": null,
+    "year_from": 2021,
+    "year_to": 2021,
+    "year": 2021,
+    "y1": null,
+    "y2": null,
+    "limit": null,
+    "min_entries": null,
+    "mech_words": null,
+    "excl_words": null,
+    "non_start_statuses": null,
+    "cutoff_date": null
+   }
+  },
+  "note": "overtakes are not in the graph; places gained is not the same thing"
+ }
+]

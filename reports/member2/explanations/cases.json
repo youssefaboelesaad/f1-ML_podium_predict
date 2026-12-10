@@ -1,0 +1,898 @@
+[
+  {
+    "case": "e01",
+    "note": "Norris, 2024 Miami GP: just under the threshold (no podium predicted) but he won - a borderline miss",
+    "ok": true,
+    "context": {
+      "driver": "Lando Norris",
+      "driver_id": 846,
+      "race": "2024 Miami Grand Prix",
+      "race_id": 1126,
+      "constructor_id": 1,
+      "constructor": "McLaren",
+      "circuit_id": 79,
+      "race_name": "Miami Grand Prix",
+      "year": 2024,
+      "date": "2024-05-05",
+      "actual_finish": 1,
+      "actual_podium": true
+    },
+    "probability": 0.2947,
+    "predicted_podium": false,
+    "threshold": 0.3,
+    "feature_source": "data row",
+    "user_values": {},
+    "top_up": [
+      [
+        "team_best_finish_last5",
+        11.1
+      ],
+      [
+        "quali_pos",
+        9.6
+      ],
+      [
+        "grid",
+        9.3
+      ]
+    ],
+    "top_down": [
+      [
+        "front_row",
+        -1.2
+      ],
+      [
+        "no_quali_time",
+        -0.9
+      ],
+      [
+        "team_podiums_last5",
+        -0.7
+      ]
+    ],
+    "lime_local_pred": 0.22127464909138894,
+    "lime_top": [
+      {
+        "condition": "no_quali_time <= 0.00",
+        "weight": -0.3036
+      },
+      {
+        "condition": "pit_lane_start <= 0.00",
+        "weight": 0.0534
+      },
+      {
+        "condition": "team_best_finish_last5 <= 4.80",
+        "weight": 0.0519
+      },
+      {
+        "condition": "quali_pos <= 6.00",
+        "weight": 0.0452
+      },
+      {
+        "condition": "grid <= 6.00",
+        "weight": 0.0417
+      }
+    ],
+    "facts": [
+      {
+        "template": "fact_driver_at_circuit",
+        "row": {
+          "Driver": "Lando Norris",
+          "Circuit": "Miami International Autodrome",
+          "Races_Here": 2,
+          "Wins_Here": 0,
+          "Podiums_Here": 0,
+          "Best_Finish_Here": 17,
+          "Avg_Finish_Here": 18.0
+        }
+      },
+      {
+        "template": "fact_driver_season_so_far",
+        "row": {
+          "Driver": "Lando Norris",
+          "Season": 2024,
+          "Races_So_Far": 5,
+          "Wins_So_Far": 0,
+          "Podiums_So_Far": 2,
+          "GP_Points_So_Far": 55.0,
+          "Avg_Finish_So_Far": 4.8
+        }
+      },
+      {
+        "template": "fact_constructor_recent_reliability",
+        "row": {
+          "Constructor": "McLaren",
+          "Races": 10,
+          "Entries": 20,
+          "Classified": 18.0,
+          "Reliability": 0.9,
+          "Since": "2023-10-22"
+        }
+      }
+    ],
+    "explanation": "The model gives Lando Norris a 29% chance of a podium in the 2024 Miami Grand Prix, so it predicts no podium (threshold 30%). It leans towards a podium mostly on team's recent best finishes (4, about +11 points), qualifying position (5, about +10 points) and grid position (5, about +9 points). Before this race he had 0 wins and 0 podiums in 2 races at Miami International Autodrome. These are the inputs the model relies on; a large contribution is not proof of what decides a podium.",
+    "explanation_source": "fallback (no model configured)",
+    "api_error": null,
+    "fidelity": {
+      "top_k": [
+        "team_best_finish_last5",
+        "quali_pos",
+        "grid"
+      ],
+      "mentioned": [
+        "grid",
+        "quali_pos",
+        "team_best_finish_last5"
+      ],
+      "recall_at_k": 1.0,
+      "outside_top6": []
+    },
+    "causal_flags": [],
+    "prompt": "You are a Formula 1 data analyst who explains a statistical model's podium prediction to an ordinary fan. You are friendly and precise, and you never claim more than the numbers show.\n\n### Context\nDriver and race: Lando Norris, 2024 Miami Grand Prix (McLaren)\nPrediction: podium probability 29%; predicted class: NO PODIUM (threshold 30%).\n\nPre-race feature values:\n- team points vs the leading team: 0.49\n- team wins so far this season: 0\n- recent average finish (last 5 races): 4.80\n- recent podium rate (last 5 races): 0.40\n- championship points vs the leader: 0.53\n- experience (races before): 109\n- wins so far this season: 0\n- number of cars: 20\n- starting on the front row: no\n- gap to pole in qualifying: 0.40\n- grid position: 5\n- grid penalty (grid vs qualifying): 0\n- grid position relative to the field: 0.25\n- having a qualifying result: yes\n- no qualifying lap time: no\n- pit-lane start: no\n- qualifying position: 5\n- team's recent best finishes: 4\n- team's recent car-failure rate: 0.05\n- team podiums in the last 5 races: 2\n\nStrongest contributions for THIS prediction (pushing UP):\n- team's recent best finishes (4): about +11 points\n- qualifying position (5): about +10 points\n- grid position (5): about +9 points\nStrongest contributions for THIS prediction (pushing DOWN):\n- starting on the front row (no): about -1 points\n- no qualifying lap time (no): about 1.0x less likely\n- team podiums in the last 5 races (2): about 1.0x less likely\n\nWhat the model relies on in general (Milestone 1 SHAP on 2020-2021 races):\n- team's recent best finishes (on average the model's 1st most-used input; higher values push the probability down)\n- grid position relative to the field (on average the model's 2nd most-used input; higher values push the probability down)\n- qualifying position (on average the model's 3rd most-used input; higher values push the probability down)\n- grid position (on average the model's 4th most-used input; higher values push the probability down)\n- recent podium rate (last 5 races) (on average the model's 5th most-used input; higher values push the probability up)\n\nKnowledge-graph facts (races strictly before this race):\n- Driver: Lando Norris; Circuit: Miami International Autodrome; Races Here: 2; Wins Here: 0; Podiums Here: 0; Best Finish Here: 17; Avg Finish Here: 18.0  [Only Grands Prix at this circuit dated before the scored race.]\n- Driver: Lando Norris; Season: 2024; Races So Far: 5; Wins So Far: 0; Podiums So Far: 2; GP Points So Far: 55.0; Avg Finish So Far: 4.8  [Same season, Grands Prix dated before the scored race (sprint points not included).]\n- Constructor: McLaren; Races: 10; Entries: 20; Classified: 18.0; Reliability: 0.9; Since: 2023-10-22  [The team's last 20 race entries (about 10 races) before the scored race; reliability = classified finishes / entries.]\nActual result (for display only, NOT known before the race): finished P1.\n\n### Task\nWrite 4-6 short sentences for a non-technical F1 fan:\n1. Start with the prediction: the podium probability (as a percentage) and the predicted class, and say the threshold.\n2. Name the features that pushed the probability UP and those that pushed it DOWN, using the plain names given, and say roughly by how much (use the 'about +N points' or 'about Nx more/less likely' figures exactly as given).\n3. Optionally add one supporting fact from 'Knowledge-graph facts' if it is relevant, and say it is from races before this one.\nRules:\n- Describe what the MODEL RELIES ON. Never say a feature caused, led to or will produce a podium (no \"because\", \"due to\", \"causes\", \"leads to\", \"thanks to\").\n- Use only the numbers, features and facts in the context. Do not invent a feature, a value or a fact.\n- If a value was filled in by the model (marked 'filled with the training median'), say it was unknown.\n- Do not mention log-odds or SHAP by name; say \"the model's reasoning\".",
+    "shap_png": "reports/member2/explanations/e01_shap.png"
+  },
+  {
+    "case": "e02",
+    "note": "Verstappen, 2023 Japanese GP: strong podium prediction",
+    "ok": true,
+    "context": {
+      "driver": "Max Verstappen",
+      "driver_id": 830,
+      "race": "2023 Japanese Grand Prix",
+      "race_id": 1114,
+      "constructor_id": 9,
+      "constructor": "Red Bull",
+      "circuit_id": 22,
+      "race_name": "Japanese Grand Prix",
+      "year": 2023,
+      "date": "2023-09-24",
+      "actual_finish": 1,
+      "actual_podium": true
+    },
+    "probability": 0.9219,
+    "predicted_podium": true,
+    "threshold": 0.3,
+    "feature_source": "data row",
+    "user_values": {},
+    "top_up": [
+      [
+        "team_best_finish_last5",
+        9.7
+      ],
+      [
+        "drv_wins_before",
+        9.1
+      ],
+      [
+        "quali_pos",
+        8.8
+      ]
+    ],
+    "top_down": [
+      [
+        "team_podiums_last5",
+        -2.1
+      ],
+      [
+        "con_wins_before",
+        -0.7
+      ],
+      [
+        "team_mech_rate_last10",
+        -0.4
+      ]
+    ],
+    "lime_local_pred": 0.26573488374331605,
+    "lime_top": [
+      {
+        "condition": "no_quali_time <= 0.00",
+        "weight": -0.3219
+      },
+      {
+        "condition": "team_best_finish_last5 <= 4.80",
+        "weight": 0.0492
+      },
+      {
+        "condition": "quali_pos <= 6.00",
+        "weight": 0.0443
+      },
+      {
+        "condition": "grid_rel <= 0.27",
+        "weight": 0.0422
+      },
+      {
+        "condition": "grid <= 6.00",
+        "weight": 0.0409
+      }
+    ],
+    "facts": [
+      {
+        "template": "fact_driver_at_circuit",
+        "row": {
+          "Driver": "Max Verstappen",
+          "Circuit": "Suzuka Circuit",
+          "Races_Here": 6,
+          "Wins_Here": 1,
+          "Podiums_Here": 4,
+          "Best_Finish_Here": 1,
+          "Avg_Finish_Here": 5.83
+        }
+      },
+      {
+        "template": "fact_driver_season_so_far",
+        "row": {
+          "Driver": "Max Verstappen",
+          "Season": 2023,
+          "Races_So_Far": 15,
+          "Wins_So_Far": 12,
+          "Podiums_So_Far": 14,
+          "GP_Points_So_Far": 352.0,
+          "Avg_Finish_So_Far": 1.4
+        }
+      },
+      {
+        "template": "fact_constructor_recent_reliability",
+        "row": {
+          "Constructor": "Red Bull",
+          "Races": 10,
+          "Entries": 20,
+          "Classified": 20.0,
+          "Reliability": 1.0,
+          "Since": "2023-05-28"
+        }
+      }
+    ],
+    "explanation": "The model gives Max Verstappen a 92% chance of a podium in the 2023 Japanese Grand Prix, so it predicts a podium (threshold 30%). It leans towards a podium mostly on team's recent best finishes (1.80, about +10 points), wins so far this season (12, about +9 points) and qualifying position (1, about +9 points). Pulling the other way: team podiums in the last 5 races (7, about -2 points) and team wins so far this season (14, about 1.1x less likely). Before this race he had 1 wins and 4 podiums in 6 races at Suzuka Circuit. These are the inputs the model relies on; a large contribution is not proof of what decides a podium.",
+    "explanation_source": "fallback (no model configured)",
+    "api_error": null,
+    "fidelity": {
+      "top_k": [
+        "team_best_finish_last5",
+        "drv_wins_before",
+        "quali_pos"
+      ],
+      "mentioned": [
+        "con_wins_before",
+        "drv_podium_rate_last5",
+        "drv_wins_before",
+        "quali_pos",
+        "team_best_finish_last5",
+        "team_podiums_last5"
+      ],
+      "recall_at_k": 1.0,
+      "outside_top6": [
+        "con_wins_before",
+        "team_podiums_last5"
+      ]
+    },
+    "causal_flags": [],
+    "prompt": "You are a Formula 1 data analyst who explains a statistical model's podium prediction to an ordinary fan. You are friendly and precise, and you never claim more than the numbers show.\n\n### Context\nDriver and race: Max Verstappen, 2023 Japanese Grand Prix (Red Bull)\nPrediction: podium probability 92%; predicted class: PODIUM (threshold 30%).\n\nPre-race feature values:\n- team points vs the leading team: 1.00\n- team wins so far this season: 14\n- recent average finish (last 5 races): 1.80\n- recent podium rate (last 5 races): 0.80\n- championship points vs the leader: 1.00\n- experience (races before): 178\n- wins so far this season: 12\n- number of cars: 20\n- starting on the front row: yes\n- gap to pole in qualifying: 0\n- grid position: 1\n- grid penalty (grid vs qualifying): 0\n- grid position relative to the field: 0.05\n- having a qualifying result: yes\n- no qualifying lap time: no\n- pit-lane start: no\n- qualifying position: 1\n- team's recent best finishes: 1.80\n- team's recent car-failure rate: 0.00\n- team podiums in the last 5 races: 7\n\nStrongest contributions for THIS prediction (pushing UP):\n- team's recent best finishes (1.80): about +10 points\n- wins so far this season (12): about +9 points\n- qualifying position (1): about +9 points\nStrongest contributions for THIS prediction (pushing DOWN):\n- team podiums in the last 5 races (7): about -2 points\n- team wins so far this season (14): about 1.1x less likely\n- team's recent car-failure rate (0.00): about 1.1x less likely\n\nWhat the model relies on in general (Milestone 1 SHAP on 2020-2021 races):\n- team's recent best finishes (on average the model's 1st most-used input; higher values push the probability down)\n- grid position relative to the field (on average the model's 2nd most-used input; higher values push the probability down)\n- qualifying position (on average the model's 3rd most-used input; higher values push the probability down)\n- grid position (on average the model's 4th most-used input; higher values push the probability down)\n- recent podium rate (last 5 races) (on average the model's 5th most-used input; higher values push the probability up)\n\nKnowledge-graph facts (races strictly before this race):\n- Driver: Max Verstappen; Circuit: Suzuka Circuit; Races Here: 6; Wins Here: 1; Podiums Here: 4; Best Finish Here: 1; Avg Finish Here: 5.83  [Only Grands Prix at this circuit dated before the scored race.]\n- Driver: Max Verstappen; Season: 2023; Races So Far: 15; Wins So Far: 12; Podiums So Far: 14; GP Points So Far: 352.0; Avg Finish So Far: 1.4  [Same season, Grands Prix dated before the scored race (sprint points not included).]\n- Constructor: Red Bull; Races: 10; Entries: 20; Classified: 20.0; Reliability: 1.0; Since: 2023-05-28  [The team's last 20 race entries (about 10 races) before the scored race; reliability = classified finishes / entries.]\nActual result (for display only, NOT known before the race): finished P1.\n\n### Task\nWrite 4-6 short sentences for a non-technical F1 fan:\n1. Start with the prediction: the podium probability (as a percentage) and the predicted class, and say the threshold.\n2. Name the features that pushed the probability UP and those that pushed it DOWN, using the plain names given, and say roughly by how much (use the 'about +N points' or 'about Nx more/less likely' figures exactly as given).\n3. Optionally add one supporting fact from 'Knowledge-graph facts' if it is relevant, and say it is from races before this one.\nRules:\n- Describe what the MODEL RELIES ON. Never say a feature caused, led to or will produce a podium (no \"because\", \"due to\", \"causes\", \"leads to\", \"thanks to\").\n- Use only the numbers, features and facts in the context. Do not invent a feature, a value or a fact.\n- If a value was filled in by the model (marked 'filled with the training median'), say it was unknown.\n- Do not mention log-odds or SHAP by name; say \"the model's reasoning\".",
+    "shap_png": "reports/member2/explanations/e02_shap.png"
+  },
+  {
+    "case": "e03",
+    "note": "Leclerc, 2024 Monaco GP from pole: podium predicted",
+    "ok": true,
+    "context": {
+      "driver": "Charles Leclerc",
+      "driver_id": 844,
+      "race": "2024 Monaco Grand Prix",
+      "race_id": 1128,
+      "constructor_id": 6,
+      "constructor": "Ferrari",
+      "circuit_id": 6,
+      "race_name": "Monaco Grand Prix",
+      "year": 2024,
+      "date": "2024-05-26",
+      "actual_finish": 1,
+      "actual_podium": true
+    },
+    "probability": 0.7691,
+    "predicted_podium": true,
+    "threshold": 0.3,
+    "feature_source": "data row",
+    "user_values": {},
+    "top_up": [
+      [
+        "quali_pos",
+        18.3
+      ],
+      [
+        "grid_rel",
+        17.7
+      ],
+      [
+        "grid",
+        17.6
+      ]
+    ],
+    "top_down": [
+      [
+        "team_podiums_last5",
+        -3.6
+      ],
+      [
+        "team_mech_rate_last10",
+        -0.9
+      ],
+      [
+        "no_quali_time",
+        -0.7
+      ]
+    ],
+    "lime_local_pred": 0.24650561918456393,
+    "lime_top": [
+      {
+        "condition": "no_quali_time <= 0.00",
+        "weight": -0.3358
+      },
+      {
+        "condition": "team_best_finish_last5 <= 4.80",
+        "weight": 0.0528
+      },
+      {
+        "condition": "quali_pos <= 6.00",
+        "weight": 0.0406
+      },
+      {
+        "condition": "grid_rel <= 0.27",
+        "weight": 0.0405
+      },
+      {
+        "condition": "pit_lane_start <= 0.00",
+        "weight": 0.0402
+      }
+    ],
+    "facts": [
+      {
+        "template": "fact_driver_at_circuit",
+        "row": {
+          "Driver": "Charles Leclerc",
+          "Circuit": "Circuit de Monaco",
+          "Races_Here": 5,
+          "Wins_Here": 0,
+          "Podiums_Here": 0,
+          "Best_Finish_Here": 4,
+          "Avg_Finish_Here": 13.6
+        }
+      },
+      {
+        "template": "fact_driver_season_so_far",
+        "row": {
+          "Driver": "Charles Leclerc",
+          "Season": 2024,
+          "Races_So_Far": 7,
+          "Wins_So_Far": 0,
+          "Podiums_So_Far": 4,
+          "GP_Points_So_Far": 101.0,
+          "Avg_Finish_So_Far": 3.29
+        }
+      },
+      {
+        "template": "fact_constructor_recent_reliability",
+        "row": {
+          "Constructor": "Ferrari",
+          "Races": 10,
+          "Entries": 20,
+          "Classified": 18.0,
+          "Reliability": 0.9,
+          "Since": "2023-11-05"
+        }
+      }
+    ],
+    "explanation": "The model gives Charles Leclerc a 77% chance of a podium in the 2024 Monaco Grand Prix, so it predicts a podium (threshold 30%). It leans towards a podium mostly on qualifying position (1, about +18 points), grid position relative to the field (0.05, about +18 points) and grid position (1, about +18 points). Pulling the other way: team podiums in the last 5 races (5, about -4 points). Before this race he had 0 wins and 0 podiums in 5 races at Circuit de Monaco. These are the inputs the model relies on; a large contribution is not proof of what decides a podium.",
+    "explanation_source": "fallback (no model configured)",
+    "api_error": null,
+    "fidelity": {
+      "top_k": [
+        "quali_pos",
+        "grid_rel",
+        "grid"
+      ],
+      "mentioned": [
+        "drv_podium_rate_last5",
+        "grid",
+        "grid_rel",
+        "quali_pos",
+        "team_podiums_last5"
+      ],
+      "recall_at_k": 1.0,
+      "outside_top6": [
+        "team_podiums_last5"
+      ]
+    },
+    "causal_flags": [],
+    "prompt": "You are a Formula 1 data analyst who explains a statistical model's podium prediction to an ordinary fan. You are friendly and precise, and you never claim more than the numbers show.\n\n### Context\nDriver and race: Charles Leclerc, 2024 Monaco Grand Prix (Ferrari)\nPrediction: podium probability 77%; predicted class: PODIUM (threshold 30%).\n\nPre-race feature values:\n- team points vs the leading team: 0.79\n- team wins so far this season: 1\n- recent average finish (last 5 races): 3.20\n- recent podium rate (last 5 races): 0.60\n- championship points vs the leader: 0.70\n- experience (races before): 131\n- wins so far this season: 0\n- number of cars: 20\n- starting on the front row: yes\n- gap to pole in qualifying: 0\n- grid position: 1\n- grid penalty (grid vs qualifying): 0\n- grid position relative to the field: 0.05\n- having a qualifying result: yes\n- no qualifying lap time: no\n- pit-lane start: no\n- qualifying position: 1\n- team's recent best finishes: 2.80\n- team's recent car-failure rate: 0.00\n- team podiums in the last 5 races: 5\n\nStrongest contributions for THIS prediction (pushing UP):\n- qualifying position (1): about +18 points\n- grid position relative to the field (0.05): about +18 points\n- grid position (1): about +18 points\nStrongest contributions for THIS prediction (pushing DOWN):\n- team podiums in the last 5 races (5): about -4 points\n- team's recent car-failure rate (0.00): about 1.1x less likely\n- no qualifying lap time (no): about 1.0x less likely\n\nWhat the model relies on in general (Milestone 1 SHAP on 2020-2021 races):\n- team's recent best finishes (on average the model's 1st most-used input; higher values push the probability down)\n- grid position relative to the field (on average the model's 2nd most-used input; higher values push the probability down)\n- qualifying position (on average the model's 3rd most-used input; higher values push the probability down)\n- grid position (on average the model's 4th most-used input; higher values push the probability down)\n- recent podium rate (last 5 races) (on average the model's 5th most-used input; higher values push the probability up)\n\nKnowledge-graph facts (races strictly before this race):\n- Driver: Charles Leclerc; Circuit: Circuit de Monaco; Races Here: 5; Wins Here: 0; Podiums Here: 0; Best Finish Here: 4; Avg Finish Here: 13.6  [Only Grands Prix at this circuit dated before the scored race.]\n- Driver: Charles Leclerc; Season: 2024; Races So Far: 7; Wins So Far: 0; Podiums So Far: 4; GP Points So Far: 101.0; Avg Finish So Far: 3.29  [Same season, Grands Prix dated before the scored race (sprint points not included).]\n- Constructor: Ferrari; Races: 10; Entries: 20; Classified: 18.0; Reliability: 0.9; Since: 2023-11-05  [The team's last 20 race entries (about 10 races) before the scored race; reliability = classified finishes / entries.]\nActual result (for display only, NOT known before the race): finished P1.\n\n### Task\nWrite 4-6 short sentences for a non-technical F1 fan:\n1. Start with the prediction: the podium probability (as a percentage) and the predicted class, and say the threshold.\n2. Name the features that pushed the probability UP and those that pushed it DOWN, using the plain names given, and say roughly by how much (use the 'about +N points' or 'about Nx more/less likely' figures exactly as given).\n3. Optionally add one supporting fact from 'Knowledge-graph facts' if it is relevant, and say it is from races before this one.\nRules:\n- Describe what the MODEL RELIES ON. Never say a feature caused, led to or will produce a podium (no \"because\", \"due to\", \"causes\", \"leads to\", \"thanks to\").\n- Use only the numbers, features and facts in the context. Do not invent a feature, a value or a fact.\n- If a value was filled in by the model (marked 'filled with the training median'), say it was unknown.\n- Do not mention log-odds or SHAP by name; say \"the model's reasoning\".",
+    "shap_png": "reports/member2/explanations/e03_shap.png"
+  },
+  {
+    "case": "e04",
+    "note": "Albon, 2024 Canadian GP from P10 in a Williams: clear non-podium",
+    "ok": true,
+    "context": {
+      "driver": "Alexander Albon",
+      "driver_id": 848,
+      "race": "2024 Canadian Grand Prix",
+      "race_id": 1129,
+      "constructor_id": 3,
+      "constructor": "Williams",
+      "circuit_id": 7,
+      "race_name": "Canadian Grand Prix",
+      "year": 2024,
+      "date": "2024-06-09",
+      "actual_finish": 17,
+      "actual_podium": false
+    },
+    "probability": 0.0114,
+    "predicted_podium": false,
+    "threshold": 0.3,
+    "feature_source": "data row",
+    "user_values": {},
+    "top_up": [
+      [
+        "quali_pos",
+        0.1
+      ],
+      [
+        "grid",
+        0.1
+      ],
+      [
+        "team_podiums_last5",
+        0.1
+      ]
+    ],
+    "top_down": [
+      [
+        "team_best_finish_last5",
+        -1.4
+      ],
+      [
+        "drv_podium_rate_last5",
+        -0.2
+      ],
+      [
+        "con_pts_share",
+        -0.2
+      ]
+    ],
+    "lime_local_pred": 0.007744291410328397,
+    "lime_top": [
+      {
+        "condition": "no_quali_time <= 0.00",
+        "weight": -0.2751
+      },
+      {
+        "condition": "pit_lane_start <= 0.00",
+        "weight": 0.0622
+      },
+      {
+        "condition": "team_best_finish_last5 > 11.80",
+        "weight": -0.0399
+      },
+      {
+        "condition": "front_row <= 0.00",
+        "weight": -0.0348
+      },
+      {
+        "condition": "drv_podium_rate_last5 <= 0.00",
+        "weight": -0.0275
+      }
+    ],
+    "facts": [
+      {
+        "template": "fact_driver_at_circuit",
+        "row": {
+          "Driver": "Alexander Albon",
+          "Circuit": "Circuit Gilles Villeneuve",
+          "Races_Here": 3,
+          "Wins_Here": 0,
+          "Podiums_Here": 0,
+          "Best_Finish_Here": 7,
+          "Avg_Finish_Here": 13.0
+        }
+      },
+      {
+        "template": "fact_driver_season_so_far",
+        "row": {
+          "Driver": "Alexander Albon",
+          "Season": 2024,
+          "Races_So_Far": 8,
+          "Wins_So_Far": 0,
+          "Podiums_So_Far": 0,
+          "GP_Points_So_Far": 2.0,
+          "Avg_Finish_So_Far": 14.5
+        }
+      },
+      {
+        "template": "fact_constructor_recent_reliability",
+        "row": {
+          "Constructor": "Williams",
+          "Races": 11,
+          "Entries": 20,
+          "Classified": 17.0,
+          "Reliability": 0.85,
+          "Since": "2023-11-05"
+        }
+      }
+    ],
+    "explanation": "The model gives Alexander Albon a 1% chance of a podium in the 2024 Canadian Grand Prix, so it predicts no podium (threshold 30%). It leans towards a podium mostly on qualifying position (10, about 1.1x more likely). Pulling the other way: team's recent best finishes (14.60, about -1 points), recent podium rate (last 5 races) (0.00, about 1.2x less likely) and team points vs the leading team (0.01, about 1.2x less likely). Before this race he had 0 wins and 0 podiums in 3 races at Circuit Gilles Villeneuve. These are the inputs the model relies on; a large contribution is not proof of what decides a podium.",
+    "explanation_source": "fallback (no model configured)",
+    "api_error": null,
+    "fidelity": {
+      "top_k": [
+        "team_best_finish_last5",
+        "drv_podium_rate_last5",
+        "con_pts_share"
+      ],
+      "mentioned": [
+        "con_pts_share",
+        "drv_podium_rate_last5",
+        "quali_pos",
+        "team_best_finish_last5"
+      ],
+      "recall_at_k": 1.0,
+      "outside_top6": []
+    },
+    "causal_flags": [],
+    "prompt": "You are a Formula 1 data analyst who explains a statistical model's podium prediction to an ordinary fan. You are friendly and precise, and you never claim more than the numbers show.\n\n### Context\nDriver and race: Alexander Albon, 2024 Canadian Grand Prix (Williams)\nPrediction: podium probability 1%; predicted class: NO PODIUM (threshold 30%).\n\nPre-race feature values:\n- team points vs the leading team: 0.01\n- team wins so far this season: 0\n- recent average finish (last 5 races): 15.80\n- recent podium rate (last 5 races): 0.00\n- championship points vs the leader: 0.01\n- experience (races before): 89\n- wins so far this season: 0\n- number of cars: 20\n- starting on the front row: no\n- gap to pole in qualifying: 1.04\n- grid position: 10\n- grid penalty (grid vs qualifying): 0\n- grid position relative to the field: 0.50\n- having a qualifying result: yes\n- no qualifying lap time: no\n- pit-lane start: no\n- qualifying position: 10\n- team's recent best finishes: 14.60\n- team's recent car-failure rate: 0.00\n- team podiums in the last 5 races: 0\n\nStrongest contributions for THIS prediction (pushing UP):\n- qualifying position (10): about 1.1x more likely\n- grid position (10): about 1.1x more likely\n- team podiums in the last 5 races (0): about 1.1x more likely\nStrongest contributions for THIS prediction (pushing DOWN):\n- team's recent best finishes (14.60): about -1 points\n- recent podium rate (last 5 races) (0.00): about 1.2x less likely\n- team points vs the leading team (0.01): about 1.2x less likely\n\nWhat the model relies on in general (Milestone 1 SHAP on 2020-2021 races):\n- team's recent best finishes (on average the model's 1st most-used input; higher values push the probability down)\n- grid position relative to the field (on average the model's 2nd most-used input; higher values push the probability down)\n- qualifying position (on average the model's 3rd most-used input; higher values push the probability down)\n- grid position (on average the model's 4th most-used input; higher values push the probability down)\n- recent podium rate (last 5 races) (on average the model's 5th most-used input; higher values push the probability up)\n\nKnowledge-graph facts (races strictly before this race):\n- Driver: Alexander Albon; Circuit: Circuit Gilles Villeneuve; Races Here: 3; Wins Here: 0; Podiums Here: 0; Best Finish Here: 7; Avg Finish Here: 13.0  [Only Grands Prix at this circuit dated before the scored race.]\n- Driver: Alexander Albon; Season: 2024; Races So Far: 8; Wins So Far: 0; Podiums So Far: 0; GP Points So Far: 2.0; Avg Finish So Far: 14.5  [Same season, Grands Prix dated before the scored race (sprint points not included).]\n- Constructor: Williams; Races: 11; Entries: 20; Classified: 17.0; Reliability: 0.85; Since: 2023-11-05  [The team's last 20 race entries (about 10 races) before the scored race; reliability = classified finishes / entries.]\nActual result (for display only, NOT known before the race): finished P17.\n\n### Task\nWrite 4-6 short sentences for a non-technical F1 fan:\n1. Start with the prediction: the podium probability (as a percentage) and the predicted class, and say the threshold.\n2. Name the features that pushed the probability UP and those that pushed it DOWN, using the plain names given, and say roughly by how much (use the 'about +N points' or 'about Nx more/less likely' figures exactly as given).\n3. Optionally add one supporting fact from 'Knowledge-graph facts' if it is relevant, and say it is from races before this one.\nRules:\n- Describe what the MODEL RELIES ON. Never say a feature caused, led to or will produce a podium (no \"because\", \"due to\", \"causes\", \"leads to\", \"thanks to\").\n- Use only the numbers, features and facts in the context. Do not invent a feature, a value or a fact.\n- If a value was filled in by the model (marked 'filled with the training median'), say it was unknown.\n- Do not mention log-odds or SHAP by name; say \"the model's reasoning\".",
+    "shap_png": "reports/member2/explanations/e04_shap.png"
+  },
+  {
+    "case": "e05",
+    "note": "Verstappen, 2021 Qatar GP: qualified 2nd, started 7th after a penalty (the Milestone 1 local-explanation case)",
+    "ok": true,
+    "context": {
+      "driver": "Max Verstappen",
+      "driver_id": 830,
+      "race": "2021 Qatar Grand Prix",
+      "race_id": 1051,
+      "constructor_id": 9,
+      "constructor": "Red Bull",
+      "circuit_id": 78,
+      "race_name": "Qatar Grand Prix",
+      "year": 2021,
+      "date": "2021-11-21",
+      "actual_finish": 2,
+      "actual_podium": true
+    },
+    "probability": 0.7242,
+    "predicted_podium": true,
+    "threshold": 0.3,
+    "feature_source": "data row",
+    "user_values": {},
+    "top_up": [
+      [
+        "drv_podium_rate_last5",
+        25.8
+      ],
+      [
+        "team_best_finish_last5",
+        21.9
+      ],
+      [
+        "quali_pos",
+        17.6
+      ]
+    ],
+    "top_down": [
+      [
+        "team_podiums_last5",
+        -7.2
+      ],
+      [
+        "con_wins_before",
+        -1.4
+      ],
+      [
+        "front_row",
+        -1.2
+      ]
+    ],
+    "lime_local_pred": 0.17233291599540917,
+    "lime_top": [
+      {
+        "condition": "no_quali_time <= 0.00",
+        "weight": -0.288
+      },
+      {
+        "condition": "team_best_finish_last5 <= 4.80",
+        "weight": 0.0502
+      },
+      {
+        "condition": "quali_pos <= 6.00",
+        "weight": 0.0443
+      },
+      {
+        "condition": "drv_podium_rate_last5 > 0.20",
+        "weight": 0.0374
+      },
+      {
+        "condition": "pit_lane_start <= 0.00",
+        "weight": 0.0367
+      }
+    ],
+    "facts": [
+      {
+        "template": "fact_driver_season_so_far",
+        "row": {
+          "Driver": "Max Verstappen",
+          "Season": 2021,
+          "Races_So_Far": 19,
+          "Wins_So_Far": 9,
+          "Podiums_So_Far": 15,
+          "GP_Points_So_Far": 325.5,
+          "Avg_Finish_So_Far": 4.53
+        }
+      },
+      {
+        "template": "fact_constructor_recent_reliability",
+        "row": {
+          "Constructor": "Red Bull",
+          "Races": 10,
+          "Entries": 20,
+          "Classified": 17.0,
+          "Reliability": 0.85,
+          "Since": "2021-07-18"
+        }
+      }
+    ],
+    "explanation": "The model gives Max Verstappen a 72% chance of a podium in the 2021 Qatar Grand Prix, so it predicts a podium (threshold 30%). It leans towards a podium mostly on recent podium rate (last 5 races) (1.00, about +26 points), team's recent best finishes (1.60, about +22 points) and qualifying position (2, about +18 points). Pulling the other way: team podiums in the last 5 races (8, about -7 points). These are the inputs the model relies on; a large contribution is not proof of what decides a podium.",
+    "explanation_source": "fallback (no model configured)",
+    "api_error": null,
+    "fidelity": {
+      "top_k": [
+        "drv_podium_rate_last5",
+        "team_best_finish_last5",
+        "quali_pos"
+      ],
+      "mentioned": [
+        "drv_podium_rate_last5",
+        "quali_pos",
+        "team_best_finish_last5",
+        "team_podiums_last5"
+      ],
+      "recall_at_k": 1.0,
+      "outside_top6": []
+    },
+    "causal_flags": [],
+    "prompt": "You are a Formula 1 data analyst who explains a statistical model's podium prediction to an ordinary fan. You are friendly and precise, and you never claim more than the numbers show.\n\n### Context\nDriver and race: Max Verstappen, 2021 Qatar Grand Prix (Red Bull)\nPrediction: podium probability 72%; predicted class: PODIUM (threshold 30%).\n\nPre-race feature values:\n- team points vs the leading team: 0.98\n- team wins so far this season: 10\n- recent average finish (last 5 races): 1.60\n- recent podium rate (last 5 races): 1.00\n- championship points vs the leader: 1.00\n- experience (races before): 138\n- wins so far this season: 9\n- number of cars: 20\n- starting on the front row: no\n- gap to pole in qualifying: 0.56\n- grid position: 7\n- grid penalty (grid vs qualifying): 5\n- grid position relative to the field: 0.35\n- having a qualifying result: yes\n- no qualifying lap time: no\n- pit-lane start: no\n- qualifying position: 2\n- team's recent best finishes: 1.60\n- team's recent car-failure rate: 0.00\n- team podiums in the last 5 races: 8\n\nStrongest contributions for THIS prediction (pushing UP):\n- recent podium rate (last 5 races) (1.00): about +26 points\n- team's recent best finishes (1.60): about +22 points\n- qualifying position (2): about +18 points\nStrongest contributions for THIS prediction (pushing DOWN):\n- team podiums in the last 5 races (8): about -7 points\n- team wins so far this season (10): about -1 points\n- starting on the front row (no): about -1 points\n\nWhat the model relies on in general (Milestone 1 SHAP on 2020-2021 races):\n- team's recent best finishes (on average the model's 1st most-used input; higher values push the probability down)\n- grid position relative to the field (on average the model's 2nd most-used input; higher values push the probability down)\n- qualifying position (on average the model's 3rd most-used input; higher values push the probability down)\n- grid position (on average the model's 4th most-used input; higher values push the probability down)\n- recent podium rate (last 5 races) (on average the model's 5th most-used input; higher values push the probability up)\n\nKnowledge-graph facts (races strictly before this race):\n- Driver: Max Verstappen; Season: 2021; Races So Far: 19; Wins So Far: 9; Podiums So Far: 15; GP Points So Far: 325.5; Avg Finish So Far: 4.53  [Same season, Grands Prix dated before the scored race (sprint points not included).]\n- Constructor: Red Bull; Races: 10; Entries: 20; Classified: 17.0; Reliability: 0.85; Since: 2021-07-18  [The team's last 20 race entries (about 10 races) before the scored race; reliability = classified finishes / entries.]\nActual result (for display only, NOT known before the race): finished P2.\n\n### Task\nWrite 4-6 short sentences for a non-technical F1 fan:\n1. Start with the prediction: the podium probability (as a percentage) and the predicted class, and say the threshold.\n2. Name the features that pushed the probability UP and those that pushed it DOWN, using the plain names given, and say roughly by how much (use the 'about +N points' or 'about Nx more/less likely' figures exactly as given).\n3. Optionally add one supporting fact from 'Knowledge-graph facts' if it is relevant, and say it is from races before this one.\nRules:\n- Describe what the MODEL RELIES ON. Never say a feature caused, led to or will produce a podium (no \"because\", \"due to\", \"causes\", \"leads to\", \"thanks to\").\n- Use only the numbers, features and facts in the context. Do not invent a feature, a value or a fact.\n- If a value was filled in by the model (marked 'filled with the training median'), say it was unknown.\n- Do not mention log-odds or SHAP by name; say \"the model's reasoning\".",
+    "shap_png": "reports/member2/explanations/e05_shap.png"
+  },
+  {
+    "case": "e06",
+    "note": "Same Norris row, but the user says he starts P10: the chat value overrides the data",
+    "ok": true,
+    "context": {
+      "driver": "Lando Norris",
+      "driver_id": 846,
+      "race": "2024 Miami Grand Prix",
+      "race_id": 1126,
+      "constructor_id": 1,
+      "constructor": "McLaren",
+      "circuit_id": 79,
+      "race_name": "Miami Grand Prix",
+      "year": 2024,
+      "date": "2024-05-05",
+      "actual_finish": 1,
+      "actual_podium": true
+    },
+    "probability": 0.1882,
+    "predicted_podium": false,
+    "threshold": 0.3,
+    "feature_source": "inputs",
+    "user_values": {
+      "grid": "user"
+    },
+    "top_up": [
+      [
+        "team_best_finish_last5",
+        7.7
+      ],
+      [
+        "quali_pos",
+        6.7
+      ],
+      [
+        "drv_podium_rate_last5",
+        4.6
+      ]
+    ],
+    "top_down": [
+      [
+        "front_row",
+        -0.9
+      ],
+      [
+        "no_quali_time",
+        -0.7
+      ],
+      [
+        "team_podiums_last5",
+        -0.6
+      ]
+    ],
+    "lime_local_pred": 0.17473790438974807,
+    "lime_top": [
+      {
+        "condition": "no_quali_time <= 0.00",
+        "weight": -0.2969
+      },
+      {
+        "condition": "team_best_finish_last5 <= 4.80",
+        "weight": 0.0495
+      },
+      {
+        "condition": "pit_lane_start <= 0.00",
+        "weight": 0.047
+      },
+      {
+        "condition": "quali_pos <= 6.00",
+        "weight": 0.0386
+      },
+      {
+        "condition": "drv_podium_rate_last5 > 0.20",
+        "weight": 0.036
+      }
+    ],
+    "facts": [
+      {
+        "template": "fact_driver_at_circuit",
+        "row": {
+          "Driver": "Lando Norris",
+          "Circuit": "Miami International Autodrome",
+          "Races_Here": 2,
+          "Wins_Here": 0,
+          "Podiums_Here": 0,
+          "Best_Finish_Here": 17,
+          "Avg_Finish_Here": 18.0
+        }
+      },
+      {
+        "template": "fact_driver_season_so_far",
+        "row": {
+          "Driver": "Lando Norris",
+          "Season": 2024,
+          "Races_So_Far": 5,
+          "Wins_So_Far": 0,
+          "Podiums_So_Far": 2,
+          "GP_Points_So_Far": 55.0,
+          "Avg_Finish_So_Far": 4.8
+        }
+      },
+      {
+        "template": "fact_constructor_recent_reliability",
+        "row": {
+          "Constructor": "McLaren",
+          "Races": 10,
+          "Entries": 20,
+          "Classified": 18.0,
+          "Reliability": 0.9,
+          "Since": "2023-10-22"
+        }
+      }
+    ],
+    "explanation": "The model gives Lando Norris a 19% chance of a podium in the 2024 Miami Grand Prix, so it predicts no podium (threshold 30%). It leans towards a podium mostly on team's recent best finishes (4, about +8 points), qualifying position (5, about +7 points) and recent podium rate (last 5 races) (0.40, about +5 points). Before this race he had 0 wins and 0 podiums in 2 races at Miami International Autodrome. These are the inputs the model relies on; a large contribution is not proof of what decides a podium.",
+    "explanation_source": "fallback (no model configured)",
+    "api_error": null,
+    "fidelity": {
+      "top_k": [
+        "team_best_finish_last5",
+        "quali_pos",
+        "drv_podium_rate_last5"
+      ],
+      "mentioned": [
+        "drv_podium_rate_last5",
+        "quali_pos",
+        "team_best_finish_last5"
+      ],
+      "recall_at_k": 1.0,
+      "outside_top6": []
+    },
+    "causal_flags": [],
+    "prompt": "You are a Formula 1 data analyst who explains a statistical model's podium prediction to an ordinary fan. You are friendly and precise, and you never claim more than the numbers show.\n\n### Context\nDriver and race: Lando Norris, 2024 Miami Grand Prix (McLaren)\nPrediction: podium probability 19%; predicted class: NO PODIUM (threshold 30%).\n\nPre-race feature values:\n- team points vs the leading team: 0.49\n- team wins so far this season: 0\n- recent average finish (last 5 races): 4.80\n- recent podium rate (last 5 races): 0.40\n- championship points vs the leader: 0.53\n- experience (races before): 109\n- wins so far this season: 0\n- number of cars: 20\n- starting on the front row: no\n- gap to pole in qualifying: 0.41\n- grid position: 10\n- grid penalty (grid vs qualifying): 5\n- grid position relative to the field: 0.50\n- having a qualifying result: yes\n- no qualifying lap time: no\n- pit-lane start: no\n- qualifying position: 5\n- team's recent best finishes: 4\n- team's recent car-failure rate: 0.05\n- team podiums in the last 5 races: 2\n\nStrongest contributions for THIS prediction (pushing UP):\n- team's recent best finishes (4): about +8 points\n- qualifying position (5): about +7 points\n- recent podium rate (last 5 races) (0.40): about +5 points\nStrongest contributions for THIS prediction (pushing DOWN):\n- starting on the front row (no): about 1.1x less likely\n- no qualifying lap time (no): about 1.0x less likely\n- team podiums in the last 5 races (2): about 1.0x less likely\n\nWhat the model relies on in general (Milestone 1 SHAP on 2020-2021 races):\n- team's recent best finishes (on average the model's 1st most-used input; higher values push the probability down)\n- grid position relative to the field (on average the model's 2nd most-used input; higher values push the probability down)\n- qualifying position (on average the model's 3rd most-used input; higher values push the probability down)\n- grid position (on average the model's 4th most-used input; higher values push the probability down)\n- recent podium rate (last 5 races) (on average the model's 5th most-used input; higher values push the probability up)\n\nKnowledge-graph facts (races strictly before this race):\n- Driver: Lando Norris; Circuit: Miami International Autodrome; Races Here: 2; Wins Here: 0; Podiums Here: 0; Best Finish Here: 17; Avg Finish Here: 18.0  [Only Grands Prix at this circuit dated before the scored race.]\n- Driver: Lando Norris; Season: 2024; Races So Far: 5; Wins So Far: 0; Podiums So Far: 2; GP Points So Far: 55.0; Avg Finish So Far: 4.8  [Same season, Grands Prix dated before the scored race (sprint points not included).]\n- Constructor: McLaren; Races: 10; Entries: 20; Classified: 18.0; Reliability: 0.9; Since: 2023-10-22  [The team's last 20 race entries (about 10 races) before the scored race; reliability = classified finishes / entries.]\nActual result (for display only, NOT known before the race): finished P1.\n\n### Task\nWrite 4-6 short sentences for a non-technical F1 fan:\n1. Start with the prediction: the podium probability (as a percentage) and the predicted class, and say the threshold.\n2. Name the features that pushed the probability UP and those that pushed it DOWN, using the plain names given, and say roughly by how much (use the 'about +N points' or 'about Nx more/less likely' figures exactly as given).\n3. Optionally add one supporting fact from 'Knowledge-graph facts' if it is relevant, and say it is from races before this one.\nRules:\n- Describe what the MODEL RELIES ON. Never say a feature caused, led to or will produce a podium (no \"because\", \"due to\", \"causes\", \"leads to\", \"thanks to\").\n- Use only the numbers, features and facts in the context. Do not invent a feature, a value or a fact.\n- If a value was filled in by the model (marked 'filled with the training median'), say it was unknown.\n- Do not mention log-odds or SHAP by name; say \"the model's reasoning\".",
+    "shap_png": "reports/member2/explanations/e06_shap.png"
+  },
+  {
+    "case": "e07",
+    "note": "Manual input: a debutant starting 15th in a midfield car (form features are unknown and filled by the model)",
+    "ok": true,
+    "context": {},
+    "probability": 0.0048,
+    "predicted_podium": false,
+    "threshold": 0.3,
+    "feature_source": "inputs",
+    "user_values": {
+      "field_size": "user",
+      "pit_lane_start": "user",
+      "grid": "user",
+      "has_quali": "user",
+      "quali_pos": "user",
+      "no_quali_time": "user",
+      "gap_to_pole_pct": "user",
+      "drv_races_before": "user",
+      "drv_podiums_last5": "user",
+      "drv_avg_finish_last5": "user",
+      "team_podiums_last5": "user",
+      "team_best_finish_last5": "user",
+      "team_mech_rate_last10": "user",
+      "drv_pts_share": "user",
+      "drv_wins_before": "user",
+      "con_pts_share": "user",
+      "con_wins_before": "user"
+    },
+    "top_up": [
+      [
+        "team_podiums_last5",
+        0.0
+      ],
+      [
+        "field_size",
+        0.0
+      ],
+      [
+        "gap_to_pole_pct",
+        0.0
+      ]
+    ],
+    "top_down": [
+      [
+        "team_best_finish_last5",
+        -0.3
+      ],
+      [
+        "grid_rel",
+        -0.2
+      ],
+      [
+        "quali_pos",
+        -0.2
+      ]
+    ],
+    "lime_local_pred": -0.02766150443841381,
+    "lime_top": [
+      {
+        "condition": "no_quali_time <= 0.00",
+        "weight": -0.2698
+      },
+      {
+        "condition": "team_best_finish_last5 > 11.80",
+        "weight": -0.0393
+      },
+      {
+        "condition": "pit_lane_start <= 0.00",
+        "weight": 0.0327
+      },
+      {
+        "condition": "front_row <= 0.00",
+        "weight": -0.0287
+      },
+      {
+        "condition": "drv_podium_rate_last5 <= 0.00",
+        "weight": -0.0245
+      }
+    ],
+    "facts": [],
+    "explanation": "The model gives this driver a less than 1% chance of a podium, so it predicts no podium (threshold 30%). Pulling the other way: team's recent best finishes (12, about 1.6x less likely), grid position relative to the field (0.75, about 1.5x less likely) and qualifying position (15, about 1.4x less likely). These are the inputs the model relies on; a large contribution is not proof of what decides a podium.",
+    "explanation_source": "fallback (no model configured)",
+    "api_error": null,
+    "fidelity": {
+      "top_k": [
+        "team_best_finish_last5",
+        "grid_rel",
+        "quali_pos"
+      ],
+      "mentioned": [
+        "grid",
+        "grid_rel",
+        "quali_pos",
+        "team_best_finish_last5"
+      ],
+      "recall_at_k": 1.0,
+      "outside_top6": []
+    },
+    "causal_flags": [],
+    "prompt": "You are a Formula 1 data analyst who explains a statistical model's podium prediction to an ordinary fan. You are friendly and precise, and you never claim more than the numbers show.\n\n### Context\nDriver and race: the driver, this race\nPrediction: podium probability less than 1%; predicted class: NO PODIUM (threshold 30%).\n\nPre-race feature values:\n- team points vs the leading team: 0.05\n- team wins so far this season: 0\n- recent average finish (last 5 races): unknown (filled with the training median 11.40)\n- recent podium rate (last 5 races): unknown (filled with the training median 0.00)\n- championship points vs the leader: 0.00\n- experience (races before): 0\n- wins so far this season: 0\n- number of cars: 20\n- starting on the front row: no\n- gap to pole in qualifying: 1.90\n- grid position: 15\n- grid penalty (grid vs qualifying): 0\n- grid position relative to the field: 0.75\n- having a qualifying result: yes\n- no qualifying lap time: no\n- pit-lane start: no\n- qualifying position: 15\n- team's recent best finishes: 12\n- team's recent car-failure rate: 0.10\n- team podiums in the last 5 races: 0\n\nStrongest contributions for THIS prediction (pushing UP):\n- team podiums in the last 5 races (0): about 1.1x more likely\n- number of cars (20): about 1.0x more likely\n- gap to pole in qualifying (1.90): about 1.0x more likely\nStrongest contributions for THIS prediction (pushing DOWN):\n- team's recent best finishes (12): about 1.6x less likely\n- grid position relative to the field (0.75): about 1.5x less likely\n- qualifying position (15): about 1.4x less likely\n\nWhat the model relies on in general (Milestone 1 SHAP on 2020-2021 races):\n- team's recent best finishes (on average the model's 1st most-used input; higher values push the probability down)\n- grid position relative to the field (on average the model's 2nd most-used input; higher values push the probability down)\n- qualifying position (on average the model's 3rd most-used input; higher values push the probability down)\n- grid position (on average the model's 4th most-used input; higher values push the probability down)\n- recent podium rate (last 5 races) (on average the model's 5th most-used input; higher values push the probability up)\n\nKnowledge-graph facts (races strictly before this race):\n- none available (the race is not in the knowledge graph)\n\n### Task\nWrite 4-6 short sentences for a non-technical F1 fan:\n1. Start with the prediction: the podium probability (as a percentage) and the predicted class, and say the threshold.\n2. Name the features that pushed the probability UP and those that pushed it DOWN, using the plain names given, and say roughly by how much (use the 'about +N points' or 'about Nx more/less likely' figures exactly as given).\n3. Optionally add one supporting fact from 'Knowledge-graph facts' if it is relevant, and say it is from races before this one.\nRules:\n- Describe what the MODEL RELIES ON. Never say a feature caused, led to or will produce a podium (no \"because\", \"due to\", \"causes\", \"leads to\", \"thanks to\").\n- Use only the numbers, features and facts in the context. Do not invent a feature, a value or a fact.\n- If a value was filled in by the model (marked 'filled with the training median'), say it was unknown.\n- Do not mention log-odds or SHAP by name; say \"the model's reasoning\".",
+    "shap_png": "reports/member2/explanations/e07_shap.png"
+  }
+]

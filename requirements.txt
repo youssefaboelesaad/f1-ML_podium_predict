@@ -1,0 +1,14 @@
+pandas>=2.0
+numpy>=1.26
+scikit-learn>=1.3       # pin to the version used in the Milestone 1 notebook when loading its exported model
+sentence-transformers>=2.7   # all-MiniLM-L6-v2 for the embedding intent classifier (Member 1)
+matplotlib>=3.8
+seaborn>=0.13
+neo4j>=5.14             # graph retrieval (Member 2)
+shap>=0.44              # live local explanation (Member 2)
+lime>=0.2.0.1
+joblib>=1.3
+openai>=1.40            # LLM layer (Member 3): one client for Groq / OpenRouter / Gemini / Ollama
+pytest>=8.0
+# optional, offline tests without Neo4j: pip install falkordblite
+streamlit>=1.30           # the app (Member 4)

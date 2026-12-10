@@ -1,0 +1,81 @@
+id,question,intent,split
+1,Total career victories for Ayrton Senna?,driver_performance,dev
+2,Count Leclerc's podium finishes during 2022,driver_performance,dev
+3,What did Hamilton score in points in 2020?,driver_performance,dev
+4,Where did Verstappen typically finish at Suzuka on average?,driver_performance,test
+5,Number of grand prix wins by Vettel at Singapore,driver_performance,test
+6,how many podiums does alonso have,driver_performance,test
+7,In which season did Raikkonen collect his highest points total?,driver_performance,test
+8,Did Bottas finish in the points often in 2019?,driver_performance,test
+9,What was Ferrari's points total in 2018?,constructor_performance,dev
+10,Tell me how dependable Williams cars were from 2014 to 2021,constructor_performance,dev
+11,How many wins did McLaren take in 1988?,constructor_performance,dev
+12,Which team suffered the most engine failures in 2015?,constructor_performance,test
+13,Red Bull's DNF count in 2022,constructor_performance,test
+14,how many constructors championships has mercedes won,constructor_performance,test
+15,Which outfit scored the most points in 2020?,constructor_performance,test
+16,How often did Haas retire with mechanical problems between 2018 and 2023?,constructor_performance,test
+17,"Between Hamilton and Rosberg, who beat the other more often at Mercedes in 2015?",head_to_head,dev
+18,"Norris vs Sainz in 2021 as teammates, who came out on top?",head_to_head,dev
+19,"In races they both finished, was Alonso ahead of Massa more often?",head_to_head,dev
+20,Compare Vettel with Webber while they shared a garage at Red Bull,head_to_head,test
+21,Verstappen versus Perez head-to-head in 2023,head_to_head,test
+22,"Who had the better record, Senna or Prost, when they were teammates at McLaren?",head_to_head,test
+23,How many times did Russell finish ahead of Hamilton in 2022?,head_to_head,test
+24,"Leclerc or Vettel, who scored more at Ferrari in 2019?",head_to_head,test
+25,Who took the win at the 2018 Brazilian Grand Prix?,race_circuit_facts,dev
+26,Give me the top three finishers of the 2020 Italian GP,race_circuit_facts,dev
+27,What races have taken place at Imola?,race_circuit_facts,dev
+28,In which city is the Albert Park circuit?,race_circuit_facts,test
+29,On what date did the 2021 Belgian Grand Prix happen?,race_circuit_facts,test
+30,which country is Interlagos in,race_circuit_facts,test
+31,List all winners at the Hungaroring,race_circuit_facts,test
+32,How many times has Monaco hosted a race?,race_circuit_facts,test
+33,Who was on pole for the 2019 Hungarian Grand Prix?,qualifying_grid,dev
+34,Which driver made up the most positions between the grid and the flag at Silverstone in 2022?,qualifying_grid,dev
+35,How many times has Verstappen started from pole?,qualifying_grid,dev
+36,Number of Q3 appearances for Gasly in 2021,qualifying_grid,test
+37,Who lined up on the front row at the 2018 Spanish Grand Prix?,qualifying_grid,test
+38,Typical starting slot for Ricciardo in 2016,qualifying_grid,test
+39,Who climbed the most places at Spa in 2021?,qualifying_grid,test
+40,Biggest gap between grid and finish in the 2020 Turkish Grand Prix,qualifying_grid,test
+41,Quickest stop in the 2022 Hungarian Grand Prix?,pit_stops_strategy,dev
+42,How many times did Hamilton pit at the 2019 British Grand Prix?,pit_stops_strategy,dev
+43,Which crew had the fastest pit stops in 2023?,pit_stops_strategy,dev
+44,Average pit stops per driver in Monaco 2021,pit_stops_strategy,test
+45,Who stopped the most times at Interlagos in 2018?,pit_stops_strategy,test
+46,Slowest pit stop of the 2017 season,pit_stops_strategy,test
+47,"What strategy did Verstappen use at the 2021 Dutch Grand Prix, how many stops?",pit_stops_strategy,test
+48,show pit stop durations for the 2022 Japanese GP,pit_stops_strategy,test
+49,Who finished top of the standings in 2019?,season_history,dev
+50,Which drivers switched teams going into 2022?,season_history,dev
+51,How many drivers took part in the 2005 season?,season_history,dev
+52,Who was champion in 1994?,season_history,test
+53,List the drivers who raced for Ferrari in 2010,season_history,test
+54,How many Grands Prix were on the 2012 calendar?,season_history,test
+55,Drivers who changed constructors between 2017 and 2018,season_history,test
+56,Who led the drivers' standings at the end of 2003?,season_history,test
+57,Where is Lando Norris from?,driver_profile,dev
+58,What's Alonso's date of birth?,driver_profile,dev
+59,List every team Kimi Raikkonen raced for,driver_profile,dev
+60,In what year did Piastri first race in Formula 1?,driver_profile,test
+61,How many years was Barrichello active in F1?,driver_profile,test
+62,Which number does Sainz run on his car?,driver_profile,test
+63,When did Button retire?,driver_profile,test
+64,How many Grands Prix did Massa start?,driver_profile,test
+65,Will Piastri make the podium at the 2024 Dutch Grand Prix?,podium_prediction,dev
+66,Predict Hamilton at Spa in 2023,podium_prediction,dev
+67,Probability that Norris finishes in the top three if he qualifies second at Suzuka,podium_prediction,dev
+68,Use the model to forecast Alonso's result at Zandvoort,podium_prediction,test
+69,Chances of a Leclerc podium at the Monaco GP from pole,podium_prediction,test
+70,Is Russell likely to stand on the podium starting from 6th?,podium_prediction,test
+71,Forecast a podium for Verstappen at the 2024 Qatar Grand Prix,podium_prediction,test
+72,run the prediction for sainz in singapore 2023 starting p4,podium_prediction,test
+73,What will the temperature be at Silverstone on race day?,out_of_scope,dev
+74,Who is the greatest driver of all time in your opinion?,out_of_scope,dev
+75,How much money does Verstappen earn per year?,out_of_scope,dev
+76,Recommend a good Italian restaurant near Monza,out_of_scope,test
+77,What is the square root of 144?,out_of_scope,test
+78,Who is going to win the 2026 championship?,out_of_scope,test
+79,What tyre compound did Hamilton use in the 2021 British Grand Prix?,out_of_scope,test
+80,Translate 'good morning' to German,out_of_scope,test

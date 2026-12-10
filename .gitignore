@@ -1,0 +1,17 @@
+config.txt
+.env
+*.secret
+__pycache__/
+*.pyc
+.pytest_cache/
+models/feature_table.pkl
+
+# Member 3
+logs/
+llm_models.json
+reports/llm/cache/
+
+# Member 4
+data_raw/
+.venv/
+.DS_Store

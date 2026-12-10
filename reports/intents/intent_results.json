@@ -1,0 +1,75 @@
+{
+  "n_questions": 80,
+  "label_counts": {
+    "driver_performance": 8,
+    "constructor_performance": 8,
+    "head_to_head": 8,
+    "race_circuit_facts": 8,
+    "qualifying_grid": 8,
+    "pit_stops_strategy": 8,
+    "season_history": 8,
+    "driver_profile": 8,
+    "podium_prediction": 8,
+    "out_of_scope": 8
+  },
+  "data": "Kaggle 'Formula 1 World Championship 1950-2024' (same CSVs as data_raw/)",
+  "rule_based": {
+    "all": {
+      "n": 80,
+      "accuracy_strict": 1.0,
+      "coverage": 1.0,
+      "accuracy_on_answered": 1.0,
+      "uncertain": 0
+    },
+    "dev": {
+      "n": 30,
+      "accuracy_strict": 1.0,
+      "coverage": 1.0,
+      "accuracy_on_answered": 1.0,
+      "uncertain": 0
+    },
+    "test": {
+      "n": 50,
+      "accuracy_strict": 1.0,
+      "coverage": 1.0,
+      "accuracy_on_answered": 1.0,
+      "uncertain": 0
+    },
+    "source": "rerun on the FINAL code (10 Dec) with data_raw/"
+  },
+  "embedding": {
+    "all": {
+      "n": 80,
+      "accuracy_strict": 0.7125,
+      "coverage": 0.8625,
+      "accuracy_on_answered": 0.8260869565217391,
+      "uncertain": 11
+    },
+    "dev": {
+      "n": 30,
+      "accuracy_strict": 0.7666666666666667,
+      "coverage": 0.9,
+      "accuracy_on_answered": 0.8518518518518519,
+      "uncertain": 3
+    },
+    "test": {
+      "n": 50,
+      "accuracy_strict": 0.68,
+      "coverage": 0.84,
+      "accuracy_on_answered": 0.8095238095238095,
+      "uncertain": 8
+    },
+    "embedder": "sentence-transformers/all-MiniLM-L6-v2",
+    "min_score": 0.45,
+    "margin": 0.02,
+    "source": "Member 1's run on Kaggle with all-MiniLM-L6-v2. Still exact for the final code: the masked text MiniLM receives is identical before and after the final fixes for all 80 questions and all 89 examples"
+  },
+  "rule_based_heldout_qa_set": {
+    "n": 52,
+    "accuracy_strict": 0.865,
+    "uncertain": 6,
+    "accuracy_on_answered": 0.978,
+    "note": "60-item QA set written separately by Member 2 (stand-alone questions only); the rules were never tuned on it"
+  },
+  "deployed": "rule_based (NLU_MODE in app.py)"
+}

@@ -1,0 +1,61 @@
+id,session,question,category,expected_status,expected_intent,expected_template,expected_params,note
+1,s01,How many races did Fernando Alonso win at the Hungaroring?,normal,ready,driver_performance,driver_summary,"{""driver_id"": 4, ""circuit_id"": 11}",driver + circuit (2 entities)
+2,s02,What was Vettel's points total in the 2013 season?,normal,ready,driver_performance,driver_summary,"{""driver_id"": 20, ""year_from"": 2013, ""year_to"": 2013}",
+3,s03,Give me Kimi Raikkonen's wins season by season,normal,ready,driver_performance,driver_by_season,"{""driver_id"": 8}",per-season breakdown
+4,s04,How did Russell do in the 2021 Belgian Grand Prix?,normal,ready,driver_performance,driver_race_result,"{""driver_id"": 847, ""race_id"": 1063}",driver + race; graphical result
+5,s05,How many podiums did Sergio Perez score in 2021?,normal,ready,driver_performance,driver_summary,"{""driver_id"": 815, ""year_from"": 2021, ""year_to"": 2021}",
+6,s05,And in 2023?,follow-up,ready,driver_performance,driver_summary,"{""driver_id"": 815, ""year_from"": 2023, ""year_to"": 2023}",keeps the driver and replaces the season
+7,s05,What about Leclerc?,follow-up,ready,driver_performance,driver_summary,"{""driver_id"": 844, ""year_from"": 2023, ""year_to"": 2023}",keeps the season and replaces the driver
+8,s06,How dependable were Ferrari cars from 2015 to 2018?,normal,ready,constructor_performance,constructor_summary,"{""constructor_id"": 6, ""year_from"": 2015, ""year_to"": 2018}",
+9,s06,And Williams?,follow-up,ready,constructor_performance,constructor_summary,"{""constructor_id"": 3, ""year_from"": 2015, ""year_to"": 2018}",follow-up replaces the team
+10,s07,Which team won the most points in 2016?,normal,ready,constructor_performance,constructor_ranking,"{""year_from"": 2016, ""year_to"": 2016}",
+11,s08,Which constructors were most reliable between 2014 and 2021?,normal,ready,constructor_performance,constructor_reliability_ranking,"{""year_from"": 2014, ""year_to"": 2021, ""min_entries"": 100}",
+12,s09,Which teams suffered the most mechanical retirements in 2015?,normal,ready,constructor_performance,constructor_failures,"{""year_from"": 2015, ""year_to"": 2015}",
+13,s10,Who came out on top more often between Hamilton and Nico Rosberg as teammates?,normal,ready,head_to_head,h2h_teammates,"{""driver_id"": 1, ""driver2_id"": 3}",2 drivers; multi-hop
+14,s11,Compare the career wins of Alonso and Raikkonen,normal,ready,head_to_head,h2h_career,"{""driver_id"": 4, ""driver2_id"": 8}",
+15,s12,Did Russell finish ahead of Norris more often in 2021?,normal,ready,head_to_head,h2h_shared_races,"{""driver_id"": 847, ""driver2_id"": 846, ""year_from"": 2021, ""year_to"": 2021}",3 entities
+16,s13,"Who outqualified who more, Vettel or Ricciardo in 2014?",normal,ready,head_to_head,h2h_qualifying,"{""driver_id"": 20, ""driver2_id"": 817, ""year_from"": 2014, ""year_to"": 2014}",
+17,s14,Senna vs Prost head to head,ambiguous,clarify,head_to_head,,,"Senna = Ayrton or Bruno, must ask"
+18,s14,Ayrton,clarification,clarify,head_to_head,,,"answers the first clarification; ""Prost"" is also a team (Prost GP), so a second one must follow"
+60,s14,the driver,clarification,ready,head_to_head,h2h_shared_races,"{""driver_id"": 102, ""driver2_id"": 117}",answers the second clarification
+19,s15,Who were the top three at the 2021 Italian Grand Prix?,normal,ready,race_circuit_facts,race_result,"{""race_id"": 1065, ""limit"": 3}",graphical result
+20,s16,In which country is the Interlagos circuit?,normal,ready,race_circuit_facts,circuit_info,"{""circuit_id"": 18}",
+21,s17,Who has the most victories at Silverstone?,normal,ready,race_circuit_facts,most_wins_at,"{""circuit_id"": 9}",
+22,s18,Which Grands Prix took place at Spa?,normal,ready,race_circuit_facts,race_list,"{""circuit_id"": 13}",
+23,s19,Who won the 2020 German Grand Prix?,empty,ready,race_circuit_facts,race_result,"{""grand_prix"": ""German Grand Prix"", ""race_year"": 2020, ""race_exists"": false, ""limit"": 3}",no such race: graph has no data
+24,s20,Who won the 2019 German Grand Prix?,normal,ready,race_circuit_facts,race_result,"{""race_id"": 1020, ""limit"": 3}",
+25,s20,And in 2018?,follow-up,ready,race_circuit_facts,race_result,"{""race_id"": 999, ""limit"": 3}",follow-up rebinds the race year
+26,s21,Who was on pole for the 2019 Monaco Grand Prix?,normal,ready,qualifying_grid,race_grid,"{""race_id"": 1015, ""limit"": 3}",
+27,s22,How many times did Leclerc start from pole in 2022?,normal,ready,qualifying_grid,driver_qualifying,"{""driver_id"": 844, ""year_from"": 2022, ""year_to"": 2022}",
+28,s23,Who climbed the most positions in the 2016 Brazilian Grand Prix?,normal,ready,qualifying_grid,positions_gained,"{""race_id"": 967}",
+29,s24,Which drivers took the most pole positions in 2023?,normal,ready,qualifying_grid,qualifying_ranking,"{""year_from"": 2023, ""year_to"": 2023}",
+30,s25,Show the quickest stops of the 2021 British Grand Prix,normal,ready,pit_stops_strategy,fastest_pit_stops,"{""race_id"": 1061}",
+31,s26,How many times did Hamilton pit in the 2021 Abu Dhabi Grand Prix?,normal,ready,pit_stops_strategy,driver_race_stops,"{""driver_id"": 1, ""race_id"": 1073}",
+32,s27,On average how many pit stops does each driver make at Silverstone?,normal,ready,pit_stops_strategy,average_stops,"{""circuit_id"": 9}",lower-case 'driver' must not become a driver entity
+33,s28,Which constructor had the fastest average pit stops in 2018?,normal,ready,pit_stops_strategy,team_pit_ranking,"{""year_from"": 2018, ""year_to"": 2018}",
+34,s29,What was the fastest pit stop in 2005?,empty,ready,pit_stops_strategy,fastest_pit_stops,"{""year_from"": 2005, ""year_to"": 2005}",pit stops only from 2011: graph has no data
+35,s30,Who topped the points table in 2012?,normal,ready,season_history,season_points_table,"{""year_from"": 2012, ""year_to"": 2012}",
+36,s31,How many rounds were on the 2005 calendar?,normal,ready,season_history,season_overview,"{""year_from"": 2005, ""year_to"": 2005}",
+37,s32,Which drivers switched teams between 2018 and 2019?,normal,ready,season_history,team_changes,"{""y1"": 2018, ""y2"": 2019}",
+38,s33,Who drove for Red Bull in 2019?,normal,ready,season_history,team_lineup,"{""constructor_id"": 9, ""year"": 2019}",
+39,s34,What is Oscar Piastri's nationality?,normal,ready,driver_profile,driver_profile,"{""driver_id"": 857}",
+40,s35,When did Kimi Raikkonen make his debut?,normal,ready,driver_profile,driver_profile,"{""driver_id"": 8}",
+41,s36,Which teams did Michael Schumacher race for?,normal,ready,driver_profile,driver_profile,"{""driver_id"": 30}",
+42,s37,How many Grands Prix did Schumacher start?,ambiguous,clarify,driver_profile,,,"Michael, Ralf or Mick: must ask"
+43,s37,Ralf,clarification,ready,driver_profile,driver_profile,"{""driver_id"": 23}",
+44,s38,Predict Piastri at the 2024 Italian Grand Prix,prediction,prediction,podium_prediction,,"{""driver_id"": 857, ""race_id"": 1136}",prediction path
+45,s39,What are Hamilton's podium chances at the 2024 British Grand Prix from P2?,prediction,prediction,podium_prediction,,"{""driver_id"": 1, ""race_id"": 1132}",grid hint P2
+46,s40,Can Sainz get on the podium at the 2024 Mexico City Grand Prix starting from pole?,prediction,prediction,podium_prediction,,"{""driver_id"": 832, ""race_id"": 1140}",pole hint
+47,s41,Run the podium model for Leclerc in Monaco 2024,prediction,prediction,podium_prediction,,"{""driver_id"": 844}",
+48,s42,Who is the greatest F1 driver ever?,out_of_scope,out_of_scope,out_of_scope,,,opinion
+49,s43,What tyres did Verstappen use at the 2023 Dutch Grand Prix?,out_of_scope,out_of_scope,out_of_scope,,,tyres are not in the graph
+50,s44,How much does a Ferrari road car cost?,out_of_scope,out_of_scope,out_of_scope,,,
+51,s45,Recommend me a good pizza place,out_of_scope,out_of_scope,out_of_scope,,,not F1
+52,s46,How many wins did Hamilton have in 2020?,normal,ready,driver_performance,driver_summary,"{""driver_id"": 1, ""year_from"": 2020, ""year_to"": 2020}",
+53,s46,What's the weather in London?,out_of_scope,out_of_scope,out_of_scope,,,out of scope must not clear the cache
+54,s46,And in 2019?,follow-up,ready,driver_performance,driver_summary,"{""driver_id"": 1, ""year_from"": 2019, ""year_to"": 2019}",cache survived the out-of-scope turn
+55,s47,Who has won the most races at Monza?,normal,ready,race_circuit_facts,most_wins_at,"{""circuit_id"": 14}",
+56,s48,List the winners of the Monaco Grand Prix,normal,ready,race_circuit_facts,winners_list,"{""grand_prix"": ""Monaco Grand Prix""}",all years: must not ask for a year
+57,s49,How many stops did Hamilton make in the 2019 Hungarian Grand Prix?,normal,ready,pit_stops_strategy,driver_race_stops,"{""driver_id"": 1, ""race_id"": 1021}",
+58,s50,How many races were held at Monza?,normal,ready,race_circuit_facts,race_count,"{""circuit_id"": 14}","count question: must not count the rows of a truncated list (was 10, real total 74)"
+59,s51,How many Grands Prix has Silverstone hosted since 2000?,normal,ready,race_circuit_facts,race_count,"{""circuit_id"": 9, ""year_from"": 2000}",count with a season filter

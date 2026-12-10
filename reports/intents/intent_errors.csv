@@ -1,0 +1,24 @@
+id,split,question,true,rule,embedding,masked,emb_score,emb_margin
+1,dev,Total career victories for Ayrton Senna?,driver_performance,driver_performance,uncertain,Total career victories for driver?,0.776,0.009
+4,test,Where did Verstappen typically finish at Suzuka on average?,driver_performance,driver_performance,podium_prediction,Where did Verstappen typically finish at circuit on average?,0.621,0.022
+5,test,Number of grand prix wins by Vettel at Singapore,driver_performance,driver_performance,race_circuit_facts,Number of grand prix wins by driver at circuit,0.723,0.066
+10,dev,Tell me how dependable Williams cars were from 2014 to 2021,constructor_performance,constructor_performance,out_of_scope,Tell me how dependable team cars were from year,0.69,0.023
+23,test,How many times did Russell finish ahead of Hamilton in 2022?,head_to_head,head_to_head,driver_performance,How many times did driver finish ahead of driver in year?,0.866,0.037
+31,test,List all winners at the Hungaroring,race_circuit_facts,race_circuit_facts,uncertain,List all winners at the circuit,0.619,0.002
+35,dev,How many times has Verstappen started from pole?,qualifying_grid,qualifying_grid,podium_prediction,How many times has Verstappen started from pole?,0.619,0.106
+37,test,Who lined up on the front row at the 2018 Spanish Grand Prix?,qualifying_grid,qualifying_grid,race_circuit_facts,Who lined up on the front row at the grand prix?,0.81,0.074
+39,test,Who climbed the most places at Spa in 2021?,qualifying_grid,qualifying_grid,pit_stops_strategy,Who climbed the most places at circuit in year?,0.705,0.024
+40,test,Biggest gap between grid and finish in the 2020 Turkish Grand Prix,qualifying_grid,qualifying_grid,uncertain,Biggest gap between grid and finish in the grand prix,0.615,0.002
+52,test,Who was champion in 1994?,season_history,season_history,uncertain,Who was champion in year?,0.667,0.009
+54,test,How many Grands Prix were on the 2012 calendar?,season_history,season_history,race_circuit_facts,How many Grands Prix were on the year calendar?,0.847,0.191
+59,dev,List every team Kimi Raikkonen raced for,driver_profile,driver_profile,season_history,List every team driver raced for,0.869,0.151
+62,test,Which number does Sainz run on his car?,driver_profile,driver_profile,head_to_head,Which number does driver run on his car?,0.599,0.025
+64,test,How many Grands Prix did Massa start?,driver_profile,driver_profile,uncertain,How many Grands Prix did driver start?,0.815,0.002
+65,dev,Will Piastri make the podium at the 2024 Dutch Grand Prix?,podium_prediction,podium_prediction,race_circuit_facts,Will driver make the podium at the grand prix?,0.778,0.072
+69,test,Chances of a Leclerc podium at the Monaco GP from pole,podium_prediction,podium_prediction,uncertain,Chances of a driver podium at the grand prix from pole,0.712,0.01
+73,dev,What will the temperature be at Silverstone on race day?,out_of_scope,out_of_scope,uncertain,What will the temperature be at circuit on race day?,0.589,0.015
+75,dev,How much money does Verstappen earn per year?,out_of_scope,out_of_scope,uncertain,How much money does Verstappen earn per year?,0.467,0.019
+76,test,Recommend a good Italian restaurant near Monza,out_of_scope,out_of_scope,uncertain,Recommend a good Italian restaurant near circuit,0.406,0.118
+77,test,What is the square root of 144?,out_of_scope,out_of_scope,uncertain,What is the square root of 144?,0.197,0.008
+79,test,What tyre compound did Hamilton use in the 2021 British Grand Prix?,out_of_scope,out_of_scope,race_circuit_facts,What tyre compound did driver use in the grand prix?,0.651,0.053
+80,test,Translate 'good morning' to German,out_of_scope,out_of_scope,uncertain,Translate 'good morning' to German,0.266,0.128

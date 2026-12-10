@@ -1,0 +1,53 @@
+id,question,true,rule,correct
+1,How many races did Fernando Alonso win at the Hungaroring?,driver_performance,driver_performance,True
+2,What was Vettel's points total in the 2013 season?,driver_performance,driver_performance,True
+3,Give me Kimi Raikkonen's wins season by season,driver_performance,driver_performance,True
+4,How did Russell do in the 2021 Belgian Grand Prix?,driver_performance,uncertain,False
+5,How many podiums did Sergio Perez score in 2021?,driver_performance,driver_performance,True
+8,How dependable were Ferrari cars from 2015 to 2018?,constructor_performance,constructor_performance,True
+10,Which team won the most points in 2016?,constructor_performance,constructor_performance,True
+11,Which constructors were most reliable between 2014 and 2021?,constructor_performance,constructor_performance,True
+12,Which teams suffered the most mechanical retirements in 2015?,constructor_performance,constructor_performance,True
+13,Who came out on top more often between Hamilton and Nico Rosberg as teammates?,head_to_head,head_to_head,True
+14,Compare the career wins of Alonso and Raikkonen,head_to_head,head_to_head,True
+15,Did Russell finish ahead of Norris more often in 2021?,head_to_head,head_to_head,True
+16,"Who outqualified who more, Vettel or Ricciardo in 2014?",head_to_head,head_to_head,True
+17,Senna vs Prost head to head,head_to_head,head_to_head,True
+19,Who were the top three at the 2021 Italian Grand Prix?,race_circuit_facts,uncertain,False
+20,In which country is the Interlagos circuit?,race_circuit_facts,race_circuit_facts,True
+21,Who has the most victories at Silverstone?,race_circuit_facts,uncertain,False
+22,Which Grands Prix took place at Spa?,race_circuit_facts,uncertain,False
+23,Who won the 2020 German Grand Prix?,race_circuit_facts,race_circuit_facts,True
+24,Who won the 2019 German Grand Prix?,race_circuit_facts,race_circuit_facts,True
+26,Who was on pole for the 2019 Monaco Grand Prix?,qualifying_grid,qualifying_grid,True
+27,How many times did Leclerc start from pole in 2022?,qualifying_grid,qualifying_grid,True
+28,Who climbed the most positions in the 2016 Brazilian Grand Prix?,qualifying_grid,qualifying_grid,True
+29,Which drivers took the most pole positions in 2023?,qualifying_grid,qualifying_grid,True
+30,Show the quickest stops of the 2021 British Grand Prix,pit_stops_strategy,pit_stops_strategy,True
+31,How many times did Hamilton pit in the 2021 Abu Dhabi Grand Prix?,pit_stops_strategy,pit_stops_strategy,True
+32,On average how many pit stops does each driver make at Silverstone?,pit_stops_strategy,pit_stops_strategy,True
+33,Which constructor had the fastest average pit stops in 2018?,pit_stops_strategy,pit_stops_strategy,True
+34,What was the fastest pit stop in 2005?,pit_stops_strategy,pit_stops_strategy,True
+35,Who topped the points table in 2012?,season_history,uncertain,False
+36,How many rounds were on the 2005 calendar?,season_history,season_history,True
+37,Which drivers switched teams between 2018 and 2019?,season_history,season_history,True
+38,Who drove for Red Bull in 2019?,season_history,season_history,True
+39,What is Oscar Piastri's nationality?,driver_profile,driver_profile,True
+40,When did Kimi Raikkonen make his debut?,driver_profile,driver_profile,True
+41,Which teams did Michael Schumacher race for?,driver_profile,constructor_performance,False
+42,How many Grands Prix did Schumacher start?,driver_profile,driver_profile,True
+44,Predict Piastri at the 2024 Italian Grand Prix,podium_prediction,podium_prediction,True
+45,What are Hamilton's podium chances at the 2024 British Grand Prix from P2?,podium_prediction,podium_prediction,True
+46,Can Sainz get on the podium at the 2024 Mexico City Grand Prix starting from pole?,podium_prediction,podium_prediction,True
+47,Run the podium model for Leclerc in Monaco 2024,podium_prediction,podium_prediction,True
+48,Who is the greatest F1 driver ever?,out_of_scope,out_of_scope,True
+49,What tyres did Verstappen use at the 2023 Dutch Grand Prix?,out_of_scope,out_of_scope,True
+50,How much does a Ferrari road car cost?,out_of_scope,out_of_scope,True
+51,Recommend me a good pizza place,out_of_scope,out_of_scope,True
+52,How many wins did Hamilton have in 2020?,driver_performance,driver_performance,True
+53,What's the weather in London?,out_of_scope,out_of_scope,True
+55,Who has won the most races at Monza?,race_circuit_facts,uncertain,False
+56,List the winners of the Monaco Grand Prix,race_circuit_facts,race_circuit_facts,True
+57,How many stops did Hamilton make in the 2019 Hungarian Grand Prix?,pit_stops_strategy,pit_stops_strategy,True
+58,How many races were held at Monza?,race_circuit_facts,race_circuit_facts,True
+59,How many Grands Prix has Silverstone hosted since 2000?,race_circuit_facts,race_circuit_facts,True

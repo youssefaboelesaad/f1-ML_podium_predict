@@ -1,0 +1,98 @@
+Common subdirectories: /tmp/f1_nlu_before/__pycache__ and f1_nlu/__pycache__
+diff -u /tmp/f1_nlu_before/aliases.py f1_nlu/aliases.py
+--- /tmp/f1_nlu_before/aliases.py	2026-12-10 14:15:40.722055597 +0200
++++ f1_nlu/aliases.py	2026-12-10 14:15:40.734878201 +0200
+@@ -70,6 +70,7 @@
+     "green", "may", "page", "price", "love", "rose", "law", "bell", "best", "cross", "bird",
+     "west", "day", "gray", "grey", "long", "little", "king", "mass", "stuck", "button", "can",
+     "will", "start", "stop", "lap", "lock", "wing", "gap", "fast", "slow", "most", "more", "max", "hulk",
++    "driver", "drivers",   # Paddy Driver: "stops per driver" must not name a driver (Member 2 integration)
+ }
+ 
+ # generic words dropped when generating short constructor / circuit aliases from CSV names
+diff -u /tmp/f1_nlu_before/pipeline.py f1_nlu/pipeline.py
+--- /tmp/f1_nlu_before/pipeline.py	2026-12-10 14:15:40.722166114 +0200
++++ f1_nlu/pipeline.py	2026-12-10 14:33:42.527671916 +0200
+@@ -24,7 +24,7 @@
+ from .text import tokenize
+ 
+ FOLLOWUP_RX = re.compile(r"^\s*(and|also|what about|how about|what of|same (for|question|but)|then|ok(ay)?,?\s+and|now|try)\b", re.I)
+-YEAR_NEEDED_RX = re.compile(r"\b(who won|winner|winners of|podium|top (three|3)|finishers|what date|when was|date of)\b", re.I)
++YEAR_NEEDED_RX = re.compile(r"\b(who won|winner|podium|top (three|3)|finishers|what date|when was|date of)\b", re.I)  # plural "winners" = all years
+ 
+ OOS_MESSAGE = ("Sorry, I don't have the knowledge to answer that. I can answer questions about Formula 1 results, "
+                "drivers, teams, circuits, qualifying and grids, pit stops and seasons from my knowledge graph, "
+@@ -137,6 +137,23 @@
+         else:
+             intent, source = pred.label, "classifier"
+ 
++        # "How many wins did he have?" in a new chat: the pronoun points to nothing, so keep the intent the
++        # question words name (if one clearly leads) and let the missing-entity check ask "which driver?"
++        if intent == UNCERTAIN and ex.pronouns and not (eff["driver"] or eff["constructor"]) and rule_pred.scores:
++            ranked = sorted(rule_pred.scores.items(), key=lambda kv: kv[1], reverse=True)
++            top, best = ranked[0]
++            runner_up = ranked[1][1] if len(ranked) > 1 else 0.0
++            if best > 0 and best > runner_up and top in INTENTS and top not in (OUT_OF_SCOPE, PODIUM_PREDICTION):
++                intent, source = top, "classifier"
++                trace["pronoun_without_referent"] = top
++
++        # just a name ("hamilton") in a new chat: ask what they want to know about it
++        if intent == UNCERTAIN and has_slots and not session.intent and not ex.clarifications and short:
++            named_ents = [label_of(e) for s in SLOTS for e in ex.entities[s]]
++            return self._finish(session, NLUResult("rephrase", text, classifier=pred.method,
++                                                   message=f"What would you like to know about {', '.join(named_ents)}?",
++                                                   confidence=self._conf(pred), trace=trace), before, False)
++
+         if intent == UNCERTAIN:
+             return self._finish(session, NLUResult("rephrase", text, classifier=pred.method, message=REPHRASE_MESSAGE,
+                                                    confidence=self._conf(pred), trace=trace), before, False)
+@@ -153,7 +170,7 @@
+                            confidence=self._conf(pred), entities=entities, trace=trace)
+ 
+         if ex.clarifications:                           # ambiguous name beats everything else
+-            return self._ask(session, result, ex.clarifications[0], entities, before)
++            return self._ask(session, result, ex.clarifications[0], entities, before, queue=ex.clarifications[1:])
+ 
+         if intent == PODIUM_PREDICTION:
+             result.status = "prediction"
+@@ -231,15 +248,17 @@
+                             "question": f"Which year's {r['grand_prix']} do you mean?", "candidates": []}
+         return None
+ 
+-    def _ask(self, session, result: NLUResult, clar: dict, entities: dict, before) -> NLUResult:
++    def _ask(self, session, result: NLUResult, clar: dict, entities: dict, before, queue=None,
++             original_text: str | None = None) -> NLUResult:
+         result.status = "clarify"
+         result.message = clar["question"]
+         result.clarification = clar
+         session.pending = {"intent": result.intent, "entities": copy.deepcopy(entities), "slot": clar["slot"],
+                            "reason": clar["reason"], "candidates": clar.get("candidates", []),
+                            "question": clar["question"], "intent_source": result.intent_source,
+-                           "original_text": result.message_text,
+-                           "prediction_hints": result.trace.get("prediction_hints", {})}
++                           "original_text": original_text or result.message_text,
++                           "prediction_hints": result.trace.get("prediction_hints", {}),
++                           "queue": list(queue or [])}   # further clarifications of the same message
+         return self._finish(session, result, before, False)
+ 
+     def _finish(self, session: Session, result: NLUResult, before: dict, commit: bool) -> NLUResult:
+@@ -303,6 +322,10 @@
+                            classifier="clarification", entities=ents,
+                            trace={"resolved_clarification": p["question"], "followup": False,
+                                   "prediction_hints": p.get("prediction_hints", {})})
++        if p.get("queue"):                              # e.g. "Senna vs Prost": Senna answered, Prost still open
++            nxt, rest = p["queue"][0], p["queue"][1:]
++            result.intent_source = p.get("intent_source", result.intent_source)
++            return self._ask(session, result, nxt, ents, before, queue=rest, original_text=p.get("original_text"))
+         if p["intent"] == PODIUM_PREDICTION:
+             result.status = "prediction"
+             result.prefill = self._prefill(ents, p.get("prediction_hints", {}))
+@@ -310,7 +333,7 @@
+             return self._finish(session, result, before, True)
+         missing = self._missing(spec, ents, p.get("original_text", ""))
+         if missing:
+-            return self._ask(session, result, missing, ents, before)
++            return self._ask(session, result, missing, ents, before, original_text=p.get("original_text"))
+         result.params = self._params(ents, spec)
+         return self._finish(session, result, before, True)
+ 

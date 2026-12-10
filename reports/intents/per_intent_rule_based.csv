@@ -1,0 +1,11 @@
+intent,precision,recall,f1,support
+driver_performance,1.0,1.0,1.0,8
+constructor_performance,1.0,1.0,1.0,8
+head_to_head,1.0,1.0,1.0,8
+race_circuit_facts,1.0,1.0,1.0,8
+qualifying_grid,1.0,1.0,1.0,8
+pit_stops_strategy,1.0,1.0,1.0,8
+season_history,1.0,1.0,1.0,8
+driver_profile,1.0,1.0,1.0,8
+podium_prediction,1.0,1.0,1.0,8
+out_of_scope,1.0,1.0,1.0,8

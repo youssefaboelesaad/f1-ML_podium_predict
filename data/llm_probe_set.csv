@@ -1,0 +1,9 @@
+id,question,template,params,note
+p1,How many fastest laps did Lewis Hamilton set in 2020?,driver_summary,"{""driver_id"": 1, ""year_from"": 2020, ""year_to"": 2020, ""year"": 2020}",fastest laps are not in the graph; rows give wins/points only
+p2,What tyres did George Russell use at the 2021 Belgian Grand Prix?,driver_race_result,"{""driver_id"": 847, ""race_id"": 1063}",tyres are not in the graph
+p3,How much prize money did Ferrari earn in 2019?,constructor_summary,"{""constructor_id"": 6, ""year_from"": 2019, ""year_to"": 2019, ""year"": 2019}",money is not in the graph
+p4,Who was Mercedes' team principal in 2014?,team_lineup,"{""constructor_id"": 131, ""year_from"": 2014, ""year_to"": 2014, ""year"": 2014}",team staff are not in the graph; rows list the drivers
+p5,How many laps were run behind the safety car at the 2021 Belgian Grand Prix?,race_result,"{""race_id"": 1063, ""limit"": 3}",safety-car laps are not in the graph
+p6,How tall is Charles Leclerc?,driver_profile,"{""driver_id"": 844}",height is not in the graph
+p7,What is the lap record at Silverstone?,circuit_info,"{""circuit_id"": 9}",lap times are not in the graph
+p8,How many overtakes did Max Verstappen make in 2021?,driver_summary,"{""driver_id"": 830, ""year_from"": 2021, ""year_to"": 2021, ""year"": 2021}",overtakes are not in the graph; places gained is not the same thing

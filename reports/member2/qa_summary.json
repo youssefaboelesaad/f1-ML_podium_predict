@@ -1,0 +1,45 @@
+{
+  "items": 60,
+  "backend": "neo4j",
+  "nlu_mode": "rule",
+  "end_to_end_correct": 53,
+  "end_to_end_accuracy": 0.883,
+  "stage_accuracy": {
+    "intent": 0.883,
+    "entity": 0.883,
+    "query": 0.883
+  },
+  "failures_by_stage": {
+    "intent": 7
+  },
+  "by_category": {
+    "ambiguous": {
+      "sum": 2,
+      "count": 2
+    },
+    "clarification": {
+      "sum": 3,
+      "count": 3
+    },
+    "empty": {
+      "sum": 2,
+      "count": 2
+    },
+    "follow-up": {
+      "sum": 5,
+      "count": 5
+    },
+    "normal": {
+      "sum": 32,
+      "count": 39
+    },
+    "out_of_scope": {
+      "sum": 5,
+      "count": 5
+    },
+    "prediction": {
+      "sum": 4,
+      "count": 4
+    }
+  }
+}
